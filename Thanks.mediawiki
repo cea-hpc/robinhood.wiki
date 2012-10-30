@@ -1,0 +1,24 @@
+
+=== Main contributors ===
+
+*Thomas Leibovici (lead developer)
+*Jacques-Charles Lafoucriere (developed the forerunner tool --then called "zapper"-- that evolved in Robinhood)
+*Philippe Deniel (wrote several utility libraries in Robinhood)
+*Kilian Cavalotti (daemon statistics)
+*Antoine Obert (database optimizations, web gui)
+
+=== Thanks for their contribution ===
+
+*Philippe Gregoire (packaging, init script for RedHat-based systems)
+*Isaac Hailperin (init script for SLES)
+*Patrice Lucas (beta testing, configuration)
+*Diego Moreno (packaging, improved clnt/svr copy tool)
+*Manish Patel (testing and validation on FreeBSD)
+
+*...and all other robinhood users who gave useful feedback and suggestions!
+
+Hope to see your name here soon!
+
+
+
+{{TracNotice|{{PAGENAME}}}}

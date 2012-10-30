@@ -1,0 +1,72 @@
+
+== Howto: run several robinhood instances on multiple filesystems ==
+
+"service roibinhood start" starts 1 robinhood instance for each configuration file in "/etc/robinhood.d/tmpfs".
+
+Each of these files must have a different fs_path and a different database name.
+
+1) create 1 DB for each filesystem to be managed:
+
+<pre>
+rbh-config create_db robinhood_lustre1 clnt_host password
+rbh-config create_db robinhood_lustre2 clnt_host password
+...
+</pre>
+
+2) create 1 config file for each FS (you can use the "include" directive to have all common parameters in the same file):
+
+in "/etc/robinhood.d/tmpfs/lustre1.conf" :
+<pre>
+General {
+    fs_path = /mnt/lustre1;
+...
+}
+
+ListManager {
+        MySQL {
+                server = "dbhost";
+                db = "robinhood_lustre1";
+               ...
+        }
+}
+
+%include "includes/common_params.conf"
+</pre>
+
+in "/etc/robinhood.d/tmpfs/lustre2.conf" :
+<pre>
+General {
+    fs_path = /mnt/lustre2;
+...
+}
+
+ListManager {
+        MySQL {
+                server = "dbhost";
+                db = "robinhood_lustre2";
+               ...
+        }
+}
+
+%include "includes/common_params.conf"
+</pre>
+
+3) Start them all:
+<pre>
+[root@robinhost: ~]# service robinhood start
+ Starting Robinhood for /etc/robinhood.d/tmpfs/lustre1.conf [  OK  ]
+ Checking process status...                                 [  OK  ]
+ Starting Robinhood for /etc/robinhood.d/tmpfs/lustre2.conf [  OK  ]
+ Checking process status...                                 [  OK  ]
+</pre>
+
+4) Querying:
+
+When monitoring several filesystems, you need to specify a config file to "rbh-report" to query the right DB:
+<pre>
+rbh-report -i -f /etc/robinhood.d/tmpfs/lustre1.conf
+</pre>
+
+
+
+{{TracNotice|{{PAGENAME}}}}

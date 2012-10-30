@@ -1,0 +1,28 @@
+
+== How to's ==
+
+*[[MultiFS| Run several robinhood instances on multiple filesystems]]
+*[[QuotaAlert| Setup quota alerts (without purging files)]]
+*[[ManageOST| Manage Lustre OSTs (list files, purge OST...)]]
+*[[PeriodicTrigger| Simply purge files after some time (like find -atime +30 -delete)]]
+*[[GlobalTrigger| Maintain the filesystem usage between high/low thresholds]]
+*[[Fileclasses| Categorize files into FileClasses]]
+
+== Configuration templates ==
+
+Get examples of configuration files here: ConfigTemplates
+
+== Other articles ==
+
+*[[VersioningPolicy| Robinhood project: versioning policy]]
+
+== Article suggestions ==
+
+Send your suggestions for articles, topics you would like to be addressed here to [mailto:robinhood-support@lists.sf.net support mailing list].
+
+*Quick start manual for stats only
+*Safely test your purge policies
+
+
+
+{{TracNotice|{{PAGENAME}}}}

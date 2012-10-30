@@ -1,0 +1,66 @@
+
+<pre>
+#html
+<h2 class="welcome">Robinhood v2 architecture overview</h2>
+
+<p>Robinhood v2 supports all Robinhood v1 features for temporary filesystems management,
+but its internal architecture has been redesigned around a database engine, which offers a lot of benefits.<br>
+Robinhood v2 is also more customizable: alerts and policies can be defined using
+complex Boolean expression on file attributes.</p>
+
+<p>Its internal architecture is represented below:</p>
+
+<IMG src="http://robinhood.sf.net/images/arch_v2.gif" border="0">
+
+<H3>The List Manager</H3>
+
+<p>The <b>List Manager</b> is an internal layer for managing persistent lists of entries.</p>
+
+<p>In Robinhood v2, this list is stored in a database instead of in-memory for Robinhood v1,
+which offers a lot of benefits:
+<ul>
+	<li>It can manage larger filesystems, because the size of its list is no more limited by the memory of the machine.</li>
+	<li>Purges can be triggered at any time, even after a system crash, because the list is persistent.</li>
+	<li>Robinhood v2 can be split in several daemons running on several nodes, for more scalability: there is no direct communication between
+	    several robinhood instances, they are only clients of the same remote database.</li>
+	<li>Administrators can retrieve custom and complex reports about filesystem content using a very standard DB language (SQL).</li>
+	<li>It can manage a transactionnal stream of events as input (basically, Lustre's MDT ChangeLog) without loosing events,
+	    because it impacts those events in its database using transactions.</li>
+
+</ul>
+</p>
+
+<h3>Info Collectors</h3>
+
+<p> Several types of inputs can be considered for monitoring a FileSystem, and updating Robinhood's database: namespace scans, stream of events, pre-generated lists of entries...<br>
+Each type of input is managed by a dedicated module called <b>Info Collector</b>. Info Collectors provide raw data that is then processed in the EntryProcessor pipeline.</p>
+
+<h3>The Entry Processor</h3>
+
+<p>The processing of incoming data (from Info Collectors) must be as parallelized as possible, for being able to deal with large filesystems and/or bunches of events.<br>
+Info Collectors push entries to a pipeline, where a dedicated pool of threads process them in parallel and asynchronously (so this doesn't block input stream).<br>
+Basically, common pipeline operations are:
+<ul>
+	<li>Getting object attributes</li>
+	<li>Checking if entry is up-to-date in database</li>
+	<li>Getting stripe info if it is not already known</li>
+	<li>Checking white-list and penalty rules for the entry</li>
+
+	<li>Checking alert rules and sending alerts to administrators</li>
+	<li>Finally insert/update the entry to the database</li>
+</ul>
+</p>
+
+<h3>Migration Trigger and Resource Monitor</h3>
+
+<p>The Migration Trigger issues "copy-out" (i.e. migration) orders. It periodically retrieves a list of "dirty" entries from the List Manager according to a given migration policy.</p>
+
+<p>The <b>Resource Monitor</b> checks filesystem usage (using <i>statfs</i>) and OST usage (using <i>liblustreapi</i>).
+When usage exceeds a high watermark, it retrieves a list of entries from the List Manager and submit files to a pool of purge threads.
+ Those threads check entries before removing them: they retrieve their last access/modification time to make sure entries haven't been accessed in the meanwhile.</p>
+
+</pre>
+
+
+
+{{TracNotice|{{PAGENAME}}}}

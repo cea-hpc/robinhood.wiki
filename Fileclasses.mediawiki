@@ -1,0 +1,74 @@
+
+== Howto: Categorize files into FileClasses ==
+
+=== Overview ===
+
+The goal of this article is to get an overview of your FS content by defining file classes.
+
+Fileclass definition is very flexible and can be based on any set of file attributes.
+
+Example of fileclass definition:
+<pre>
+   FileClass BigLogs {
+      Definition {
+           type == file
+           and size > 100MB
+           and ( name == "*.log" or path == "/fs/logdir") }
+   }
+</pre>
+
+File class stats can be retrieved using '--class-info' option of rbh-report:
+<pre>
+> rbh-report --class-info --csv
+FileClass,     count,         spc_used,     avg_size
+Class_X  ,      1100,       1153433600,     10485760
+Class_Y  ,     10139,     378007123968,     3728667
+</pre>
+
+This makes it possible to build nice charts like this (using rrdtools):
+
+[[Image(fileclasses.jpg)]]
+
+=== How to configure FileClasses ===
+
+1) Define all your file classes in the "Filesets" section of the config file:
+<pre>
+Filesets {
+   FileClass classA {
+      Definition { size >= 1KB }
+   }
+   FileClass classB {
+      Definition { name == "*.o" }
+   }
+}
+</pre>
+
+2) This second point is quite confusing and this certainly has to be reconsidered for future versions of Robinhood:
+FileClasses are only matched if they are referenced in a policy, basically because you may want
+to have different file classification for the purge policy, the file migration policy, etc...
+
+So you need to reference them in a purge policy, even if you don't perform purges on your filesystem:
+<pre>
+purge_policies {
+    policy matched_files {
+       target_fileclass = classA;
+       target_fileclass = classB;
+       condition { last_access > 10000d }
+    }
+    policy default {
+       condition { last_access > 10000d }
+    }  
+}
+</pre>
+
+NB: FileClasses are matched in the order they appear in the policies. So, if ClassB is a subset of ClassA in this example, no file will be categorized as ClassB because ClassA is matched before.
+
+'''Important:''' if you don't want robinhood daemon to apply these purge policies, make sure
+RBH_OPT is NOT empty and does NOT include "--purge" in /etc/sysconfig/robinhood.<br>
+Basically, you can set: <tt>RBH_OPT="--scan"</tt> so robinhood daemon only performs scans.
+
+3) Then, after the next scan, the Fileclasses report will be available.
+
+
+
+{{TracNotice|{{PAGENAME}}}}

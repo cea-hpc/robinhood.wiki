@@ -1,0 +1,39 @@
+
+== Documentation ==
+
+=== Scratch FileSystem management ===
+
+This is the most common mode of Robinhood. It is distributed under the following RPM name : "robinhood-tmp_fs_mgr".<br>
+It implements the following features:
+*audit FS content, accounting
+*custom alerts on filesystem entries
+*purge old unsed files, using various triggers (disk usage, user quota...)
+*remove empty directories that have not been accessed for a long time
+
+The following documentation is available :
+*[http://sourceforge.net/projects/robinhood/files/robinhood/2.3.4/doc/robinhood_v234_tmp_fs_mgr-tutorial.pdf/download Install & config tutorial] (pdf)
+*[http://sourceforge.net/projects/robinhood/files/robinhood/2.3.4/doc/robinhood_v234_tmp_fs_mgr-admin_guide.pdf/download Full admin guide] (pdf)
+
+=== Filesystem Backup ===
+
+This mode makes it possible to backup a Lustre v2.x filesystem to an external storage.<br>
+It tracks modifications in the filesystem, and copy modified files to the backend storage,
+according to admin-defined migration policies.<br>
+Thus, it makes it possible to recover filesystem content after a disaster,
+and also allows "soft-rm" for files that have been accidentally deleted.
+
+=== Lustre-HSM binding ===
+
+This documentation is available here for '''preview''' purpose.<br>
+The related robinhood mode won't be available until the Lustre-HSM binding feature
+is integrated to the official Lustre distribution.
+
+*[http://robinhood.sourceforge.net/files/Lustre-HSM_PolicyEngine_v212_admin_guide.pdf Robinhood for Lustre-HSM: admin guide] (pdf)
+
+=== Robinhood internals ===
+
+*[[Robinhoodv2Archi| Internal architecture]]
+
+
+
+{{TracNotice|{{PAGENAME}}}}

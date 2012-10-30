@@ -1,0 +1,32 @@
+
+== Maintain the filesystem usage between high/low thresholds ==
+
+1) In the config file, define a "global_usage" trigger with high and low thresholds:
+
+<pre>
+purge_trigger {
+    trigger_on = global_usage;
+    high_threshold_pct = 90%;
+    low_threshold_pct = 87%;
+    # check df every 15min:
+    check_interval = 15min ;
+}
+</pre>
+
+2) Define (at least) a default case for purge policy:
+
+<pre>
+Purge_Policies {
+    Policy default {
+      # never purge files accessed within the last 6 hours
+      condition { last_access > 6h }
+    }
+}
+</pre>
+
+3) Make sure RBH_OPT includes "--purge" option in /etc/sysconfig/robinhood<br>
+then start the deamon with: <tt>service robinhood start</tt>
+
+
+
+{{TracNotice|{{PAGENAME}}}}

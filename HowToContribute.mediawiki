@@ -1,0 +1,17 @@
+
+== How to contribute ==
+
+There are various ways to contribute to the project, and help offering a better service to filesystem administrators:
+*If you are a filesystem admin, you can help by giving feedback and suggestions to improve it and make it easier to install and configure.
+*As an advanced system admin, you can help for packaging and admin scripts (start script, installation/configuration process, administration, ...).
+*As a developper, you can help investigating/fixing issues you state, and help implementing the features you would like to have in the software.
+
+If you look for ideas of things to do in Robinhood,
+you can take a look at opened tickets for incoming features in ticket report {9}.
+
+
+[mailto:robinhood-devel@lists.sf.net development mailing list] is the point of contact for incoming contributions, and for discussions about new features.
+
+
+
+{{TracNotice|{{PAGENAME}}}}
