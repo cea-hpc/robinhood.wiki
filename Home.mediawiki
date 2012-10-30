@@ -1,11 +1,12 @@
 
 <pre>
-#html
+<html>
 <table border="0" width="100%"><tr>
 <td width="70px"><img src="http://robinhood.sourceforge.net/images/logo_rh.gif"></td>
 <td align="left"><h1 style="color:#413839">Robinhood - Policy Engine</h1></td>
 <td width="70px"><A HREF="http://www.cea.fr/english_portal"><img  border="0" src="http://robinhood.sourceforge.net/images/logo_cea.gif"></A></td>
 </tr></table>
+</html>
 </pre>
 <pre>
 #div style="float: right; font-size: 90%; margin: 0 2em; padding: 1em; text-align: center; background: #eee; border: 2px outset #ddd; line-height: 3ex"
