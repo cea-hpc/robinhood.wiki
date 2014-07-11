@@ -8,7 +8,7 @@ Originally developped for HPC, it has been designed to perform all its tasks in 
 Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Licence_CeCILL-C_V1-en.html) license, which is a French transposition of the [GNU LGPL](http://www.gnu.org/licenses/lgpl.html) and is fully LGPL-compatible. 
 
 ### Main features
-* User/group usage accounting, including file size profile
+* User/group usage accounting, including file size profiling
 * Extra-fast 'du' and 'find' clones
 * Customizable alerts on filesystem entries
 * Aware of Lustre OSTs and pools
