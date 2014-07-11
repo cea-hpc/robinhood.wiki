@@ -1,5 +1,4 @@
-### robinhood policy engine
-![robinhood logo](http://robinhood.sourceforge.net/images/logo_rh.gif)
+### robinhood policy engine ![robinhood logo](http://robinhood.sourceforge.net/images/logo_rh.gif)
 
 This page is under construction.
 
