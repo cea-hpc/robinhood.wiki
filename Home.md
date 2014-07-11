@@ -18,10 +18,14 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 * Deferred removal (soft-rm) policy
 * Filesystem disaster recovery
 
-### Downloads
+### Resources
 * Download the last version: [robinhood 2.5.2](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.2) (2014/05/21)
 * Download the [pdf documentation](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.2/doc)
 * [Quick tour (pdf)](http://robinhood.sourceforge.net/files/LUG13-robinhood.pdf)
+* [Browse code](http://github.com/cea-hpc/robinhood)
+* Checkout git repository: `git clone https://github.com/cea-hpc/robinhood.git`
+* [[ChangeLog]]
+* [[Roadmap]]
 
 ### Get support
 * Send a mail to the support mailing list: robinhood-support@lists.sf.net
