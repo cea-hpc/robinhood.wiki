@@ -3,7 +3,8 @@
 
 * [Quick tour](http://robinhood.sourceforge.net/files/LUG13-robinhood.pdf)
 
+* [Subscribe robinhood-news](http://lists.sourceforge.net/lists/listinfo/robinhood-news)
+
 * [Mail robinhood-support](mailto:robinhood-support@lists.sf.net)
 
-* [Subscribe robinhood-news](http://lists.sourceforge.net/lists/listinfo/robinhood-news)
 
