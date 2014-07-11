@@ -7,4 +7,4 @@
 
 * [Mail robinhood-support](mailto:robinhood-support@lists.sf.net)
 
-
+* [Wiki home](https://github.com/cea-hpc/robinhood/wiki)
