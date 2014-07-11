@@ -1,4 +1,3 @@
-
 == Version history ==
 
 === robinhood 2.5.2 ===
@@ -50,24 +49,22 @@ Release date: February 13, 2014
 
 rbh-diff:
 *new command to detect differences between the filesystem and the information in robinhood database.
-*option "--apply=fs" for disaster recovery purpose: restore the filesystem
-   metadata from robinhood DB.
-*makes it possible to rebuild a Lustre MDT from scratch, or from a LVM snapshot
-   (see [http://sourceforge.net/projects/robinhood/files/robinhood/2.5.0-beta1/doc/rbh25-disaster_recovery.pdf/download robinhood 2.5 Disaster Recovery Guide] for more details).
+*option "--apply=fs" for disaster recovery purpose: restore the filesystem metadata from robinhood DB.
+*makes it possible to rebuild a Lustre MDT from scratch, or from a LVM snapshot  
+(see [robinhood 2.5 Disaster Recovery Guide](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.0-beta1/doc/rbh25-disaster_recovery.pdf/download) for more details).
 
 database:
 *new namespace implementation in database with new NAMES table (Cray contribution)
 **fixes/improves hardlink support
 **fixes/improves Lustre ChangeLog hardlink/rename/unlink support
 **saves DB storage space
-*database request batching: significantly increase database ingest rate.
- No longer needs innodb_flush_log_at_tx_commit != 1 to speed up DB operations.
-*additional information in DB that can help for disaster recovery:
-   symlink info, access rights, stripe object indexes, stripe order, nlink...
+*database request batching: significantly increase database ingest rate. No longer needs innodb_flush_log_at_tx_commit != 1 to speed up DB operations.
+*additional information in DB that can help for disaster recovery:  
+symlink info, access rights, stripe object indexes, stripe order, nlink...
 *set default commit behavior to transaction (prevent from DB inconsistencies)
 *optimized multi-table requests
-*optimization: minimized attribute set in DB update operations
-   (don't update attributes that didn't change)
+*optimization: minimized attribute set in DB update operations  
+(don't update attributes that didn't change)
 *Fix: deal with mysql case insensitivity for string matching
 *triggers and stored procedures versioning mechanism
 *prevent from overflows for large INSERT requests, wide stripes...
@@ -79,8 +76,7 @@ scanning:
 **better detection of removed entries vs. entries moved from a directory to another.
 **partial scans can be used for initial DB population (even if the DB is initially empty).
 *dealing with dead/deactivated OSTs: don't remove entries from DB if stat() returns ESHUTDOWN.
-*garbage collection of removed entries in DB is a long operation when terminating a scan (and even more
-   when terminating a partial scan). Added --no-gc option to skip it (recommanded for partial scans).
+*garbage collection of removed entries in DB is a long operation when terminating a scan (and even more when terminating a partial scan). Added --no-gc option to skip it (recommanded for partial scans).
 *automatically enabling --no-gc if the DB is initially empty (eg. for initial scan).
 *optimization: use *at() functions (openat, fstatat) and readdir by chunk (using getdents) instead of POSIX lstat() and readdir_r().
 *optimization: use NOATIME flag to access entries as much as possible
@@ -88,13 +84,8 @@ scanning:
 *new --diff option for robinhood --scan and --readlog: output detected changes in a diff-like format.
 
 Lustre changelogs:
-*changelog batching (Cray contribution): to speed up changelog processing,
-   robinhood retains changelog records in memory a short time,
-   to aggregate similar/redundant Changelog records on the same entry before
-   updating its database.
-*support multiple changelog readers (for DNE) as multiple threads (default)
-   or as multiple processes, possibly on different hosts, by giving a MDT index
-   to --readlog option.
+*changelog batching (Cray contribution): to speed up changelog processing, robinhood retains changelog records in memory a short time, to aggregate similar/redundant Changelog records on the same entry before updating its database.
+*support multiple changelog readers (for DNE) as multiple threads (default) or as multiple processes, possibly on different hosts, by giving a MDT index to --readlog option.
 *resilience to filesystem umount/mount.
 
 rbh-report:
@@ -109,16 +100,12 @@ rbh-find:
 
 robinhood-backup:
 *by default, use a built-in copy function to avoid the cost of forking copy commands.
-*rbh-backup-rebind: tool to rebind an entry in the backend if its fid changed in the filesystem
-   for any reason (file copied to a new one to change its stripe, etc...)
+*rbh-backup-rebind: tool to rebind an entry in the backend if its fid changed in the filesystem for any reason (file copied to a new one to change its stripe, etc...)
 *rbh-backup-recov new features and options:
 **--list (list information about entries to be recovered)
-**--ost <ost_set> to only recover entries for a given set of OSTs (support range notation):
-  the basic use-case is OST disaster recovery.
-**--since <time> to only recover entries modified since a given date:
-  the basic use case is after restoring an OST snapshot.
-*symlinks archiving to backend made optional (new parameter 'archive_symlinks')
-  as they can now be restored using robinhood database information.
+**--ost <ost_set> to only recover entries for a given set of OSTs (support range notation): the basic use-case is OST disaster recovery.
+**--since <time> to only recover entries modified since a given date: the basic use case is after restoring an OST snapshot.
+*symlinks archiving to backend made optional (new parameter 'archive_symlinks') as they can now be restored using robinhood database information.
 *new parameter: sync_archive_data: force sync'ing data to disk to finalize the copy.
 
 configuration:
@@ -149,11 +136,9 @@ Release date: August 01, 2013
 **[fix] fix segfault in import command when uid/gid can't be resolved.
 **[rbh-report] fix bad display of total volume with -u or -g.
 *Migration policy features and optimizations:
-**[feature] new parameter 'lru_sort_attr' to select LRU sort criteria for policy application.
-    Previously based on last modification time, it can now be one of: creation, last_archive, last_mod, last_access.
+**[feature] new parameter 'lru_sort_attr' to select LRU sort criteria for policy application. Previously based on last modification time, it can now be one of: creation, last_archive, last_mod, last_access.
 **[feature] special meaning for condition 'last_archive == 0': matches entries that have never been archived.
-**[feature] suspend migration if copy error rate exceed a threshold.
-    This is controled by 'suspend_error_pct' and 'suspend_error_min' parameters.
+**[feature] suspend migration if copy error rate exceed a threshold. This is controled by 'suspend_error_pct' and 'suspend_error_min' parameters.
 **[stats] migration stats while migration is running: added skipped and error counters.
 **[optim] avoid rechecking ignored entries at each pass
 **[optim] smoother feeding of migration workers queue
