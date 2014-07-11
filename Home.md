@@ -1,6 +1,6 @@
 ## ![robinhood logo](http://robinhood.sourceforge.net/images/logo_rh.gif) Robinhood Policy Engine
 
-Robinhood Policy Engine is a versatile tool to manage contents of large file systems. It maintains a replicate of filesystem medatada in a database that can be queried at will. It makes it possible to schedule mass action on filesystem entries by defining attribute-based policies, provides fast 'find' and 'du' enhanced clones, gives to administrators an overall view of filesystem contents through its web UI and command line tools.
+Robinhood Policy Engine is a versatile tool to manage contents of large file systems. It maintains a replicate of filesystem medatada in a database that can be queried at will. It makes it possible to schedule mass action on filesystem entries by defining attribute-based policies, provides fast 'find' and 'du' enhanced clones, gives to administrators an overall view of filesystem contents through its web UI and command line tools.  
 It supports any POSIX filesystem and implements advanced features for  [Lustre](https://wiki.hpdd.intel.com) filesystems (list/purge files per OST or pool, read MDT changelogs...)
 
 Originally developped for HPC, it has been designed to perform all its tasks in parallel, so it is particularly adapted for running on large filesystems with millions of entries and petabytes of data. But of course, you can take benefits of all its features for managing smaller filesystems, like '/tmp' of workstations.
@@ -18,11 +18,14 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 * Deferred removal (soft-rm) policy
 * Filesystem disaster recovery
 
-### Wiki and resources
+### Downloads
+* Download the last version: [robinhood 2.5.2](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.2) (2014/05/21)
+* Download the [pdf documentation](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.2/doc)
 
-Due to Sourceforge Hosted Apps shutdown, robinhood web site is temporarily not available.
+### Get support
+* Send a mail to the support mailing list: robinhood-support@lists.sf.net
 
-For any question about robinhood, you can:
-* refer to the pdf documentation: http://sourceforge.net/projects/robinhood/files/robinhood/2.5.2/doc
-* send a question to the support mailing list: robinhood-support@lists.sf.net
-
+### Mailing lists
+Get updated by subscribing those mailing lists:
+* [robinhood-news](http://lists.sourceforge.net/lists/listinfo/robinhood-news): announcement of new releases.
+* [robinhood-support](http://lists.sourceforge.net/lists/listinfo/robinhood-support): user discussions and support.
