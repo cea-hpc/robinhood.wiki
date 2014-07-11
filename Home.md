@@ -1,4 +1,4 @@
-# ![robinhood logo](http://robinhood.sourceforge.net/images/logo_rh.gif) Robinhood Policy Engine
+## ![robinhood logo](http://robinhood.sourceforge.net/images/logo_rh.gif) Robinhood Policy Engine
 
 Robinhood Policy Engine is a versatile tool to manage contents of large file systems. It maintains a replicate of filesystem medatada in a database that can be queried at will. It makes it possible to schedule mass action on filesystem entries by defining attribute-based policies, provides fast 'find' and 'du' enhanced clones, gives to administrators an overall view of filesystem contents through its web UI and command line tools.
 It supports any POSIX filesystem and implements advanced features for  [Lustre](https://wiki.hpdd.intel.com) filesystems (list/purge files per OST or pool, read MDT changelogs...)
@@ -7,7 +7,7 @@ Originally developped for HPC, it has been designed to perform all its tasks in 
 
 Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Licence_CeCILL-C_V1-en.html) license, which is a French transposition of the [GNU LGPL](http://www.gnu.org/licenses/lgpl.html) and is fully LGPL-compatible. 
 
-## Main features
+### Main features
 * User/group usage accounting, including file size profile
 * Extra-fast 'du' and 'find' clones
 * Customizable alerts on filesystem entries
@@ -18,7 +18,7 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 * Deferred removal (soft-rm) policy
 * Filesystem disaster recovery
 
-## Wiki and resources
+### Wiki and resources
 
 Due to Sourceforge Hosted Apps shutdown, robinhood web site is temporarily not available.
 
