@@ -39,7 +39,7 @@ Release date: February 13, 2014
 '''Major features and changes in this version:'''
 
 *Filesystem disaster recovery features (especially for Lustre)
-**for more details: see [robinhood 2.5 Disaster Recovery Guide](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.0-final/doc/rbh25-disaster_recovery.pdf/download).
+**for more details: see [http://sourceforge.net/projects/robinhood/files/robinhood/2.5.0-final/doc/rbh25-disaster_recovery.pdf/download robinhood 2.5 Disaster Recovery Guide].
 *New namespace management (new DB schema to properly handle hardlinks, rename operations...)
 *Scanning and changelog processing optimizations
 *Database optimizations (requests batching)
@@ -51,7 +51,7 @@ rbh-diff:
 *new command to detect differences between the filesystem and the information in robinhood database.
 *option "--apply=fs" for disaster recovery purpose: restore the filesystem metadata from robinhood DB.
 *makes it possible to rebuild a Lustre MDT from scratch, or from a LVM snapshot  
-(see [robinhood 2.5 Disaster Recovery Guide](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.0-beta1/doc/rbh25-disaster_recovery.pdf/download) for more details).
+(see [http://sourceforge.net/projects/robinhood/files/robinhood/2.5.0-final/doc/rbh25-disaster_recovery.pdf/download robinhood 2.5 Disaster Recovery Guide] for more details).
 
 database:
 *new namespace implementation in database with new NAMES table (Cray contribution)
