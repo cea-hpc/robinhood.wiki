@@ -29,3 +29,6 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 Get updated by subscribing those mailing lists:
 * [robinhood-news](http://lists.sourceforge.net/lists/listinfo/robinhood-news): announcement of new releases.
 * [robinhood-support](http://lists.sourceforge.net/lists/listinfo/robinhood-support): user discussions and support.
+
+Get involved in robinhood development:
+* [robinhood-devel](http://lists.sourceforge.net/lists/listinfo/robinhood-devel): design and coding discussions.
