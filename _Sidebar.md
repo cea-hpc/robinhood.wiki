@@ -6,5 +6,3 @@
 * **[Subscribe robinhood-news](http://lists.sourceforge.net/lists/listinfo/robinhood-news)**
 
 * **[Mail robinhood-support](mailto:robinhood-support@lists.sf.net)**
-
-* **[Wiki home](https://github.com/cea-hpc/robinhood/wiki)**
