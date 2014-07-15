@@ -25,7 +25,7 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 * [Browse code](http://github.com/cea-hpc/robinhood)
 * Checkout git repository: `git clone https://github.com/cea-hpc/robinhood.git`
 * [[ChangeLog]]
-* [[Roadmap]]
+* [Roadmap](http://github.com/cea-hpc/robinhood/issues/milestones)
 
 ### Get support
 * Send a mail to the support mailing list: robinhood-support@lists.sf.net
