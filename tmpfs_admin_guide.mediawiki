@@ -1,146 +1,21 @@
-= Robinhood PolicyEngineAdmin GuideTemporary Filesystem Manager =
-<center>v2.5.2</center>
+= Admin Guide for Temporary Filesystem Manager mode (tmpfs) =
 
+robinhood v2.5.2
 
-<center>May 21st, 2014</center>
+May 21st, 2014
 
+Contact: robinhood-support@lists.sourceforge.net
 
-<center><nowiki><robinhood-support@lists.sourceforge.net></nowiki></center>
-
-= Table of contents =
-[#__RefHeading__13_2004689950 1 Software presentation4]
-
-[#__RefHeading__15_2004689950 1.1 Overview4]
-
-[#__RefHeading__17_2004689950 1.2 Execution modes5]
-
-[#__RefHeading__19_2004689950 1.3 Internal architecture overview5]
-
-[#__RefHeading__21_2004689950 2 First steps with Robinhood6]
-
-[#__RefHeading__23_2004689950 2.1 Compiling and installing6]
-
-[#__RefHeading__25_2004689950 2.1.1 Install from RPM6]
-
-[#__RefHeading__27_2004689950 2.1.2 Build and install from the source tarball6]
-
-[#__RefHeading__29_2004689950 2.2 Robinhood service7]
-
-[#__RefHeading__31_2004689950 2.3 Command line options8]
-
-[#__RefHeading__33_2004689950 2.4 Signals9]
-
-[#__RefHeading__35_2004689950 2.5 Creating the database10]
-
-[#__RefHeading__37_2004689950 2.6 Enabling Lustre Changelogs11]
-
-[#__RefHeading__39_2004689950 3 Writing configuration file11]
-
-[#__RefHeading__41_2004689950 3.1 Syntax11]
-
-[#__RefHeading__43_2004689950 3.2 Configuration template and default parameters15]
-
-[#__RefHeading__45_2004689950 3.3 General parameters16]
-
-[#__RefHeading__47_2004689950 3.4 Log and alerts parameters16]
-
-[#__RefHeading__49_2004689950 3.5 File classes18]
-
-[#__RefHeading__51_2004689950 3.6 Purge policies18]
-
-[#__RefHeading__53_2004689950 3.7 Purge triggers20]
-
-[#__RefHeading__55_2004689950 3.8 Purge parameters22]
-
-[#__RefHeading__57_2004689950 3.9 Specifying ‘rmdir’ policy23]
-
-[#__RefHeading__59_2004689950 3.10 ‘Rmdir’ parameters24]
-
-[#__RefHeading__61_2004689950 3.11 Periodic fileclass matching24]
-
-[#__RefHeading__63_2004689950 3.12 Periodic information update when handling Lustre changelogs24]
-
-[#__RefHeading__65_2004689950 3.13 Database parameters25]
-
-[#__RefHeading__67_2004689950 3.14 Filesystem scan parameters26]
-
-[#__RefHeading__69_2004689950 3.15 Lustre 2.x changelog parameters27]
-
-[#__RefHeading__71_2004689950 [new 2.5] Lustre Changelog batching (optimization)28]
-
-[#__RefHeading__73_2004689950 [new 2.5] Reading Changelogs with Lustre DNE28]
-
-[#__RefHeading__75_2004689950 [new 2.5] Dealing with old Changelogs bugs29]
-
-[#__RefHeading__77_2004689950 3.16 Entry processor pipeline options29]
-
-[#__RefHeading__79_2004689950 4 Reporting tool (rbh-report)32]
-
-[#__RefHeading__81_2004689950 4.1 Overview32]
-
-[#__RefHeading__83_2004689950 4.2 Command line32]
-
-[#__RefHeading__85_2004689950 4.3 Reports33]
-
-[#__RefHeading__87_2004689950 5 rbh-find38]
-
-[#__RefHeading__89_2004689950 5.1 Overview38]
-
-[#__RefHeading__91_2004689950 5.2 Syntax38]
-
-[#__RefHeading__93_2004689950 5.3 Performance39]
-
-[#__RefHeading__95_2004689950 6 rbh-du40]
-
-[#__RefHeading__97_2004689950 6.1 Overview40]
-
-[#__RefHeading__99_2004689950 6.2 Syntax40]
-
-[#__RefHeading__101_2004689950 6.3 Performance40]
-
-[#__RefHeading__16330_104978877 7 [new 2.5] rbh-diff41]
-
-[#__RefHeading__16332_104978877 7.1 Overview41]
-
-[#__RefHeading__16334_104978877 7.2 Syntax41]
-
-[#__RefHeading__16336_104978877 7.3 Output overview42]
-
-[#__RefHeading__103_2004689950 8 Web interface42]
-
-[#__RefHeading__105_2004689950 8.1 Overview42]
-
-[#__RefHeading__107_2004689950 8.2 Installation and configuration43]
-
-[#__RefHeading__109_2004689950 9 Configuration and admin helper (rbh-config)43]
-
-[#__RefHeading__111_2004689950 10 Performance tunings44]
-
-[#__RefHeading__113_2004689950 10.1 Lustre tunings and workarounds44]
-
-[#__RefHeading__115_2004689950 10.2 Linux kernel tunings44]
-
-[#__RefHeading__117_2004689950 10.3 Optimize scanning vs reporting speed44]
-
-[#__RefHeading__119_2004689950 10.4 Database tunings45]
-
-[#__RefHeading__16222_306650062 10.5 DB operation batching vs. multi-threading46]
-
-[#__RefHeading__16338_104978877 11 Getting help46]= Software presentation =
 == Overview ==
 “Robinhood Policy Engine” is an Open-Source software developed at CEA/DAM for monitoring and purging large temporary filesystems. It is designed in order to perform all its tasks in parallel, so it is particularly adapted for managing large file systems with millions of entries and petabytes of data. Moreover, it is Lustre capable i.e. it can monitor usage per OST and also purge files per OST and/or OST pools.
 
-
 A specific mode of Robinhood also makes it possible to synchronize a cluster filesystem with a HSM by applying admin-defined migration and purge policies. However, this document only deals with temporary filesystem management purpose.
 
-
 Temporary filesystem management mainly consists of the following aspects:
-
 
 * Scan a large filesystem quickly, to build/update a list of candidate files in a database. This persistent storage ensures that a list of candidates is always available if a purge is needed (for freeing space in filesystem). Scanning is done using a parallel algorithm for best efficiency;
 
 '''With Lustre v2, scanning is no longer needed '''thanks to Lustre MDT Changelog mechanism. '''Robinhood’s database is updated in soft real-time and you can use‘rbh-find’ and ‘rbh-du’ commands to query your file system faster than ever!'''
-
 
 * Monitor filesystem and Lustre OST usage, in order to maintain them below a given threshold. If a storage unit exceeds the threshold, it then takes the most recent list of files and purges them in the order of their last access/modification time. It can also only purge the files of a given OST. Purge operations are also performed in parallel so it can quickly free disk space;
 
@@ -150,41 +25,33 @@ Temporary filesystem management mainly consists of the following aspects:
 
 All those actions are done according to very customizable policies. Thus, it makes it possible for you to preserve data of nice and responsible users, and penalize “abusers” and harmful behaviors… That’s why it is called Robinhood ;-)
 
-
 Thanks to all of its features, Robinhood will help you to preserve the quality of service of your filesystem and avoid problematic situations.
-
 
 == Execution modes ==
 Robinhood can be executed in 2 modes:
-
 * As an ever-running daemon.
 * As a “one-shot” command you can execute whenever you want.
 
 In the daemon mode: 
-
 * Robinhood regularly refreshes its list of filesystem entries by scanning the filesystem it manages, and populating a database with this information.If you run it on a Lustre v2 file system, it continuously reads MDT changelogs to update its database in soft real-time.
 * It regularly monitors filesystem and OST usage, and purge entries whenever needed;
 * It also regularly checks empty, unused directories, if you enabled this feature.
 
 In one-shot mode, each action is made once, and then the program exits:
-
 * It scans the filesystem once and update its database;With Lustre v2, it reads MDT Changelogs currently stacked;
 * It checks filesystem and OST usage, and purge entries only if needed;
 * It checks empty directories, if you enabled this feature.
 
 Note that you can use any combination of actions in daemon and one-shot mode. For example, you can make a daily scan of the filesystem (as a one-shot scan) and have a Robinhood daemon that only checks for filesystem and OST usage and purge entries when needed.
 
-
 == Internal architecture overview ==
 Robinhood v2 uses a database engine for managing its list of filesystem entries, which offers a lot of benefits:
-
 * It can manage larger filesystems, because the size of its list is not limited by the memory of the machine.
 * The list it builds is persistent, so it can immediately purge filesystem entries, even after the daemon restarted. This also makes ‘one-shot’ runs possible.
 * Scan and purge actions can be run on different nodes: no direct communication is needed between them; they only need to be database clients.
 * Administrator can collect custom and complex statistics about filesystem content using a very standard language (SQL).
 
 Filesystem entry processing is highly parallelized: a pool of threads is dedicated to scanning the namespace (readdir operations). Those threads then push listed entries to a pipeline. Then, other operations are performed asynchronously by another pool of threads:
-
 * Getting attributes;
 * Checking if entry is up-to-date in database;
 * Getting stripe info if it is not already known;
@@ -194,7 +61,6 @@ Filesystem entry processing is highly parallelized: a pool of threads is dedicat
 Thanks to its Boolean expression engine, Robinhood policies and alert rules are flexible and easy to configure. A large range of attributes can be tested: name, path, type, owner, group, size, access or modification time, extended attributes, depth in namespace tree, number of entries in directory…
 
 Various ways of triggering purges, to fit everyone’s need:
-
 * Purge triggers can be based on thresholds on OST usage or filesystem usage;
 * Quota-like triggers can also be specified: if a given user or group exceeds a specified volume of data, then a purge is triggered on its files;
 * Purge can be triggered when the inode count of a filesystem exceed a threshold.
@@ -203,105 +69,79 @@ Various ways of triggering purges, to fit everyone’s need:
 == Compiling and installing ==
 === Install from RPM ===
 Pre-generated RPMs can be downloaded on sourceforge, for the following configurations:
-
 * x86_64 architecture , RedHat 5/6 Linux family
 * MySQL database 5.x
 * Posix filesystems, Lustre 1.8, 2.1, 2.2, 2.3, 2.4, 2.5
 
-Purpose specific RPM: robinhood-tmpfsIt must be installed on a filesystem client.
+Purpose specific RPM: '''robinhood-tmpfs'''. It must be installed on a filesystem client.
 
 It includes:
-
 * ‘robinhood’ daemon
 * Reporting and other commands: ‘rbh-report’, ‘rbh-find’, ‘rbh-du’ and 'rbh-diff'
 * configuration templates
 * /etc/init.d/robinhood init script
 
-Admin RPM (all purposes): robinhood-adm
+Admin RPM (all purposes): '''robinhood-adm'''
 
 Includes ‘rbh-config’ configuration helper. It is useful on the database host and Lustre MDS.
 
-
-robinhood-webgui RPM installs a web interface to visualize stats from Robinhood database.It must be installed on a HTTP server.
+'''robinhood-webgui''' RPM installs a web interface to visualize stats from Robinhood database.It must be installed on a HTTP server.
 
 See section 8 for more details about this interface.
-
 
 === Build and install from the source tarball ===
 It is advised to build a RPM from sources on your target system, so the program will have a better compatibility with your local Lustre and database version.
 
-
 First, make sure the following packages are installed on your machine:
-
 * mysql-devel
 * lustre API library (if Robinhood is to be run on a Lustre filesystem):‘/usr/include/liblustreapi.h’ and ‘/usr/lib/liblustreapi.a’ are installed by Lustre rpm.
 
-Retrieve Robinhood tarball from sourceforge: [http://sourceforge.net/projects/robinhood/ http://sourceforge.net/projects/robinhood]/files
+Retrieve Robinhood tarball from sourceforge: [http://sourceforge.net/projects/robinhood/files]
 
 Unzip and untar the sources:
-
-
-tar zxvf robinhood-2.5.2.tar.gz
-
-cd robinhood-2.5.2
-
+<pre>tar zxvf robinhood-2.5.2.tar.gz
+cd robinhood-2.5.2</pre>
 
 Then, use the “configure” script to generate Makefiles:
-
 * use the --with-purpose=TMPFS option for using it as a temporary filesystem manager;
-
-./configure --with-purpose=TMPFS
-
+<pre>./configure --with-purpose=TMPFS</pre>
 
 Other ‘./configure’ options:
-
 * You can change the default prefix of installation path (default is /usr) using:‘<nowiki>--prefix=<path></nowiki>’
 * If you want to disable Lustre specific features (getting stripe info, purge by OST…), use the ‘--disable-lustre’ option.
 
 Finally, build the RPMs:
-
-make rpm
-
+<pre>make rpm</pre>
 
 <nowiki>RPMs are generated in the ‘rpms/RPMS/<arch>’ directory. RPM is eventually tagged with the lustre version it was built for.</nowiki>
 
-
-NOTE: rpmbuild compatibility
-
+'''NOTE: rpmbuild compatibility'''
 
 Robinhood spec file (used for generating the RPM) is written for recent Linux distributions (RH5 and later). If you have troubles generating robinhood RPM (e.g. undefined rpm&nbsp;macros), you can switch to the older spec file (provided in the distribution tarball):
-
+<pre>
 > mv robinhood.old_spec.in robinhood.spec.in
-
 > ./configure ….
-
 > make rpm
-
+</pre>
 
 == Robinhood service ==
 Installing the rpm creates a ‘robinhood’ service. You can enable it like this:> chkconfig robinhood on
 
-
 This service starts one ‘robinhood’ instance for each configuration file it finds in ‘/etc/robinhood.d/tmpfs’ directory.
-
 Thus, if you want to monitor several filesystems, create one configuration file for each of them. If there are common configuration blocks for those filesystems, you can use the ‘%include’ directive in configuration files.
 
-
-NOTE: Suse Linux operating system
-
+'''NOTE: Suse Linux operating system'''
 
 On SLES systems, the default dependency for boot scheduling is on "mysql" service. However, in many cases, it could be too early for starting robinhood daemon, especially if the filesystem it manages is not yet mounted. In such case, you have to modify the following lines in scripts/robinhood.init.sles.in before you run ./configure:
 
-<nowiki>#</nowiki> Required-Start: <nowiki><required</nowiki> service>
+<pre># Required-Start: <required service></pre>
 
 == Command line options ==
 Legend:
 
 <tt>'''<nowiki>*></nowiki>'''</tt> = new in robinhood 2.5<tt>'''~>'''</tt> = changes in robinhood 2.5
 
-
 '''Usage: '''robinhood <nowiki>[options]</nowiki>
-
 
 '''Action switches:'''
 
@@ -318,40 +158,28 @@ Purge non-directory entries according to policy.
 Only check thresholds of purge triggers without purging.
 
 '''-R''', '''--rmdir'''
+Remove directories according to policy.
 
-Remove directories according to policy.'''~>''' '''-r''', '''--readlog'''<nowiki>[=</nowiki>mdt_idx] (Lustre 2.x only)
+'''~>''' '''-r''', '''--readlog'''<nowiki>[=</nowiki>mdt_idx] (Lustre 2.x only)
 
 Handle events from Lustre MDT ChangeLog. If mdt_idx is specified, only read ChangeLogs for the given MDT. 
-
 Else, start 1 changelog reader thread per MDT (with DNE).
 
+Default mode is: --scan --purge --rmdir
 
-Default mode is: --scan --purge –-rmdir On Lustre 2:
-
-Default mode is: --read-log --purge –-rmdir
-
+On Lustre 2: Default mode is: --read-log --purge –-rmdir
 
 '''<nowiki>*></nowiki>''' '''--diff'''<nowiki>=</nowiki>attrset : when scanning or reading changelogs, 
-
 display changes for the given set of attributes (to stdout). 
-
 attrset is a list of options in: path,posix,stripe,all,notimes,noatime. 
 
-
 '''Manual purge actions:'''
-
 '''--purge-ost'''<nowiki>=</nowiki>ost_index,target_usage_pct
-
 Purge files on the OST specified by ost_index until it reaches the
-
 specified usage.
-
 '''--purge-fs'''<nowiki>=</nowiki>target_usage_pct
-
 Purge files until the filesystem usage reaches the specified value.
-
 '''--purge-class'''<nowiki>=</nowiki>fileclass
-
 Apply purge policies to files in the given class.
 
 
