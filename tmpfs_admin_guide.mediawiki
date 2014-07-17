@@ -308,10 +308,10 @@ On the MDS:
 * Changelogs consumers must be registered to Lustre to manage log records transactions properly. To do this, get a changelog reader id with the ‘lctl’ command:
 
  > lctl
- lctl > device ''lustre''-MDT0000
+ lctl > device fsname-MDT0000
  lctl > changelog_register
 
-<tt>''lustre''-MDT0000: Registered changelog userid 'cl1'</tt>
+<tt>''fsname''-MDT0000: Registered changelog userid 'cl1'</tt>
 
 Remember this userid; it will be needed for writing PolicyEngine configuration file.
 
@@ -337,14 +337,12 @@ In some cases, blocks have an identifier.
    (key == value or key != value)
  }
  CLASS_DEF {
-	Set1 union Set2
+     Set1 union Set2
  }
 
 '''Type of values'''
 
-
 A value can be:
-
 
 * A '''string''' delimited by single or double quotes ( ‘ or “ ).
 * '''<nowiki>[new</nowiki> 2.5]''' An '''environment variable''', starting with $ (e.g. $ROOT_PATH).
@@ -356,9 +354,7 @@ A value can be:
 
 '''Boolean expressions'''
 
-
 Some blocks of configuration file are expected to be Boolean expressions on file attributes:
-
 
 * AND, OR and NOT can be used in Boolean expressions.
 * Brackets can be used for including sub-expressions.
@@ -367,26 +363,15 @@ Some blocks of configuration file are expected to be Boolean expressions on file
 
 The following properties can be used in Boolean expressions:
 
-
-* '''tree:''' entry is in the given filesystem tree. Shell-like wildcards are allowed.Example:tree == “/tmp/subdir/*/dir1” matches entry “/tmp/subdir/foo/dir1/dir2/foo” because “/tmp/subdir/foo/dir1/dir2/foo” is in the “/tmp/subdir/foo/dir1” tree, that matches “/tmp/subdir/*/dir1” expression.
-
-A tree can be specified using an absolute path (recommanded) or a relative path (root path is the “fs_path” parameter in configuration).
-
-
-The special wildcard “**” matches any count of directory levels:
-
+* '''tree:''' entry is in the given filesystem tree. Shell-like wildcards are allowed.Example:tree == “/tmp/subdir/*/dir1” matches entry “/tmp/subdir/foo/dir1/dir2/foo” because “/tmp/subdir/foo/dir1/dir2/foo” is in the “/tmp/subdir/foo/dir1” tree, that matches “/tmp/subdir/*/dir1” expression.<br />
+A tree can be specified using an absolute path (recommanded) or a relative path (root path is the “fs_path” parameter in configuration).<br />
+The special wildcard “**” matches any count of directory levels:<br />
 E.g: tree == “**/.trash” matches any part of a filesystem under a “.trash” entry.
 
-
-* '''path:''' entry exactly matches the path. Shell-like wildcards are allowed.E.g: path == “/tmp/*/foo*” matches entry “/tmp/subdir/foo123”.
-
-A path can be absolute (recommanded) or relative (root is given by the “fs_path” parameter in configuration).
-
-
-The special wildcard “**” matches any count of directory levels:
-
+* '''path:''' entry exactly matches the path. Shell-like wildcards are allowed.E.g: path == “/tmp/*/foo*” matches entry “/tmp/subdir/foo123”.<br />
+A path can be absolute (recommanded) or relative (root is given by the “fs_path” parameter in configuration).<br />
+The special wildcard “**” matches any count of directory levels:<br />
 E.g: path == “**/.trash/**/file” matches any entry called “file” located somewhere under a “.trash” directory (at any depth).
-
 
 * '''name:''' entry name matches the given regexp.E.g: name == “*.log” matches entry “/tmp/dir/foo/abc.log”.
 
@@ -418,31 +403,24 @@ E.g: path == “**/.trash/**/file” matches any entry called “file” located
 ** if an extended attribute is not set for a file, it matches empty string.Eg. xattr.user.foo == ""  xattr 'user.foo' is not defined
 * '''dircount '''(for directories only): the directory has the specified number of entries (except ‘.’ and ‘..’).E.g: dircount > 10000 matches directories with more that 10 thousand child entries.
 
-Example of Boolean expression:
+Example of condition:
 
-
-ignore {
-
-( name <nowiki>==</nowiki> “<nowiki>*.log</nowiki>” and size <nowiki><</nowiki> 15GB )or ( owner <nowiki>=</nowiki><nowiki>=</nowiki> “root” and last_access <nowiki><</nowiki> 2d )
-
-or not tree <nowiki>=</nowiki><nowiki>=</nowiki> “/fs/dir”
-
-}
+ ignore {
+     ( name == “*.log”  and size < 15GB )
+     or ( owner == “root” and last_access < 2d )
+     or not tree == “/fs/dir”
+ }
 
 
 '''Set definitions'''
 
-
 In the case of FileClass definitions, you can define FileClasses as the union or intersection of other FileClasses previously defined. This can be done using “'''union'''”, “'''inter'''” and “'''not'''” keyworks. Such expressions can be encapsulated between parenthesis.
-
 
 Example:
 
-FileClass my_set_union {
-
-definition { ( Class1 '''union''' Class2 ) '''inter''' ( '''not''' Class3 ) }
-
-}
+ FileClass my_set_union {
+     definition { ( Class1 union Class2 ) inter ( not Class3 ) }
+ }
 
 
 '''Comments'''
@@ -450,27 +428,21 @@ definition { ( Class1 '''union''' Class2 ) '''inter''' ( '''not''' Class3 ) }
 The ‘<nowiki>#’</nowiki> and ‘//’ signs indicate the beginning of a comment (except if there are in a quoted string). The comment ends at the end of the line.
 
 E.g.:
-
-<nowiki>#</nowiki> this is only a comment line
-
-x <nowiki>=</nowiki> 32 <nowiki>;</nowiki> <nowiki>#</nowiki> a comment can also be placed after a significant line
-
+ <nowiki>#</nowiki> this is just a comment line
+ 
+ x <nowiki>=</nowiki> 32 <nowiki>;</nowiki> <nowiki>#</nowiki> a comment can also be placed after a significant line
 
 '''Includes'''
 
-
 A configuration file can be included from another file using the ‘%include’ directive. Both relative and absolute paths can be used.
 
-E.g.:
-
-'''%include''' “subdir/common.conf”
+E.g.:<br />
+<tt> '''%include''' “subdir/common.conf” </tt>
 
 
 '''Configuration blocks'''
 
-
 The main blocks in a configuration file are:
-
 
 * '''General''' (mandatory): main parameters.
 * '''Log''': log and alert parameters (log files, log level…).
@@ -488,41 +460,31 @@ The main blocks in a configuration file are:
 
 Those blocks are described in the following sections.
 
-
 == Configuration template and default parameters ==
 '''Template file'''
 
+To easily create a configuration file, you can generate a documented template using the --template option of robinhood, and edit this file to set the values for your system:
 
-To easily create a configuration file, you can generate a documented template using the
-
---template option of robinhood, and edit this file to set the values for your system:
-
-
-robinhood <nowiki>--template=<template</nowiki> file>
+<tt>robinhood <nowiki>--template=<template</nowiki> file></tt>
 
 
 '''Default configuration values'''
 
 To know the default values of configuration parameters use the --defaults option:
 
-
-robinhood --defaults
+ robinhood --defaults
 
 == General parameters ==
 General parameters are set in a configuration block whose name is ‘'''General'''’.
 
-
 The following parameters can be specified in this block:
-
 
 * '''fs_path''' (string, mandatory): the path of the file system to be managed. This must be an absolute path. This parameter can be overridden by “--fs-path” parameter on command line.E.g.: fs_path <nowiki>=</nowiki> “/tmp_fs”<nowiki>;</nowiki>
 
 * '''fs_type''' (string, mandatory): the type of the filesystem to be managed (as displayed by mount). This is mainly used for checking if the filesystem is mounted. This parameter can be overridden by “--fs-type” parameter on command line.E.g.: fs_type <nowiki>=</nowiki> “lustre”<nowiki>;</nowiki>
 
-* '''fs_key''': this indicates the filesystem property used as unique and persistent file system identifier. Possible values are: ‘fsname’, ‘devid’ or ‘fsid’ (‘fsid’ is NOT recommended as it may change at each ''mount'').
-
+* '''fs_key''': this indicates the filesystem property used as unique and persistent file system identifier. Possible values are: ‘fsname’, ‘devid’ or ‘fsid’ (‘fsid’ is NOT recommended as it may change at each ''mount''). <br />
 '''E'''.g.: fs_key <nowiki>=</nowiki> fsname; 
-
 
 * '''stay_in_fs '''(Boolean): if this parameter is TRUE, robinhood checks that the entries it handles are in the same device as ''fs_path'', which prevents from traversing mount points.E.g.: stay_in_fs <nowiki>=</nowiki> TRUE<nowiki>;</nowiki>
 
@@ -537,22 +499,18 @@ The parameters described in this section can be specified in the ''''Log'''' blo
 '''Logging parameters'''
 
 * '''debug_level '''(string): verbosity level of logs. This parameter can be overridden by“--log-level” parameter on command line.Allowed values are&nbsp;:
-
-* 
 ** FULL: highest level of verbosity. Trace everything.
 ** DEBUG: trace information for debugging.
 ** VERB: high level of traces (but usable in production).
 ** EVENT: standard production log level.
 ** MAJOR: only trace major events.
-** CRIT: only trace critical events.
-
+** CRIT: only trace critical events.<br />
 E.g.: debug_level <nowiki>=</nowiki> VERB<nowiki>;</nowiki>
 
 * '''log_file''' (string): file where logs are written. This parameter can be overridden by“--log-file” parameter on command line.E.g.: log_file <nowiki>=</nowiki> “/var/logs/robinhood/robinhood.log”<nowiki>;</nowiki>
 * '''report_file '''(string): file where purge and rmdir operations are logged.E.g.: report_file <nowiki>=</nowiki> “/var/logs/robinhood/purge_report.log”<nowiki>;</nowiki>
 
 Notes about '''log_file''' and '''report_file''':
-
 * Make sure the log directory exists.
 * robinhood is compliant with log rotation (if its log file is renamed, it will automatically open a new file).
 * The following special values can be used as log files:
@@ -579,77 +537,47 @@ Two methods can be used for raising alerts: sending a mail, writing to a file, o
 
 This is set by the following parameters:
 
-
 * '''alert_file''' (string): if this parameter is set, alerts are written to the specified file.E.g.: alert_file <nowiki>=</nowiki> “/var/logs/robinhood/alerts.log”<nowiki>;</nowiki>
 * '''alert_mail''' (string): if this parameter is set, mail alerts are sent to the specified recipient.E.g.: alert_mail <nowiki>=</nowiki> “admin@localdomain”<nowiki>;</nowiki>
 
 Alert parameters:
 
 * '''alert_show_attrs''' (Boolean): If true, details entry attributes in alerts.
-* '''batch_alert_max''' (integer): this controls alert batching (sending 1 alert summary instead of 1 per entry):
-
-* 
+* '''batch_alert_max''' (integer): this controls alert batching (sending 1 alert summary instead of 1 per entry): 
 ** If the value is 0, there is no limit in batching alerts. 1 summary is send after each scan.
 ** If the value is 1, alerts are not batched.
 ** If the value is N > 1, a summary is sent every N alerts.
 
 == File classes ==
-You may need to apply different purge policies depending on file properties. To do this, you can define file classes.
-
-A file class is defined by a ‘FileClass’ block. All file class definitions must be grouped in the ‘Filesets’ block of the configuration file.
-
+You may need to apply different purge policies depending on file properties. To do this, you can define file classes.<br />
+A file class is defined by a ‘FileClass’ block. All file class definitions must be grouped in the ‘Filesets’ block of the configuration file.<br />
 Each file class has an identifier (that you can use for addressing it in policies) and a definition (a condition for entries to be in this file class).FileClasses can be defined as the union or the intersection of other FileClasses, using ‘inter’ and ‘union’ keywords in fileclass definition.
-
 
 File classes definition overview:
 
+ Filesets {
+     FileClass  my_class_1     {
+         Definition {
+             tree == "/fs/dir_A"
+             and
+             owner == root 
+         }
+     }
+     FileClass my_class_2    {
+         ...
+     }
+     FileClass my_inter_class {
+         Definition { my_class_1 inter my_class_3 }
+     }
+     ...
+ }
 
-Filesets {
-
-FileClass my_class_1 {
-
-Definition {
-
-tree <nowiki>==</nowiki> “/fs/dir_A”
-
-and
-
-owner <nowiki>==</nowiki> root 
-
-}
-
-}
-
-
-FileClass my_class_2{
-
-…
-
-}
-
-
-FileClass my_inter_class {
-
-Definition { my_class_1 inter my_class_3 }
-
-}
-
-
-…
-
-}
-
-
-'''Important note:''' if you modify fileclass definitions or target fileclasses of policies, you need to reset fileclass information in Robinhood database.
-
-To do so, run the following command:
-
-rbh-config reset_classes
-
+'''Important note:''' if you modify fileclass definitions or target fileclasses of policies, you need to reset fileclass information in Robinhood database.<br />
+To do so, run the following command:<br />
+ rbh-config reset_classes
 
 == Purge policies ==
 In general, files are purged in the order of their last access time (LRU list). You can however specify conditions to allow/avoid entries to be purged, depending on their file class, and file properties.
-
 
 To define purge policies, you can specify:
 
@@ -661,303 +589,186 @@ In configuration file, all those parameters are grouped in a ‘'''Purge_Policie
 
 * ‘'''Ignore'''’ sub-blocks: Boolean expressions to “white-list” filesystem entries depending on their properties.E.g.: Ignore { size <nowiki>==</nowiki> 0 or type <nowiki>==</nowiki> “symlink” }
 * '''‘Ignore_fileclass'''’: “white-list” all entries of a fileclass (see section 3.5 about defining File classes).E.g.: Ignore_FileClass <nowiki>=</nowiki> my_class_1;
-* ‘'''Policy'''’ sub-blocks: specify conditions for purging entries of file classes.A policy has a custom name, one or several target file classes, and a condition for purging files.E.g:
+* ‘'''Policy'''’ sub-blocks: specify conditions for purging entries of file classes.A policy has a custom name, one or several target file classes, and a condition for purging files. E.g:
 
-Policy purge_classes_2and3{
+<pre>
+ Policy purge_classes_2and3
+ {
+     target_fileclass = class_2;
+     target_fileclass = class_3; 
 
-target_fileclass <nowiki>=</nowiki> class_2;
+     condition { Last_access > 1h }
+ }
+</pre>
+* A default policy that applies to files that don’t match any previous file class or ‘ignore’ directive. It is a special ‘Policy’ block whose name is ‘default’ and with no target_fileclass. E.g:
 
-target_fileclass <nowiki>=</nowiki> class_3;
-
-
-condition
-
-{
-
-Last_access > 1h
-
-}}
-
-* A default policy that applies to files that don’t match any previous file class or ‘ignore’ directive. It is a special ‘Policy’ block whose name is ‘default’ and with no target_fileclass.E.g:
-
-Policy default{
-
-condition
-
-{
-
-last_access > 30min
-
-}}
-
+ Policy default {
+     condition { last_access > 30min }
+ }
 
 As a summary, the ‘purge_policies’ block will look like this:
 
+<pre>
+ purge_policies {
+     # don't purge symlinks and entries owned by root
+     Ignore    { owner == "root" or type == symlink }
 
-purge_policies
+     # don't purge files of classes 'class_xxx' and 'class_yyy'
+     Ignore_FileClass = class_xxx ;
+     Ignore_FileClass = class_yyy ;
 
-{ <nowiki>#</nowiki> don’t purge symlinks and entries owned by root
+     # purge policy for files of 'my_class1' and 'my_class2'
+     policy my_purge_policy1 {
+         target_fileclass = my_class1;
+         target_fileclass = my_class2;
 
-Ignore{ owner <nowiki>==</nowiki> “root” or type <nowiki>==</nowiki> symlink }
+         condition { last_access > 1h and last_mod > 2h }
+     }
+     ...
+     # purge policy for other files
+     policy default {
+         condition { last_access > 10min }
+     }
 
+ }</pre>
 
-<nowiki>#</nowiki> don’t purge files of classes ‘class_xxx’ and ‘class_yyy’
+Note: the target fileclasses are matched in the order they appear in the purge_policies block, so make sure to specify the more restrictive classes first.Thus, in the following example, the second policy can’t never be matched, because A already matches all entries in A_inter_B: 
 
-Ignore_FileClass <nowiki>=</nowiki> class_xxx <nowiki>;</nowiki>
-
-Ignore_FileClass <nowiki>=</nowiki> class_yyy <nowiki>;</nowiki>
-
-
-<nowiki>#</nowiki> purge policy for files of ‘my_class1’ and ‘my_class2’
-
-policy my_purge_policy1
-
-{
-
-target_fileclass <nowiki>=</nowiki> my_class1;
-
-target_fileclass <nowiki>=</nowiki> my_class2;
-
-condition { last_access > 1h and last_mod > 2h }
-
-}
-
-…
-
-<nowiki>#</nowiki> purge policy for other files
-
-policy default
-
-{
-
-condition { last_access > 10min }
-
-}
-
-
-}
-
-
-Note: the target fileclasses are matched in the order they appear in the purge_policies block,
-
-so make sure to specify the more restrictive classes first.Thus, in the following example, the second policy can’t never be matched, because A already matches all entries in A_inter_B: 
-
-
+<pre>
 Filesets {
-
-Fileclass A {… }
-
-Fileclass B {… }
-
-Fileclass A_inter_B {definition { A inter B } }
-
+    Fileclass A { ... }
+    Fileclass B { ... }
+    Fileclass A_inter_B { definition { A inter B } }
 }
 
-
-purge_policies
-
-{
-
-policy purge_1{
-
-target_fileclass <nowiki>=</nowiki> A; <nowiki>#</nowiki> all entries of fileclass A
-
-…
-
+purge_policies {
+    policy purge_1 {
+        target_fileclass = A; # all entries of fileclass A
+        ...
+    }
+    policy purge_2 {
+        target_fileclass = A_inter_B; # never matched!!!
+        ...
+    }
 }
-
-policy purge_2{
-
-target_fileclass <nowiki>=</nowiki> A_inter_B; <nowiki>#</nowiki> never matched!!!
-
-…
-
-}
-
-}
-
+</pre>
 
 == Purge triggers ==
 Triggers describe conditions for starting/stopping purges. They are defined by ‘purge_trigger’ blocks. Each trigger consists of:
-
-* The type of condition (on global filesystem usage, on OST usage, on volume used by a user or a group…);
-* A purge start condition ;
-* A purge target condition ;
+* The type of condition (on global filesystem usage, on OST usage, on volume used by a user or a group…).
+* A purge start condition.
+* A purge target condition.
 * An interval for checking start condition.
-* Notification options 
+* Notification options.
 
 Several triggers can be specified.
 
-
-'''Type of condition'''
-
-
+'''Type of condition'''<br />
 The type of condition is specified by “'''trigger_on'''” parameter.Possible values are:
-
 * '''global_usage: '''purge start/stop condition is based on the spaced used in the whole filesystem (based on ''df ''return). All entries in filesystem are considered for such a purge.
 * '''OST_usage: '''purge start/stop condition is based on the space used on each OST (based on ''lfs df''). Only files stored in an OST are considered for such a purge.
-* '''<nowiki>user_usage[(user1, user2…)]: </nowiki>'''purge start/stop condition is based on the space used by a user (kind of quota). Only files that are owned by a user over the limit are considered for such a purge. If it is used with no arguments, all users will be affected by this policy.
-
+* '''<nowiki>user_usage[(user1, user2…)]: </nowiki>'''purge start/stop condition is based on the space used by a user (kind of quota). Only files that are owned by a user over the limit are considered for such a purge. If it is used with no arguments, all users will be affected by this policy.<br />
 A<nowiki> list of users can also be specified for restricting the policy to a given set of users (coma-separated list of users between brackets). [Fully implemented since Robinhood&nbsp;2.2].</nowiki>
 
-* '''<nowiki>group_usage[(grp1, grp2…)]: </nowiki>'''purge start/stop condition is based on the space used by a group (kind of quota). Only files that are owned by a group over the limit are considered for purge. If it is used with no arguments, all groups will be affected by this policy.
-
+* '''<nowiki>group_usage[(grp1, grp2…)]: </nowiki>'''purge start/stop condition is based on the space used by a group (kind of quota). Only files that are owned by a group over the limit are considered for purge. If it is used with no arguments, all groups will be affected by this policy.<br />
 A<nowiki> list of groups can also be specified for restricting the policy to a given set of groups (coma-separated list of groups between brackets). [Fully implemented since Robinhood&nbsp;2.2].</nowiki>
 
 * '''periodic: '''purge runs at scheduled interval, with no condition on filesystem usage.
 
-'''Start condition'''
-
-
-This is mandatory for all types of conditions.
-
+'''Start condition'''<br />
+This is mandatory for all types of conditions.<br />
 A purge start condition can be specified by two ways: percentage or volume.
-
 * '''high_threshold_pct '''(percentage):''' '''specifies a percentage of space used over which a purge is launched.
 * '''high_threshold_vol ('''size):''' '''specifies a volume of space used over which a purge is launched. The value for this parameter can be suffixed by KB, MB, GB, TB…
 * '''high_threshold_cnt''' (count): condition based on the number of inodes in the filesystem. It can be used for '''global_usage''',''' user_usage '''and''' group_usage''' triggers. The value can be suffixed by K, M, …
 
 No threshold is expected for ‘periodic’ triggers.
 
-
-'''Stop condition'''
-
-
-This is mandatory for all types of conditions.
-
+'''Stop condition'''<br />
+This is mandatory for all types of conditions.<br />
 A purge stop condition can also be specified by two ways: percentage or volume.
-
 * '''low_threshold_pct: '''specifies a percentage of space used under which a purge stops.
 * '''low_threshold_vol: '''specifies a volume of space used under which a purge stops. The value for this parameter can be suffixed by KB, MB, TB… (the value is interpreted as bytes if no suffix is specified).
 * '''low_threshold_cnt''' (count): condition based on the number of inodes in the filesystem. It can be used for '''global_usage''',''' user_usage '''and''' group_usage''' triggers. The value can be suffixed by K, M, …
 
 No threshold is expected for ‘periodic’ triggers.
 
-
-'''Runtime interval'''
-
-
+'''Runtime interval'''<br />
 The time interval for checking a condition is set by parameter “'''check_interval'''”. The value for this parameter can be suffixed by ‘sec’, ‘min’, ‘hour’, ‘day’, ‘week’, ‘year’… (the value is interpreted as seconds if no suffix is specified).
 
-
-'''Raise alert when high threshold is reached'''
-
-
+'''Raising an alert when high threshold is reached'''<br />
 Optionally, an alert can be raised each time the high threshold is reached. This can be done by setting the “'''alert_high'''” parameter (Boolean) in the trigger:
 
-alert_high <nowiki>=</nowiki> TRUE;
+<tt>alert_high <nowiki>=</nowiki> TRUE;</tt>
 
-
-'''Don’t raise alert when low threshold cannot be reached'''
-
-By default, robinhood raises an alert if it can’t purge enough data to reach the low threshold.
-
+'''Don’t raise an alert when low threshold cannot be reached'''<br />
+By default, robinhood raises an alert if it can’t purge enough data to reach the low threshold.<br />
 You can disable these alerts by adding this in a trigger definition:
 
-alert_low <nowiki>=</nowiki> FALSE <nowiki>;</nowiki>
+<tt>alert_low <nowiki>=</nowiki> FALSE <nowiki>;</nowiki></tt>
 
-
-'''Examples'''
-
-
+'''Examples'''<br />
 Check ‘df’ every 5 minutes, start a purge if space used > 85% of filesystem and stop purging when space used reaches 84.5%:
-
-
-Purge_Trigger
-
-{
-
-trigger_on <nowiki>=</nowiki> global_usage <nowiki>;</nowiki>
-
-high_threshold_pct <nowiki>=</nowiki> 85% <nowiki>;</nowiki>
-
-low_threshold_pct <nowiki>=</nowiki> 84.5% <nowiki>;</nowiki>
-
-check_interval <nowiki>=</nowiki> 5min <nowiki>;</nowiki>
-
+<pre>
+Purge_Trigger {
+    trigger_on = global_usage ;
+    high_threshold_pct = 85% ;
+    low_threshold_pct = 84.5% ;
+    check_interval = 5min ;
 }
-
+</pre>
 
 Check OST usage every 5 minutes, start a purge of files on an OST if it space used is over 90% and stop purging when space used on the OST falls to 85%:
-
-
-Purge_Trigger
-
-{
-
-trigger_on <nowiki>=</nowiki> OST_usage <nowiki>;</nowiki>
-
-high_threshold_pct <nowiki>=</nowiki> 90% <nowiki>;</nowiki>
-
-low_threshold_pct <nowiki>=</nowiki> 85% <nowiki>;</nowiki>
-
-check_interval <nowiki>=</nowiki> 5min <nowiki>;</nowiki>
-
+<pre>
+Purge_Trigger {
+    trigger_on = OST_usage ;
+    high_threshold_pct = 90% ;
+    low_threshold_pct = 85% ;
+    check_interval = 5min ;
 }
-
+</pre>
 
 Daily check the space used by each user of a given list. If one of them uses more than 1TB, its files are purged until it uses less than 800GB. Also send an alert in this case.
 
-
-Purge_Trigger
-
-{
-
-trigger_on <nowiki>=</nowiki> user_usage(foo, charlie, roger, project*) <nowiki>;</nowiki>
-
-high_threshold_vol <nowiki>=</nowiki> 1TB <nowiki>;</nowiki>
-
-low_threshold_vol <nowiki>=</nowiki> 800GB <nowiki>;</nowiki>
-
-check_interval <nowiki>=</nowiki> 1day <nowiki>;</nowiki>alert_high <nowiki>=</nowiki> TRUE <nowiki>;</nowiki>
-
+<pre>
+Purge_Trigger {
+    trigger_on = user_usage(foo, charlie, roger, project*) ;
+    high_threshold_vol = 1TB ;
+    low_threshold_vol  = 800GB ;
+    check_interval = 1day ;
+    alert_high = TRUE ;
 }
-
+</pre>
 
 Check that user inode usage is less than 100k entries (and send a notification in this case):
 
-Purge_Trigger
-
-{
-
-trigger_on <nowiki>=</nowiki> user_usage <nowiki>;</nowiki>
-
-high_threshold_cnt <nowiki>=</nowiki> 100k <nowiki>;</nowiki>
-
-low_threshold_cnt <nowiki>=</nowiki> 100k <nowiki>;</nowiki>
-
-check_interval <nowiki>=</nowiki> 1day <nowiki>;</nowiki>alert_high <nowiki>=</nowiki> TRUE <nowiki>;</nowiki>
-
+<pre>
+Purge_Trigger {
+    trigger_on = user_usage ;
+    high_threshold_cnt = 100k ;
+    low_threshold_cnt  = 100k ;
+    check_interval = 1day ;
+    alert_high = TRUE ;
 }
-
+</pre>
 
 Apply purge policies twice a day (whatever the filesystem usage):
 
-
-Purge_Trigger
-
-{
-
-trigger_on <nowiki>=</nowiki> periodic;
-
-check_interval <nowiki>=</nowiki> 12h;
-
+<pre>
+Purge_Trigger {
+    trigger_on = periodic;
+    check_interval = 12h;
 }
+</pre>
 
-
-'''Note: check triggers conditions without purging'''
-
+'''Note: check triggers conditions without purging'''<br />
 If robinhood is started with the ‘--check-thresholds’ option instead of ‘--purge’, it will only check for trigger conditions and eventually send notifications, without purging data. 
 
-
 == Purge parameters ==
-Purge parameters are specified in a ‘purge_parameters’ block.
-
+Purge parameters are specified in a ‘purge_parameters’ block.<br />
 The following options can be set:
-
-
 * '''nb_threads_purge''' (integer): this determines the number of purge operations that can be performed in parallel.E.g.: nb_threads_purge <nowiki>=</nowiki> 8 <nowiki>;</nowiki>
-* '''post_purge_df_latency''' (duration): immediately after purging data, ''df ''and ''ost df'' may return a wrong value, especially if freeing disk space is asynchronous. So, it is necessary to wait for a while before issuing a new ''df ''or ''ost df'' command after a purge. This duration is set by this parameter.E.g.: post_purge_df_latency <nowiki>=</nowiki> 1min <nowiki>;</nowiki>
+* '''post_purge_df_latency''' (duration): immediately after purging data, ''df ''and ''ost df'' may return a wrong value, especially if freeing disk space is asynchronous. So, it is necessary to wait for a while before issuing a new ''df ''or ''ost df'' command after a purge. This duration is set by this parameter.E.g.:<br /> <tt>post_purge_df_latency <nowiki>=</nowiki> 1min <nowiki>;</nowiki></tt>
 * '''purge_queue_size '''(integer): this advanced parameter is for leveraging purge thread load.
 * '''db_result_size_max '''(integer): this impacts memory usage of MySQL server and Robinhood daemon. The higher it is, the more memory they will use, but less DB requests will be needed.
 * '''recheck_ignored_classes '''(Boolean): this results in checking previously ignored entries when applying purge policies (default behavior). Disable it to speed-up policy application.
@@ -967,51 +778,28 @@ Directory removal is driven by the ‘rmdir_policy’ section in the configurati
 
 * '''age_rm_empty_dirs''' (duration): indicates the time after which an empty directory is removed. If set to 0, empty directory removal is disabled.
 * You can specify one or several ‘'''ignore'''’ condition for directories you never want to be removed.
-* '''‘recursive_rmdir’''' sub-blocks indicates that the matching directories must be removed recursively. /!\In this case, the whole directories content is removed without checking policies on their content (whitelist rules…).
-
+* '''‘recursive_rmdir’''' sub-blocks indicates that the matching directories must be removed recursively. /!\In this case, the whole directories content is removed without checking policies on their content (whitelist rules…).<br />
 Example:
+<pre>
+rmdir_policy {
+	# remove empty directories after 15 days
+	age_rm_empty_dirs = 15d;
 
+	# recursively remove “.trash” directories after 15 days
+	recursive_rmdir	{
+		name == “.trash” and last_mod > 15d
+	}
 
-rmdir_policy
-
-{
-
-<nowiki>#</nowiki> remove empty directories after 15 days
-
-age_rm_empty_dirs <nowiki>=</nowiki> 15d;
-
-
-<nowiki>#</nowiki> recursively remove “.trash” directories after 15 days
-
-recursive_rmdir
-
-{
-
-name <nowiki>==</nowiki> “.trash” and last_mod > 15d
-
+	# whitelist directories matching the following condition
+	ignore	{
+		depth < 2
+		or
+		owner == ‘foo’
+		or
+		tree == /fs/subdir/A
+	}
 }
-
-
-<nowiki>#</nowiki> whitelist directories matching the following condition
-
-ignore
-
-{
-
-depth <nowiki><</nowiki> 2
-
-or
-
-owner <nowiki>==</nowiki> ‘foo’
-
-or
-
-tree <nowiki>==</nowiki> /fs/subdir/A
-
-}
-
-}
-
+</pre>
 
 == ‘Rmdir’ parameters ==
 Directory removal parameters are specified in the ‘rmdir_parameters’ block.
