@@ -143,7 +143,7 @@ Legend:<br />
 
 '''Usage: '''robinhood <nowiki>[options]</nowiki>
 
-'''Action switches:'''
+<u>'''Action switches:'''</u>
 
 : <tt>'''~>'''</tt> '''-S''', '''--scan'''<nowiki>[=</nowiki>dir]<br />
 Scan filesystem namespace. If dir is specified, only scan the specified sub-directory.
@@ -168,19 +168,17 @@ On Lustre 2: Default mode is: --read-log --purge –-rmdir
 display changes for the given set of attributes (to stdout). 
 attrset is a list of options in: path,posix,stripe,all,notimes,noatime. 
 
-'''Manual purge actions:'''
+<u>'''Manual purge actions:'''</u>
 
-: '''--purge-ost'''<nowiki>=</nowiki>ost_index,target_usage_pct<br />
-Purge files on the OST specified by ost_index until it reaches the specified usage.
+: '''--purge-ost'''<nowiki>=</nowiki>ost_index,target_usage_pct<br />Purge files on the OST specified by ost_index until it reaches the specified usage.
 
-: '''--purge-fs'''<nowiki>=</nowiki>target_usage_pct<br />
-Purge files until the filesystem usage reaches the specified value.
+: '''--purge-fs'''<nowiki>=</nowiki>target_usage_pct<br />Purge files until the filesystem usage reaches the specified value.
 
 : '''--purge-class'''<nowiki>=</nowiki>fileclass<br />
 Apply purge policies to files in the given class.
 
 
-'''Behavior options:'''
+<u>'''Behavior options:'''</u>
 
 : '''--dry-run'''<br />
 Only report actions that would be performed (rmdir, purge)without really doing them.
@@ -197,7 +195,7 @@ Daemonize the process (detach from parent process).
 : <tt>'''<nowiki>*></nowiki>'''</tt> '''--no-gc '''<br />
 Garbage collection of entries in DB is a long operation when terminating a scan. This option skips this operation if you don't care about removed entries (or don't expect entries to be removed). This is also recommended for partial scanning (see –scan=dir option).
 
-'''Config file options:'''
+<u>'''Config file options:'''</u>
 
 : '''-f''' file, '''--config-file'''<nowiki>=</nowiki>file<br />
 Path to configuration file (or short name).
@@ -211,7 +209,7 @@ Display default configuration values.
 : '''--test-syntax'''<br />
 Check configuration file and exit.
 
-'''Filesystem options:'''
+<u>'''Filesystem options:'''</u>
 
 : '''-F''' path, '''--fs-path'''<nowiki>=</nowiki>path<br />
 Force the path of the filesystem to be managed (overides configuration value).
@@ -219,7 +217,7 @@ Force the path of the filesystem to be managed (overides configuration value).
 : '''-t''' type, '''--fs-type'''<nowiki>=</nowiki>type<br />
 Force the type of filesystem to be managed (overides configuration value).
 
-'''Log options:'''
+<u>'''Log options:'''</u>
 
 : '''-L''' logfile, '''--log-file'''<nowiki>=</nowiki>logfile<br />
 Force the path to the log file (overides configuration value). Special values “stdout” and “stderr” can be used.
@@ -228,7 +226,7 @@ Force the path to the log file (overides configuration value). Special values �
 Force the log verbosity level (overides configuration value).<br />
 Allowed values: CRIT, MAJOR, EVENT, VERB, DEBUG, FULL.
 
-'''Miscellaneous options:'''
+<u>'''Miscellaneous options:'''</u>
 
 : '''-h''', '''--help'''<br />
 Display a short help about command line options.
@@ -250,7 +248,6 @@ Pid file (used for service management).
 == Signals ==
 Robinhood traps the following signals:
 
-
 * '''SIGTERM'''<nowiki> (kill <pid>) and SIGINT: perform a clean shutdown;</nowiki>
 * '''SIGHUP'''<nowiki> (kill –HUP <pid>): reload dynamic parameters from config file;</nowiki>
 * '''SIGUSR1'''<nowiki> (kill –USR1 <pid>): dump process stats to its log file</nowiki>
@@ -258,42 +255,40 @@ Robinhood traps the following signals:
 == Creating the database ==
 Before running Robinhood for the first time, you must create its database.
 
-
 * Install MySQL (mysql and mysql-server packages) on the node where you want to run the database engine.
-
-* Start the database engine :service mysqld start
-
+* Start the database engine: <tt>service mysqld start</tt>
 * Use the ‘rbh-config’ command to check your configuration and create Robinhood database:
 
-<nowiki>#</nowiki> check database requirements:
-
-rbh-config precheck_db
-
-<nowiki>#</nowiki> create the database:
-
-rbh-config create_db
-
+ <nowiki>#</nowiki> check database requirements:
+ rbh-config precheck_db
+ <nowiki>#</nowiki> create the database:
+ rbh-config create_db
 
 * If no option is given to rbh-config, it prompts for configuration parameters (interactive mode). Else, if you specify parameters on command line, it runs in batch mode.
 
 Alternatively, you can perform the following steps of your own, without usingthe ‘rbh-config’ script:
 
+* Create the database (one per filesystem) using the mysqladmin command: <tt>mysqladmin create ''<nowiki><robinhood_db_name></nowiki>''</tt>
 
-* Create the database (one per filesystem) using the mysqladmin command:mysqladmin create ''<nowiki><robinhood_db_name></nowiki>''
-
-* Connect to the database:mysql ''<nowiki><robinhood_db_name></nowiki>''
+* Connect to the database: <tt>mysql ''<nowiki><robinhood_db_name></nowiki>''</tt>
 
 Then execute the following commands in the MySQL session:
 
+** Create a robinhood user and set its password (MySQL 5+ only): <tt>create user ''robinhood'' identified by ‘''password''’<nowiki>;</nowiki></tt>
+** Give access rights on database to this user (you can restrict client host access by replacing ‘%’ by the node where robinhood will be running):<br />
+Mysql 5:<br />
+<tt>GRANT USAGE ON ''robinhood_db_name.* TO ‘robinhood’@’%’'' <nowiki>;</nowiki></tt><br />
+<tt>GRANT ALL PRIVILEGES ON ''robinhood_db_name.* TO ‘robinhood’@’%’''<nowiki>;</nowiki></tt><br />
+Mysql 4.1:<br />
+<tt>GRANT USAGE ON ''robinhood_db_name.* TO ‘robinhood’@’%’'' identified by ‘password’<nowiki>;</nowiki></tt><br />
+<tt>GRANT ALL PRIVILEGES ON ''robinhood_db_name.* TO ‘robinhood’@’%’''<nowiki>;</nowiki></tt>
+** The ‘super’ privilege is required for creating DB triggers (needed for accounting optimizations):
+<tt>GRANT SUPER ON <nowiki>*.*</nowiki> TO 'robinhood'@'%' IDENTIFIED BY '''password''' <nowiki>;</nowiki></tt>
+** Refresh server access settings: <tt>FLUSH PRIVILEGES <nowiki>;</nowiki></tt>
+** You can check user privileges using: <tt>SHOW GRANTS FOR robinhood <nowiki>;</nowiki></tt>
 
-* 
-** Create a robinhood user and set its password (MySQL 5+ only):create user ''robinhood'' identified by ‘''password''’<nowiki>;</nowiki>
-** Give access rights on database to this user (you can restrict client host access by replacing ‘%’ by the node where robinhood will be running):Mysql 5:GRANT USAGE ON ''robinhood_db_name.* TO ‘robinhood’@’%’'' <nowiki>;</nowiki>GRANT ALL PRIVILEGES ON ''robinhood_db_name.* TO ‘robinhood’@’%’''<nowiki>;</nowiki>Mysql 4.1:GRANT USAGE ON ''robinhood_db_name.* TO ‘robinhood’@’%’'' identified by ‘password’<nowiki>;</nowiki>GRANT ALL PRIVILEGES ON ''robinhood_db_name.* TO ‘robinhood’@’%’''<nowiki>;</nowiki>
-** The ‘super’ privilege is required for creating DB triggers (needed for accounting optimizations):GRANT SUPER ON <nowiki>*.*</nowiki> TO 'robinhood'@'%' IDENTIFIED BY '''password''' <nowiki>;</nowiki>
-** Refresh server access settings:FLUSH PRIVILEGES <nowiki>;</nowiki>
-** You can check user privileges using:SHOW GRANTS FOR robinhood <nowiki>;</nowiki>
-
-* For testing access to database, execute the following command on the machine where robinhood will be running :mysql --user=''robinhood'' --password=''password'' --host=''db_host robinhood_db_name''
+* For testing access to database, execute the following command on the machine where robinhood will be running :
+<tt>mysql --user=''robinhood'' --password=''password'' --host=''db_host robinhood_db_name''</tt>
 
 If the command is successful, a SQL shell is started. Else, you will get a ‘permission denied’ error.
 
@@ -302,75 +297,48 @@ If the command is successful, a SQL shell is started. Else, you will get a ‘pe
 == Enabling Lustre Changelogs ==
 With Lustre 2.x, file system scans are no longer required to update robinhood’s database: it can collect events from Lustre using Lustre’s ChangeLog mechanism. This avoids over-loading the filesystem with namespace scans!
 
-
 If the MDS and the MGS are on the same host, you can simply enable this feature by running ‘rbh-config’ on this host:
+ rbh-config enable_chglogs
 
-> rbh-config enable_chglogs
-
-
-Alternatively, this can be done by running the following commands: 
-
-
+Alternatively, this can be done by running the following commands: <br />
 On the MGS:
-
-* Enable all changelog events (except ATIME, which is not to be used in production): lctl conf_param mdd.*.changelog_mask all-ATIME
+* Enable all changelog events (except ATIME, which is not to be used in production): <tt>lctl conf_param mdd.*.changelog_mask all-ATIME</tt>
 
 On the MDS:
-
 * Changelogs consumers must be registered to Lustre to manage log records transactions properly. To do this, get a changelog reader id with the ‘lctl’ command:
 
->lctl
+ > lctl
+ lctl > device ''lustre''-MDT0000
+ lctl > changelog_register
 
-lctl > device ''lustre''-MDT0000
+<tt>''lustre''-MDT0000: Registered changelog userid 'cl1'</tt>
 
-lctl > changelog_register
-
-''lustre''-MDT0000: Registered changelog userid 'cl1'
-
-Remember this id; it will be needed for writing PolicyEngine configuration file.
+Remember this userid; it will be needed for writing PolicyEngine configuration file.
 
 = Writing configuration file =
 == Syntax ==
 '''General structure'''
 
-
 The configuration file consists of several blocks. They can contain key/value pairs (separated by semi-colons), sub-blocks, Boolean expressions or set definitions (see ‘'''set definitions’ '''below).
 
 In some cases, blocks have an identifier.
 
-
-BLOCK_1 bloc_id {
-
-Key <nowiki>=</nowiki> value;
-
-Key <nowiki>=</nowiki> value(opt1, opt2);
-
-Key <nowiki>=</nowiki> value;
-
-SUBBLOCK1 {
-
-Key=value;
-
-}
-
-}
-
-BLOCK_2 {
-
-(Key > value)
-
-and 
-
-( key <nowiki>==</nowiki> value or key != value )
-
-}
-
-CLASS_DEF {
-
-Set1 union Set2
-
-}
-
+ BLOCK_1 bloc_id {
+     Key = value;
+     Key = value(opt1, opt2);
+     Key = value;
+     SUBBLOCK1 {
+       key = value;
+     }
+ }
+ BLOCK_2 {
+   (key > value)
+   and 
+   (key == value or key != value)
+ }
+ CLASS_DEF {
+	Set1 union Set2
+ }
 
 '''Type of values'''
 
