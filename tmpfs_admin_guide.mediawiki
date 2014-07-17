@@ -73,7 +73,7 @@ Pre-generated RPMs can be downloaded on sourceforge, for the following configura
 * MySQL database 5.x
 * Posix filesystems, Lustre 1.8, 2.1, 2.2, 2.3, 2.4, 2.5
 
-Purpose specific RPM: '''robinhood-tmpfs'''. It must be installed on a filesystem client.
+Purpose specific RPM: <tt>robinhood-tmpfs</tt>. It must be installed on a filesystem client.
 
 It includes:
 * ‘robinhood’ daemon
@@ -81,11 +81,11 @@ It includes:
 * configuration templates
 * /etc/init.d/robinhood init script
 
-Admin RPM (all purposes): '''robinhood-adm'''
+Admin RPM (all purposes): <tt>robinhood-adm</tt>
 
 Includes ‘rbh-config’ configuration helper. It is useful on the database host and Lustre MDS.
 
-'''robinhood-webgui''' RPM installs a web interface to visualize stats from Robinhood database.It must be installed on a HTTP server.
+<tt>robinhood-webgui</tt> RPM installs a web interface to visualize stats from Robinhood database.It must be installed on a HTTP server.
 
 See section 8 for more details about this interface.
 
@@ -137,123 +137,109 @@ On SLES systems, the default dependency for boot scheduling is on "mysql" servic
 <pre># Required-Start: <required service></pre>
 
 == Command line options ==
-Legend:
-
-<tt>'''<nowiki>*></nowiki>'''</tt> = new in robinhood 2.5<tt>'''~>'''</tt> = changes in robinhood 2.5
+Legend:<br />
+<tt>'''<nowiki>*></nowiki>'''</tt> = new in robinhood 2.5<br />
+<tt>'''~>'''</tt> = changed in robinhood 2.5
 
 '''Usage: '''robinhood <nowiki>[options]</nowiki>
 
 '''Action switches:'''
 
-'''~>''' '''-S''', '''--scan'''<nowiki>[=</nowiki>dir] Scan filesystem namespace. If dir is specified, only scan the specified sub-directory.
+: <tt>'''~>'''</tt> '''-S''', '''--scan'''<nowiki>[=</nowiki>dir]<br />
+Scan filesystem namespace. If dir is specified, only scan the specified sub-directory.
 
-'''-P''', '''--purge''' Purge non-directory entries according to policy.
+: '''-P''', '''--purge'''<br />
+Purge non-directory entries according to policy.
 
-'''-C''', '''--check-thresholds''' Only check thresholds of purge triggers without purging.
+: '''-C''', '''--check-thresholds'''<br />
+Only check thresholds of purge triggers without purging.
 
-'''-R''', '''--rmdir''' Remove directories according to policy.
+: '''-R''', '''--rmdir'''<br />
+Remove directories according to policy.
 
-'''~>''' '''-r''', '''--readlog'''<nowiki>[=</nowiki>mdt_idx] (Lustre 2.x only) Handle events from Lustre MDT ChangeLog. If mdt_idx is specified, only read ChangeLogs for the given MDT. Else, start 1 changelog reader thread per MDT (with DNE).
+: <tt>'''~>'''</tt> '''-r''', '''--readlog'''<nowiki>[=</nowiki>mdt_idx] (Lustre 2.x only)<br />
+Handle events from Lustre MDT ChangeLog. If mdt_idx is specified, only read ChangeLogs for the given MDT. Else, start 1 changelog reader thread per MDT (with DNE).
 
 Default mode is: --scan --purge --rmdir
 
 On Lustre 2: Default mode is: --read-log --purge –-rmdir
 
-'''<nowiki>*></nowiki>''' '''--diff'''<nowiki>=</nowiki>attrset : when scanning or reading changelogs, 
+: <tt>'''<nowiki>*></nowiki>'''</tt> '''--diff'''<nowiki>=</nowiki>attrset : when scanning or reading changelogs, 
 display changes for the given set of attributes (to stdout). 
 attrset is a list of options in: path,posix,stripe,all,notimes,noatime. 
 
 '''Manual purge actions:'''
 
-'''--purge-ost'''<nowiki>=</nowiki>ost_index,target_usage_pct Purge files on the OST specified by ost_index until it reaches the specified usage.
+: '''--purge-ost'''<nowiki>=</nowiki>ost_index,target_usage_pct<br />
+Purge files on the OST specified by ost_index until it reaches the specified usage.
 
-'''--purge-fs'''<nowiki>=</nowiki>target_usage_pct Purge files until the filesystem usage reaches the specified value.
+: '''--purge-fs'''<nowiki>=</nowiki>target_usage_pct<br />
+Purge files until the filesystem usage reaches the specified value.
 
-'''--purge-class'''<nowiki>=</nowiki>fileclass Apply purge policies to files in the given class.
+: '''--purge-class'''<nowiki>=</nowiki>fileclass<br />
+Apply purge policies to files in the given class.
 
 
 '''Behavior options:'''
 
-'''--dry-run'''
-
+: '''--dry-run'''<br />
 Only report actions that would be performed (rmdir, purge)without really doing them.
 
-'''-i, --ignore-policies'''
-
+: '''-i, --ignore-policies'''<br />
 Force purging all eligible files, ignoring policy conditions.
 
-'''-O''', '''--once'''
-
+: '''-O''', '''--once'''<br />
 Perform only one pass of the specified action and exit.
 
-'''-d''', '''--detach'''
-
+: '''-d''', '''--detach'''<br />
 Daemonize the process (detach from parent process).
 
-'''<nowiki>*></nowiki>''' '''--no-gc '''
-
- Garbage collection of entries in DB is a long operation when terminating a scan. This option skips this operation if you don't care about removed entries (or don't expect entries to be removed). This is also recommended for partial scanning (see –scan=dir option).
-
+: <tt>'''<nowiki>*></nowiki>'''</tt> '''--no-gc '''<br />
+Garbage collection of entries in DB is a long operation when terminating a scan. This option skips this operation if you don't care about removed entries (or don't expect entries to be removed). This is also recommended for partial scanning (see –scan=dir option).
 
 '''Config file options:'''
 
-'''-f''' file, '''--config-file'''<nowiki>=</nowiki>file
-
+: '''-f''' file, '''--config-file'''<nowiki>=</nowiki>file<br />
 Path to configuration file (or short name).
 
-'''-T''' file, '''--template'''<nowiki>=</nowiki>file
-
+: '''-T''' file, '''--template'''<nowiki>=</nowiki>file<br />
 Write a configuration file template to the specified file.
 
-'''-D''', '''--defaults'''
-
+: '''-D''', '''--defaults'''<br />
 Display default configuration values.
 
-'''--test-syntax'''
-
+: '''--test-syntax'''<br />
 Check configuration file and exit.
-
 
 '''Filesystem options:'''
 
-'''-F''' path, '''--fs-path'''<nowiki>=</nowiki>path
-
+: '''-F''' path, '''--fs-path'''<nowiki>=</nowiki>path<br />
 Force the path of the filesystem to be managed (overides configuration value).
 
-'''-t''' type, '''--fs-type'''<nowiki>=</nowiki>type
-
+: '''-t''' type, '''--fs-type'''<nowiki>=</nowiki>type<br />
 Force the type of filesystem to be managed (overides configuration value).
-
 
 '''Log options:'''
 
-'''-L''' logfile, '''--log-file'''<nowiki>=</nowiki>logfile
-
+: '''-L''' logfile, '''--log-file'''<nowiki>=</nowiki>logfile<br />
 Force the path to the log file (overides configuration value). Special values “stdout” and “stderr” can be used.
 
-'''-l''' level, '''--log-level'''<nowiki>=</nowiki>level
-
-Force the log verbosity level (overides configuration value).
-
+: '''-l''' level, '''--log-level'''<nowiki>=</nowiki>level<br />
+Force the log verbosity level (overides configuration value).<br />
 Allowed values: CRIT, MAJOR, EVENT, VERB, DEBUG, FULL.
-
 
 '''Miscellaneous options:'''
 
-'''-h''', '''--help'''
-
+: '''-h''', '''--help'''<br />
 Display a short help about command line options.
 
-'''-V''', '''--version'''
-
+: '''-V''', '''--version'''<br />
 Display version info
 
-'''-p''' pidfile, '''--pid-file'''<nowiki>=</nowiki>pidfile
-
+: '''-p''' pidfile, '''--pid-file'''<nowiki>=</nowiki>pidfile<br />
 Pid file (used for service management).
 
-
-Notes about the ‘-f’ option:
+<u>Notes about the ‘-f’ option:</u>
 
 * If no ‘-f’ option is specified:
 ** robinhood first looks for RBH_CFG_DEFAULT environment variable.
