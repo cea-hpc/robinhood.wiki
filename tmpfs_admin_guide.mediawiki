@@ -145,25 +145,15 @@ Legend:
 
 '''Action switches:'''
 
-'''~>''' '''-S''', '''--scan'''<nowiki>[=</nowiki>dir]
+'''~>''' '''-S''', '''--scan'''<nowiki>[=</nowiki>dir] Scan filesystem namespace. If dir is specified, only scan the specified sub-directory.
 
-Scan filesystem namespace. If dir is specified, only scan the specified sub-directory.
+'''-P''', '''--purge''' Purge non-directory entries according to policy.
 
-'''-P''', '''--purge'''
+'''-C''', '''--check-thresholds''' Only check thresholds of purge triggers without purging.
 
-Purge non-directory entries according to policy.
+'''-R''', '''--rmdir''' Remove directories according to policy.
 
-'''-C''', '''--check-thresholds'''
-
-Only check thresholds of purge triggers without purging.
-
-'''-R''', '''--rmdir'''
-Remove directories according to policy.
-
-'''~>''' '''-r''', '''--readlog'''<nowiki>[=</nowiki>mdt_idx] (Lustre 2.x only)
-
-Handle events from Lustre MDT ChangeLog. If mdt_idx is specified, only read ChangeLogs for the given MDT. 
-Else, start 1 changelog reader thread per MDT (with DNE).
+'''~>''' '''-r''', '''--readlog'''<nowiki>[=</nowiki>mdt_idx] (Lustre 2.x only) Handle events from Lustre MDT ChangeLog. If mdt_idx is specified, only read ChangeLogs for the given MDT. Else, start 1 changelog reader thread per MDT (with DNE).
 
 Default mode is: --scan --purge --rmdir
 
@@ -174,13 +164,12 @@ display changes for the given set of attributes (to stdout).
 attrset is a list of options in: path,posix,stripe,all,notimes,noatime. 
 
 '''Manual purge actions:'''
-'''--purge-ost'''<nowiki>=</nowiki>ost_index,target_usage_pct
-Purge files on the OST specified by ost_index until it reaches the
-specified usage.
-'''--purge-fs'''<nowiki>=</nowiki>target_usage_pct
-Purge files until the filesystem usage reaches the specified value.
-'''--purge-class'''<nowiki>=</nowiki>fileclass
-Apply purge policies to files in the given class.
+
+'''--purge-ost'''<nowiki>=</nowiki>ost_index,target_usage_pct Purge files on the OST specified by ost_index until it reaches the specified usage.
+
+'''--purge-fs'''<nowiki>=</nowiki>target_usage_pct Purge files until the filesystem usage reaches the specified value.
+
+'''--purge-class'''<nowiki>=</nowiki>fileclass Apply purge policies to files in the given class.
 
 
 '''Behavior options:'''
