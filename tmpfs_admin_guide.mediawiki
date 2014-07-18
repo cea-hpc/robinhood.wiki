@@ -816,46 +816,29 @@ The following options can be set:
 == Periodic fileclass matching ==
 By default, Robinhood matches fileclasses for an entry each time it updates its attributes. Alternatively you can match fileclasses only if it has not been updated for a given time.
 
-
 The fileclass matching interval is set using the ‘fileclass_update’ parameter in the new ‘db_update_policy’ section:
 
-
-db_update_policy
-
-{
-
-fileclass_update <nowiki>=</nowiki> periodic( 1h );
-
-}
-
+ db_update_policy {
+     fileclass_update <nowiki>=</nowiki> periodic( 1h );
+ }
 
 Possible values are:
-
 * never: match file class once, and never again
 * always: always re-match file class when applying policies (this is the old behavior)
 * periodic(''<nowiki><period></nowiki>''): periodically re-match fileclasses
 
 == Periodic information update when handling Lustre changelogs ==
-This is similar to fileclass periodic matching, but it is for updating file metadata and path in the database when processing Lustre changelogs.
-
-Indeed, if robinhood receives a lot of events for a given entry, it can be very loud to update entry information when processing each event.
-
+'''Warning: these are advanced parameters. Changing them may affect robinhood working and cause unexpected results. It is recommended to ask robinhood-support before changing them.'''
+This is similar to fileclass periodic matching, but it is for updating file metadata and path in the database when processing Lustre changelogs.<br />
+Indeed, if robinhood receives a lot of events for a given entry, it can be very loud to update entry information when processing each event.<br />
 You can specifies the way entry path and entry metadata is updated in the database using ‘md_update’ and ‘path_update’ parameters in the new ‘db_update_policy’ section:
 
-
-db_update_policy
-
-{
-
-md_update <nowiki>=</nowiki> on_event_periodic(1sec,1min);
-
-path_update <nowiki>=</nowiki> on_event;
-
-}
-
+ db_update_policy {
+    md_update <nowiki>=</nowiki> on_event_periodic(1sec,1min);
+    path_update <nowiki>=</nowiki> on_event;
+ }
 
 Possible values for those parameters are:
-
 * never: retrieve it once, then never update the information
 * always: always update the information when receiving an event for the entry
 * periodic(''<nowiki><period></nowiki>''): update the information only if it was not updated for a while
@@ -865,29 +848,18 @@ Possible values for those parameters are:
 == Database parameters ==
 The ‘ListManager’ block is the configuration for accessing the database.
 
-
 ListManager parameters:
-
-
 * '''commit_behavior''': this is the method for committing information to database.The following values are allowed:
-
-* 
 ** '''transaction''': group operations in transactions (best consistency, recommended).
 ** '''autocommit: '''more efficient with some DB engines, but database inconsistencies may appear.
-** '''<nowiki>periodic(<n</nowiki>br_transactions>)''': operations are packed in large transactions before they are committed. ‘Commit’ is done evry ''n'' transactions. This method is more efficient for in-file databases like SQLite. This causes no database inconsistency, but more operations are lost in case of a crash.
-
-E.g: commit_behavior <nowiki>=</nowiki> periodic(1000);
-
-
-* '''connect_retry_interval_min''', '''connect_retry_interval_max''' (durations): ‘connect_retry_interval_min’ is the time (in seconds) to wait before re-establishing a lost connection to database. If reconnection fails, this time is doubled at each retry, until ‘connect_retry_interval_max’.E.g: connect_retry_interval_min <nowiki>=</nowiki> 1; connect_retry_interval_max <nowiki>=</nowiki> 30;
+** '''<nowiki>periodic(<n</nowiki>br_transactions>)''': operations are packed in large transactions before they are committed. ‘Commit’ is done evry ''n'' transactions. This method is more efficient for in-file databases like SQLite. This causes no database inconsistency, but more operations are lost in case of a crash.<br />
+E.g: <tt>commit_behavior <nowiki>=</nowiki> periodic(1000);</tt>
+* '''connect_retry_interval_min''', '''connect_retry_interval_max''' (durations): ‘connect_retry_interval_min’ is the time (in seconds) to wait before re-establishing a lost connection to database. If reconnection fails, this time is doubled at each retry, until ‘connect_retry_interval_max’.E.g: <tt>connect_retry_interval_min <nowiki>=</nowiki> 1; connect_retry_interval_max <nowiki>=</nowiki> 30;</tt>
 
 Accounting parameters (in ListManager):
-
 * '''user_acct, group_acct '''(Booleans): these parameters enable or disable optimized reports for user and group statistics.By default these parameters are enabled. If you disable them (or one of them), report generation will be slower, but it will make database operation faster during filesystem scans. For instance, if you only need reports by user, disable ''group_acct ''to optimize scan speed.E.g: user_acct <nowiki>=</nowiki> on <nowiki>;</nowiki> group_acct <nowiki>=</nowiki> off <nowiki>;</nowiki>See section 10.3 for more details.
 
 MySQL specific configuration is set in a ‘'''MySQL'''’ sub-block, with the following parameters:
-
-
 * '''server''': machine where MySQL server is running. Both server name and IP address can be specified.E.g.: server <nowiki>=</nowiki> “mydbhost.localnetwork.net”<nowiki>;</nowiki>
 * '''db''' (string, mandatory): name of the database.E.g.: db <nowiki>=</nowiki> “robinhood_db”<nowiki>;</nowiki>
 * '''user''' (string): name of the database user.E.g.: user <nowiki>=</nowiki> “robinhood”<nowiki>;</nowiki>
@@ -895,28 +867,16 @@ MySQL specific configuration is set in a ‘'''MySQL'''’ sub-block, with the f
 * '''innodb '''(Boolean): by default, Robinhood creates a database using InnoDB MySQL engine. Usually, InnoDB results in better performances, depending on your usage of robinhood.If you want to use MyISAM instead, disable this parameter:innodb <nowiki>=</nowiki> disabled <nowiki>;</nowiki>Note: if Robinhood already created its database tables, you need to drop them (run rbh-config empty_db) and restart Robinhood to create the tables with the new DB engine.
 
 == Filesystem scan parameters ==
-Parameters for scanning the filesystem are set in the ‘'''FS_Scan'''’ block.
-
+Parameters for scanning the filesystem are set in the ‘'''FS_Scan'''’ block.<br />
 It can contain the following parameters:
-
-
 * '''scan_interval '''(duration): specifies a fix frequency for scanning the filesystem (daemon mode).
-
 or
-
 * '''min_scan_interval''', '''max_scan_interval''' (durations): it is possible to adapt the scan frequency depending on the current filesystem usage. Indeed, it is not necessary to scan the filesystem frequently when it is empty (because no purge is needed). When the filesystem is full, robinhood will need a fresh list for purging files, so it is better to scan more frequently. For this, specify the interval between scans using:
-
-* 
 ** '''min_scan_interval''': the frequency for scanning when filesystem is full;
-** '''max_scan_interval''': the frequency for scanning when filesystem is empty
-
-The interval between scans is computed according to this formula:
-
-min + (100% - current usage)*(max-min)
-
+** '''max_scan_interval''': the frequency for scanning when filesystem is empty<br />
+The interval between scans is computed according to this formula:<br />
+<tt>min + (100% - current usage)*(max-min)</tt><br />
 Note&nbsp;: those parameters are not compatible with simple '''scan_interval'''.
-
-
 * '''nb_threads_scan''' (integer): number of threads used for scanning the filesystem in parallel.
 * '''scan_retry_delay''' (duration): if a scan fails, this is the delay before starting another.
 * '''scan_op_timeout''' (duration): this specifies the timeout for readdir/getattr operations. If filesystem operations are blocked more than this time, there are cancelled.It is recommended to enable ‘exit_on_timeout’ option in that case.
@@ -925,35 +885,21 @@ Note&nbsp;: those parameters are not compatible with simple '''scan_interval'''.
 * '''nb_prealloc_tasks''' (integer): number of pre-allocated task structures (advanced parameter).
 * '''completion_command''' (string): external completion command to be called when robinhood terminate a filesystem scan. The full path for the command must be specified. Command arguments can contain special values:
 ** '''{cfg} '''for the config file
-** '''{fspath}''' for the path of the filesystem managed by robinhood
+** '''{fspath}''' for the path of the filesystem managed by robinhood<br />
+Eg.: <tt>completion_command <nowiki>=</nowiki> “/path/to/script.sh –f {cfg} –p {fspath}”<nowiki>;</nowiki></tt>
 
-Eg.: completion_command <nowiki>=</nowiki> “/path/to/script.sh –f {cfg} –p {fspath}”<nowiki>;</nowiki>
-
-
-* '''Ignore '''block (Boolean expression): robinhood will skip entries and directories that match the given expression. Several ignore blocks can be defined in FS_Scan.
-
+* '''Ignore '''block (Boolean expression): robinhood will skip entries and directories that match the given expression. Several ignore blocks can be defined in FS_Scan.<br />
 Examples:
-
  Ignore {
-
- <nowiki>#</nowiki> ignore ".snapshot" directories (don't scan them)
-
-type <nowiki>==</nowiki> directory
-
- and
-
-name <nowiki>==</nowiki> ".snapshot"
-
-}
-
+     <nowiki>#</nowiki> ignore ".snapshot" directories (don't scan them)
+     type <nowiki>==</nowiki> directory
+     and
+     name <nowiki>==</nowiki> ".snapshot"
+ }
  Ignore {
-
- <nowiki>#</nowiki> ignore a whole part of the filesystem
-
-tree <nowiki>==</nowiki> “/mnt/lustre/dont_scan_me”
-
-}
-
+     <nowiki>#</nowiki> ignore a whole part of the filesystem
+     tree <nowiki>==</nowiki> “/mnt/lustre/dont_scan_me”
+ }
 
 == Lustre 2.x changelog parameters ==
 With Lustre 2.x, FS scan are no longer required to update robinhood’s database.Reading Lustre’s changelog is much more efficient, because this does not load the filesystem as much as a full namespace scan.
