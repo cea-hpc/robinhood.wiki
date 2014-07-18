@@ -894,16 +894,19 @@ Note&nbsp;: those parameters are not compatible with simple '''scan_interval'''.
 Eg.: <tt>completion_command <nowiki>=</nowiki> “/path/to/script.sh –f {cfg} –p {fspath}”<nowiki>;</nowiki></tt>
 
 * '''Ignore '''block (Boolean expression): robinhood will skip entries and directories that match the given expression. Several ignore blocks can be defined in FS_Scan.<br />
-Examples:
- Ignore {
-     <nowiki>#</nowiki> ignore ".snapshot" directories (don't scan them)
-     type <nowiki>==</nowiki> directory
-     and
-     name <nowiki>==</nowiki> ".snapshot"
- }
- Ignore {
-     <nowiki>#</nowiki> ignore a whole part of the filesystem
-     tree <nowiki>==</nowiki> “/mnt/lustre/dont_scan_me”
+'Ignore' examples:
+ FS_Scan {
+     Ignore {
+         <nowiki>#</nowiki> ignore ".snapshot" directories (don't scan them)
+         type <nowiki>==</nowiki> directory
+         and
+         name <nowiki>==</nowiki> ".snapshot"
+     }
+     Ignore {
+         <nowiki>#</nowiki> ignore a whole part of the filesystem
+         tree <nowiki>==</nowiki> “/mnt/lustre/dont_scan_me”
+     }
+     ...
  }
 
 == Lustre 2.x changelog parameters ==
