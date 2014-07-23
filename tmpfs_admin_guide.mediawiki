@@ -971,8 +971,9 @@ The behavior of this module is controlled by the ‘'''EntryProcessor'''’ bloc
 * ''multi-threading'': perform multiple DB operations in parallel as independent transactions.
 * ''batching'': batch database operations (insert, update...) into a single transaction, which minimize the need for IOPS on the database backend. Batches are not executed in parallel.
 
-The following benchmark evaluated the DB performance for each strategy. This benchmark ran on a simple test-bed using basic SATA disk as DB storage for innodb.<br />
-''Database performance benchmark over ext3/SATA.'':<br />
+The following benchmark evaluated the DB performance for each strategy. This benchmark ran on a simple test-bed using basic SATA disk as DB storage for innodb.
+
+''Database performance benchmark over ext3/SATA'':<br />
 [[http://robinhood.sourceforge.net/images/bench_db.gif]]<br />
 In this configuration, batching looks more efficient than multi-threading whatever the thread count, so it has been made the defaut behavior for robinhood 2.5.
 
@@ -1047,283 +1048,151 @@ All those statistics can easily be retrieved using Robinhood reporting tool: '''
 == Command line ==
 Legend:
 
-<tt>'''<nowiki>*></nowiki>'''</tt> = new in robinhood 2.5<tt>'''~>'''</tt> = changes in robinhood 2.5
-
+<tt>'''<nowiki>*></nowiki>'''</tt> = new in robinhood 2.5<br />
+<tt>'''~>'''</tt> = changed in robinhood 2.5
 
 '''Usage: '''rbh-report <nowiki>[options]</nowiki>
 
-
 '''Stats switches:'''
 
-'''--activity''', '''-a'''
+: '''--activity''', '''-a'''<br /> Display stats abount daemon's activity.
 
-Display stats abount daemon's activity.
+: '''--fs-info''', '''-i'''<br /> Display filesystem content statistics.
 
-'''--fs-info''', '''-i'''
+: <tt>*></tt> '''--entry-info''' path|id, '''-e''' path|id <br /> Display all stored information about an entry.
 
-Display filesystem content statistics.
+: '''--class-info''' <nowiki>[=</nowiki>fileclass] <br/> Display Fileclasses summary. Use optional parameter fileclass for retrieving stats about a given fileclass (wildcards allowed).
 
-'''<nowiki>*></nowiki>''' '''--entry-info''' path|id, '''-e''' path|id 
+: '''--user-info''' <nowiki>[=</nowiki>user], '''-u''' user<br /> Display user statistics. Use optional parameter user for retrieving stats about a single user.
 
-Display all stored information about an entry.
+: '''--group-info''' <nowiki>[=</nowiki>group], '''-g''' group <br /> Display group statistics. Use optional parameter group for retrieving stats about a single group.
 
-'''--class-info''' <nowiki>[=</nowiki>fileclass]
+: '''--top-dirs''' <nowiki>[=</nowiki>count], '''-d''' count<br /> Display largest directories. Optional argument indicates the number of directories to be returned (default: 20).
 
-Display Fileclasses summary. Use optional parameter fileclass
+: '''--top-size''' <nowiki>[=</nowiki>count], '''-s '''count<br/>Display largest files. Optional argument indicates the number of files to be returned (default: 20).
 
-for retrieving stats about a given fileclass (wildcards allowed).
+: '''--top-purge''' <nowiki>[=</nowiki>count], '''-p''' count<br /> Display oldest entries eligible for purge. Optional argument indicates the number of entries to be returned (default: 20).
 
-'''--user-info''' <nowiki>[=</nowiki>user], '''-u''' user
+: '''--top-rmdir''' <nowiki>[=</nowiki>count], '''-r''' count<br /> Display oldest empty directories eligible for rmdir. Optional argument indicates the number of dirs to be returned (default: 20).
 
-Display user statistics. Use optional parameter user for retrieving
+: '''--top-users''' <nowiki>[=</nowiki>count], '''-U''' count<br /> Display top disk space consumers. Optional argument indicates the number of users to be returned (default: 20).
 
-stats about a single user.
+: '''--dump''', '''-D'''<br/>Dump all filesystem entries.
 
-'''--group-info''' <nowiki>[=</nowiki>group], '''-g''' group
+: '''--dump-user''' user<br />Dump all entries for the given user.
 
-Display group statistics. Use optional parameter group for
+:'''--dump-group''' group<br />Dump all entries for the given group.
 
-retrieving stats about a single group.
-
-'''--top-dirs''' <nowiki>[=</nowiki>count], '''-d''' count
-
-Display largest directories. Optional argument indicates the number
-
-of directories to be returned (default: 20).
-
-'''--top-size''' <nowiki>[=</nowiki>count], '''-s '''count
-
-Display largest files. Optional argument indicates the number of
-
-files to be returned (default: 20).
-
-'''--top-purge''' <nowiki>[=</nowiki>count], '''-p''' count
-
-Display oldest entries eligible for purge. Optional argument
-
-indicates the number of entries to be returned (default: 20).
-
-'''--top-rmdir''' <nowiki>[=</nowiki>count], '''-r''' count
-
-Display oldest empty directories eligible for rmdir. Optional
-
-argument indicates the number of dirs to be returned (default: 20).
-
-'''--top-users''' <nowiki>[=</nowiki>count], '''-U''' count
-
-Display top disk space consumers. Optional argument indicates the
-
- number of users to be returned (default: 20).
-
-'''--dump''', '''-D'''
-
-Dump all filesystem entries.
-
-'''--dump-user''' user
-
-Dump all entries for the given user.
-
-'''--dump-group''' group
-
-Dump all entries for the given group.
-
-'''~>''' '''--dump-ost''' ost_index|ost_set 
-
-Dump all entries on the given OST or set of OSTs (e.g. 3,5-8).
-
+: <tt>~></tt> '''--dump-ost''' ost_index|ost_set <br /> Dump all entries on the given OST or set of OSTs (e.g. 3,5-8).
 
 '''Filter options:'''
 
 The following filters can be speficied for reports:
 
-'''-P''' path, '''--filter-path''' path
+: '''-P''' path, '''--filter-path''' path<br />Display the report only for objects in the given path.
 
-Display the report only for objects in the given path.
+: '''-C''' class, '''--filter-class''' class<br />Report only entries in the given FileClass.
 
-'''-C''' class, '''--filter-class''' class
-
-Report only entries in the given FileClass.
-
-'''--count-min''' cnt
-
-Display only topuser/userinfo with at least cnt entries
-
+:'''--count-min''' cnt<br />Display only topuser/userinfo with at least cnt entries
 
 '''Accounting report options:'''
 
-'''--size-profile''',''' --szprof'''
+:'''--size-profile''',''' --szprof'''<br />Display size profile statistics
 
-Display size profile statistics
+:'''--by-size-ratio '''range,''' --by-szratio '''range<br />Sort on the ratio of files in the given size-range<br /> range: <nowiki><val><sep><val>-</nowiki><br /> or <nowiki><val><sep><val-1></nowiki><br /> or <nowiki><val><sep>inf</nowiki><br />
+<nowiki><val>:</nowiki> 0, 1, 32, 1K 32K, 1M, 32M, 1G, 32G, 1T<br />
+<nowiki><sep>:</nowiki> <tt>~</tt> or <tt>..</tt><br />
+e.g: <tt>1G..inf</tt>, <tt>1..1K-</tt>, <tt>0..31M</tt>
 
-'''--by-size-ratio '''range,''' --by-szratio '''range
+: '''--by-count'''<br />Sort top users by count instead of sorting by volume
 
-Sort on the ratio of files in the given size-range
+:'''--by-avgsize'''<br />Sort users by average file size
 
-range: <nowiki><val><sep><val>-</nowiki> or <nowiki><val><sep><val-1></nowiki> or <nowiki><val><sep>inf</nowiki>
+:'''--reverse'''<br />Reverse sort order
 
-<nowiki><val>:</nowiki> 0, 1, 32, 1K 32K, 1M, 32M, 1G, 32G, 1T
+:'''-S''', '''--split-user-groups'''<br />Display the report by user AND group
 
-<nowiki><sep>:</nowiki> ~ or ..
-
-e.g: 1G..inf, 1..1K-, 0..31M
-
-'''--by-count'''
-
-Sort top users by count instead of sorting by volume
-
-'''--by-avgsize'''
-
-Sort users by average file size
-
-'''--reverse'''
-
-Reverse sort order
-
-'''-S''', '''--split-user-groups'''
-
-Display the report by user AND group
-
-'''-F''', '''--force-no-acct'''
-
-Generate the report without using accounting table
-
+:'''-F''', '''--force-no-acct'''<br />Generate the report without using accounting table
 
 '''Config file options:'''
 
-'''--config-file'''<nowiki>=</nowiki>file, '''-f''' file
-
-Path to configuration file (or short name).
-
+: '''--config-file'''<nowiki>=</nowiki>file, '''-f''' file<br />Path to configuration file (or short name).
 
 '''Output format options:'''
 
-'''-c''' , '''--csv'''
+: '''-c''' , '''--csv'''<br />Output stats in a csv-like format for parsing
 
-Output stats in a csv-like format for parsing
-
-'''-q''' , '''--no-header'''
-
-Don't display column headers/footers
-
+: '''-q''' , '''--no-header'''<br />Don't display column headers/footers
 
 '''Miscellaneous options:'''
 
-'''--log-level'''<nowiki>=</nowiki>level, '''-l''' level,
+: '''--log-level'''<nowiki>=</nowiki>level, '''-l''' level<br />Force the log verbosity level (overrides configuration value).<br /> Allowed values: CRIT, MAJOR, EVENT, VERB, DEBUG, FULL.
 
-Force the log verbosity level (overrides configuration value).
+: '''--help, -h'''<br />Display a short help about command line options.
 
-Allowed values: CRIT, MAJOR, EVENT, VERB, DEBUG, FULL.
-
-'''--help, -h'''
-
-Display a short help about command line options.
-
-'''--version, -V'''
-
-Display version info.
-
+: '''--version, -V'''<br />Display version info.
 
 == Reports ==
 This command can provide the following reports:
 
-
 '''Filesystem content report '''(--fs-info option)
 
-
-This displays the number of entries of each type, and their volume stats.
-
-
+This displays the number of entries of each type, and their volume stats.<br />
 Example of output:
-
-
-type , count, volume, avg_size
-
-dir , 1780074, 8.02 GB, 4.72 KB
-
-file , 21366275, 91.15 TB, 4.47 MB
-
-symlink , 496142, 24.92 MB, 53
-
-
-Total: 23475376 entries, 100399805708329 bytes (91.31 TB)
-
+<pre>
+ type    ,    count,   volume, avg_size
+ dir     ,  1780074,  8.02 GB, 4.72 KB
+ file    , 21366275, 91.15 TB, 4.47 MB
+ symlink ,   496142, 24.92 MB,      53
+  
+ Total: 23475376 entries, 100399805708329 bytes (91.31 TB)
+</pre>
 
 '''Entry info '''(--entry-info option)
 
-
-Displays all informations stored in database about an entry.Example of output:
-
-
-id : <nowiki>[0x200000400:0x16a94:0x0] </nowiki>
-
-parent_id : <nowiki>[0x200000007:0x1:0x0] </nowiki>
-
-name : file.1 
-
-path updt : 2013/10/30 10:25:30 
-
-path : /mnt/lustre/file.1 
-
-depth : 0 
-
-user : root 
-
-group : root 
-
-size : 1.42 MB 
-
-spc_used : 1.42 MB
-
-creation : 2013/10/30 10:07:17 
-
-last_access : 2013/10/30 10:15:28 
-
-last_mod : 2013/10/30 10:10:52
-
-type : file 
-
-mode : rw-r--r-- 
-
-nlink : 1 
-
-md updt : 2013/10/30 10:25:30
-
-stripe_cnt, stripe_size, pool:  2, 1.00 MB, 
-
-stripes : ost#1: 30515, ost#0: 30520 
-
+Displays all informations stored in database about an entry.<br />
+Example of output:
+<pre>
+id          : <nowiki>[0x200000400:0x16a94:0x0] </nowiki>
+parent_id   :     <nowiki>[0x200000007:0x1:0x0] </nowiki>
+name        :     file.1 
+path updt   :     2013/10/30 10:25:30 
+path        :     /mnt/lustre/file.1 
+depth       :     0 
+user        :     root 
+group       :     root 
+size        :     1.42 MB 
+spc_used    :     1.42 MB
+creation    :     2013/10/30 10:07:17 
+last_access :     2013/10/30 10:15:28 
+last_mod    :     2013/10/30 10:10:52
+type        :     file 
+mode        :     rw-r--r-- 
+nlink       :     1 
+md updt     :     2013/10/30 10:25:30
+stripe_cnt, stripe_size, pool:  2, 1.00 MB,
+stripes     :     ost#1: 30515, ost#0: 30520
+</pre>
 
 '''Fileclasses summary '''(--class-info option)
 
-
-This generates a summary of fileclasses used for purge policy.
-
+This generates a summary of fileclasses used for purge policy.<br />
 Example of output:
 
+<pre>
+purge class    ,    count, spc_used,   volume, min_size,  max_size,  avg_size
+BigFiles       ,     1103, 19.66 TB, 20.76 TB,  8.00 GB, 512.00 GB,  19.28 GB
+EmptyFiles     ,  1048697,  7.92 GB,  4.15 GB,        0,   1.96 GB,   4.15 KB
+SmallFiles     , 20218577,  9.63 TB,  9.67 TB,        0,  95.71 MB, 513.79 KB
+ImportantFiles ,   426427, 60.75 TB, 60.86 TB, 16.00 MB,   7.84 GB, 149.66 MB
+</pre>
 
-purge class , count, spc_used, volume, min_size, max_size, avg_size
-
-BigFiles , 1103, 19.66 TB, 20.76 TB, 8.00 GB, 512.00 GB, 19.28 GB
-
-EmptyFiles , 1048697, 7.92 GB, 4.15 GB, 0, 1.96 GB, 4.15 KB
-
-SmallFiles , 20218577, 9.63 TB, 9.67 TB, 0, 95.71 MB, 513.79 KB
-
-ImportantFiles , 426427, 60.75 TB, 60.86 TB, 16.00 MB, 7.84 GB, 149.66 MB
-
-
-Note: if you need to list all entries of a given fileclass, use the ‘--dump-all’ andthe ‘--filter-class’ options together:
-
-rbh-report –-dump-all -–filter-class project_B
-
+Note: if you need to list all entries of a given fileclass, use the ‘--dump-all’ andthe ‘--filter-class’ options together:<br />
+<tt>rbh-report –-dump-all -–filter-class project_B</tt>
 
 '''User info report '''(--user-info option)
 
-
-This displays about the same statistics as ‘fs-info’ for each user (or only for the user given in parameter).
-
-
-Example of output:
+This displays about the same statistics as ‘fs-info’ for each user (or only for the user given in parameter). <br />Example of output:
 
 user , type, count, spc_used, avg_size
 
