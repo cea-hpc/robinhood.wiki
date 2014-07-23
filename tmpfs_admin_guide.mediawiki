@@ -910,53 +910,32 @@ Eg.: <tt>completion_command <nowiki>=</nowiki> “/path/to/script.sh –f {cfg} 
  }
 
 == Lustre 2.x changelog parameters ==
-With Lustre 2.x, FS scan are no longer required to update robinhood’s database.Reading Lustre’s changelog is much more efficient, because this does not load the filesystem as much as a full namespace scan.
-
-Accessing the chngelog is driven by the ‘'''ChangeLog'''’ block of configuration.
-
-It contains one ‘MDT’ block for each MDT, with the following information:
-
-
+With Lustre 2.x, FS scan are no longer required to update robinhood’s database.Reading Lustre’s changelog is much more efficient, because this does not load the filesystem as much as a full namespace scan.<br />
+Accessing the chngelog is driven by the ‘'''ChangeLog'''’ block of configuration. It contains one ‘MDT’ block for each MDT, with the following information:
 * '''mdt_name''' (string): name of the MDT to read ChangeLog from (basically “MDT0000”).
 * '''reader_id''' (string): log reader identifier, returned by ‘'''lctl changelog_register'''’ (see section 2.6: “Enabling Lustre Changelogs”).
 
-So far, changelog readers need to perform active polling to get new events from MDT. Until that changes, you need to activate polling:
+So far, changelog readers need to perform active polling to get new events from MDT. Until that changes, you need to activate polling: <tt>force_polling = ON;</tt><br />
 
-'''force_polling = ON;'''
+The polling interval control the frequency for reading changelog records from the MDTs: <tt>polling_interval = 1s;</tt><br />
 
-
-The polling interval control the frequency for reading changelog records from the MDTs:
-
-'''polling_interval = 1s;'''
-
-
-You can also control the frequency of acknowledging chengelog records to Lustre (this reduces the number of filesystem calls), by specifying “'''batch_ack_count'''”.A zero value indicates that changelog records are acknowledged once they have all been read and processed.
-
-E.g: clear changelog every 500 records
-
-batch_ack_count <nowiki>=</nowiki> 500 <nowiki>;</nowiki>
-
+You can also control the frequency of acknowledging chengelog records to Lustre (this reduces the number of filesystem calls), by specifying <tt>batch_ack_count</tt>. Zero indicates that changelog records are acknowledged once they have all been read and processed.<br />
+E.g: clear changelog every 500 records<br />
+<tt>batch_ack_count <nowiki>=</nowiki> 500 <nowiki>;</nowiki></tt>
 
 A basic “ChangeLog” block looks like this:
-
-
-ChangeLog {
-
-MDT {
-
-mdt_name <nowiki>=</nowiki> "MDT0000";
-
-reader_id <nowiki>=</nowiki> "cl1";
-
-}'' <nowiki>#</nowiki> In the case of using DNE, you can define other MDTs <nowiki>#</nowiki> as other MDT blocks.''
-
-MDT {
-
-mdt_name <nowiki>=</nowiki> "MDT0001";
-
-reader_id <nowiki>=</nowiki> "cl2";
-
-}}
+ ChangeLog {
+    MDT {
+        mdt_name <nowiki>=</nowiki> "MDT0000";
+        reader_id <nowiki>=</nowiki> "cl1";
+    }
+    <nowiki>#</nowiki> If you use DNE, define 1 block per MDT.
+    <nowiki>#</nowiki> Here is a 2nd MDT:
+    MDT {
+        mdt_name <nowiki>=</nowiki> "MDT0001";
+        reader_id <nowiki>=</nowiki> "cl1";
+    }
+ }
 
 === [new 2.5] Lustre Changelog batching (optimization) ===
 To speed up changelog processing, robinhood retains changelog records in memory a short time, to aggregate similar/redundant Changelog records on the same entry before updating its database (e.g. both MTIME and CLOSE events mean the file mtime and size may have changed and must be updated).You can configure this batching using the following parameters in the ‘Changelog’ block:
