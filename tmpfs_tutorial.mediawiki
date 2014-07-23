@@ -18,7 +18,7 @@ Pre-generated RPMs can be downloaded on sourceforge, for the following configura
 * MySQL database 5.x
 * Posix filesystems, Lustre 1.8, 2.1, 2.2, 2.3, 2.4, 2.5
 
-Purpose specific RPM: robinhood-tmpfs
+Purpose specific RPM: <tt>robinhood-tmpfs</tt>
 
 It must be installed on a filesystem client.
 
@@ -29,13 +29,12 @@ It includes:
 * configuration templates
 * /etc/init.d/robinhood init script
 
-admin RPM (all purposes): robinhood-adm
+admin RPM (all purposes): <tt>robinhood-adm</tt>
 
 Includes 'rbh-config' configuration helper. It is helpful on the DB host and Lustre MDS.
 
 
-robinhood-webgui RPM installs a web interface to visualize stats from Robinhood database. 
-
+<tt>robinhood-webgui</tt> RPM installs a web interface to visualize stats from Robinhood database. <br />
 It must be installed on a HTTP server.
 
 See section 6 for more details about this interface.
@@ -49,13 +48,13 @@ Before building Robinhood, make sure the following packages are installed on you
 * lustre API library (if Robinhood is to be run on a Lustre filesystem):'/usr/include/liblustreapi.h' and '/usr/lib*/liblustreapi.a' are installed by lustre rpm.
 
 === Build ===
-Retrieve Robinhood tarball from sourceforge: [http://sourceforge.net/projects/robinhood/ http://sourceforge.net/projects/robinhood]
+Retrieve Robinhood tarball from sourceforge: [http://sourceforge.net/projects/robinhood/files/robinhood http://sourceforge.net/projects/robinhood/files/robinhood]
 
 Unzip and untar the sources:
 <pre>tar zxvf robinhood-2.5.2.tar.gz
 cd robinhood-2.5.2</pre>
 
-Then, use the <tt>configure</tt> script to generate Makefiles:
+Then, use <tt>configure</tt> to generate Makefiles:
 * use the --with-purpose=TMPFS option for using it as a temporary filesystem manager;
 <pre> ./configure --with-purpose=TMPFS</pre>
 
@@ -168,17 +167,15 @@ Set the host name of the database server (''server'' parameter), the database na
 
 /!\ Make sure the password file cannot be read by any user, by setting it a ''600'' mode for example.
 
-If you don''t care about security, you can directly specify the password in the configuration file, by setting the ''password'' parameter.
-
+If you don''t care about security, you can directly specify the password in the configuration file, by setting the ''password'' parameter.<br />
 E.g.: <tt>password <nowiki>=</nowiki> ''passw0rd'' <nowiki>;</nowiki></tt>
-
 
 == Running robinhood ==
 For this first example, we just want to scan the filesystem once and exit, so we can get stats about current content of /tmp.
 
-Thus, we are going to run robinhood command with the ''--scan'' option, and the ''--once'' option so it will exit when the scan is finished.
+Thus, we are going to run robinhood command with the '''--scan''' option, and the '''--once''' option so it will exit when the scan is finished.
 
-You can specify the configuration file using the ''-f'' option, else it will use the first file in directory ''/etc/robinhood.d/tmpfs''.
+You can specify the configuration file using the '''-f''' option, else it will use the first file in directory '/etc/robinhood.d/tmpfs'.
 
 You can use a short name for a config file located in ''/etc/robinhood.d/tmpfs'', e.g. ''test'' for ''/etc/robinhood.d/tmpfs/test.conf''.
 
@@ -187,7 +184,7 @@ If you want to override configuration values for log file, use the ''-L'' option
 <tt>robinhood -f test -L stdout --scan --once</tt><br />
 or just: <br />
 <tt>robinhood -L stdout --scan --once</tt><br />
-(if your config file is the only one in /etc/robinhood.d/tmpfs)
+(if test.conf is the only file in /etc/robinhood.d/tmpfs)
 
 You get something like this:
 <pre>
