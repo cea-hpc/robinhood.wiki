@@ -1536,31 +1536,30 @@ The example below simply lists the changes in the filesystem since the last scan
 * '''Removed entries''' are represented in lines starting with '--'.
 
 <pre>
- <nowiki># rbh-diff</nowiki>
- ---db 
- +++fs 
- <nowiki>-[0x200000bd0:0x1a:0x0] path='/mnt/lustre/file' </nowiki>
- <nowiki>+[0x200000bd0:0x1a:0x0] path='/mnt/lustre/fname' </nowiki>
- <nowiki>-[0x200000bd0:0x16:0x0] size=0,blocks=0 </nowiki>
- <nowiki>+[0x200000bd0:0x16:0x0] size=18,blocks=1 </nowiki>
- <nowiki>++[0x200000bd0:0xe:0x0] path='/mnt/lustre/dir.1/file.new',parent=[0x200000bd0:0x1:0x0],</nowiki>
-     type=file,nlink=1,mode=0644,owner=root,group=root,size=0,blocks=0,depth=1,
-     access=1383128424,modif=1383128424,creation=1383128424,stripes={ost#0:35561,
-     ost#1:35497},stripe_count=2,stripe_size=1048576
- <nowiki>++[0x200000bd0:0xf:0x0] path='/mnt/lustre/dir.new',parent=[0x61ab:0x2dd8dd16:0x0],</nowiki>
-     type=dir,nlink=2,mode=0755,owner=root,group=root,size=4096,blocks=8,depth=0,dircount=0,
-     <nowiki>access=1383128424,modif=1383128424,creation=1383128424 -[0x200000bd0:0x12:0x0] owner=root </nowiki>
- <nowiki>-[0x200000bd0:0x17:0x0] path='/mnt/lustre/dir.2/d',parent=[0x200000bd0:0x12:0x0] </nowiki>
- <nowiki>+[0x200000bd0:0x17:0x0] path='/mnt/lustre/dir.1/d',parent=[0x200000bd0:0x11:0x0] </nowiki>
- <nowiki>-[0x200000bd0:0x11:0x0] mode=0750 </nowiki>
- <nowiki>+[0x200000bd0:0x11:0x0] mode=0700 </nowiki>
- <nowiki>--[0x200000bd0:0x15:0x0] path=/mnt/lustre/dir.1/b</nowiki>
+# rbh-diff
+---db 
++++fs 
+-[0x200000bd0:0x1a:0x0] path='/mnt/lustre/file' 
++[0x200000bd0:0x1a:0x0] path='/mnt/lustre/fname' 
+-[0x200000bd0:0x16:0x0] size=0,blocks=0 
++[0x200000bd0:0x16:0x0] size=18,blocks=1 
+++[0x200000bd0:0xe:0x0] path='/mnt/lustre/dir.1/file.new',parent=[0x200000bd0:0x1:0x0],
+    type=file,nlink=1,mode=0644,owner=root,group=root,size=0,blocks=0,depth=1,
+    access=1383128424,modif=1383128424,creation=1383128424,stripes={ost#0:35561,
+    ost#1:35497},stripe_count=2,stripe_size=1048576
+++[0x200000bd0:0xf:0x0] path='/mnt/lustre/dir.new',parent=[0x61ab:0x2dd8dd16:0x0],
+    type=dir,nlink=2,mode=0755,owner=root,group=root,size=4096,blocks=8,depth=0,dircount=0,
+    access=1383128424,modif=1383128424,creation=1383128424 -[0x200000bd0:0x12:0x0] owner=root 
+-[0x200000bd0:0x17:0x0] path='/mnt/lustre/dir.2/d',parent=[0x200000bd0:0x12:0x0] 
++[0x200000bd0:0x17:0x0] path='/mnt/lustre/dir.1/d',parent=[0x200000bd0:0x11:0x0] 
+-[0x200000bd0:0x11:0x0] mode=0750 
++[0x200000bd0:0x11:0x0] mode=0700 
+--[0x200000bd0:0x15:0x0] path=/mnt/lustre/dir.1/b
 </pre>
 
 = Web interface =
 == Overview ==
 Web interface makes it possible for an administrator to visualize top disk space consumers (per user or per group), top inode consumers with fancy charts, details for each user. It also makes it possible to search for specific entries in the filesystem.
-
 
 
 {| style="border-spacing:0;"
