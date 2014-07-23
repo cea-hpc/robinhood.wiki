@@ -1538,51 +1538,39 @@ List differences between robinhood database and the filesystem.
 == Overview ==
 Web interface makes it possible for an administrator to visualize top disk space consumers (per user or per group), top inode consumers with fancy charts, details for each user. It also makes it possible to search for specific entries in the filesystem.
 
+[[http://robinhood.sourceforge.net/images/webui_overview.jpg]]
 
-{| style="border-spacing:0;"
-| style="border:none;padding-top:0cm;padding-bottom:0cm;padding-left:0.191cm;padding-right:0.191cm;"| [[Image:]]
-| style="border:none;padding-top:0cm;padding-bottom:0cm;padding-left:0.191cm;padding-right:0.191cm;"| [[Image:]]
-
-|}
 == Installation and configuration ==
 You can install it on any machine with a web server (not necessarily the robinhood or the database node). Of course, the web server must be able to contact the Robinhood database.
 
 
-Requirements: php/mysql support must be enabled in the web server configuration.The following packages must be installed on the web server: php, php-mysql, php-xml, php-pdo, php-gd
-
+Requirements: php/mysql support must be enabled in the web server configuration.<br />
+The following packages must be installed on the web server: <tt>php</tt>, <tt>php-mysql</tt>, <tt>php-xml</tt>, <tt>php-pdo</tt>, <tt>php-gd</tt>
 
 The following parameter must be set in httpd.conf:
-
+<pre>
 AllowOverride All
-
+</pre>
 
 Install robinhood interface:
-
-* install robinhood-webgui RPM on the web server (it will install php files into /var/www/html/robinhood)
-
+* install <tt>robinhood-webgui</tt> RPM on the web server (it will install php files into /var/www/html/robinhood)<br />
 or
-
 * untar the robinhood-webgui tarball in your web server root directory(e.g. /var/www/http)
 
-[[Image:]]
+'''Configuration:'''<br />
+In a web browser, enter the robinhood URL: <tt>http://yourserver/robinhood</tt><br />
+The first time you connect to this address, fill-in database parameters (host, login, password, …).<br />
+Those parameters are saved in: <tt>/var/www/http/robinhood/app/config/database.xml</tt>
 
-Configuration:
-
-In a web browser, enter the robinhood URL: [http://yourserver/robinhood http://][http://yourserver/robinhood yourserver][http://yourserver/robinhood /robinhood]The first time you connect to this address, fill-in database parameters (host, login, password, …).
-
-Those parameters are saved in: /var/www/http/robinhood/app/config/database.xml
-
-That’s done. You can enjoy statistics charts.
-
+That’s done. You can enjoy charts.
 
 = Configuration and admin helper (rbh-config) =
 '''rbh-config''' is a script (installed in /usr/sbin) that helps administrator for configuration and maintenance operations (mostly on robinhood database). It can be used as an interactive command, or in batch mode:
-
 * Interactive mode: just specify an action, it prompts for additional parameters.E.g: rbh-config test_db
-* Batch mode: specify all required parameters on command line.E.g.: rbh-config test_db “robinhood_scratch” “passw0rd”
+* Batch mode: specify all required parameters on command line.<br />
+E.g.: <tt>rbh-config test_db “robinhood_scratch” “passw0rd”</tt>
 
 Available actions:
-
 * '''precheck_db''': check database packages and service
 * '''create_db''': create robinhood database
 * '''empty_db''': clear robinhood database content
@@ -1590,145 +1578,67 @@ Available actions:
 * '''repair_db''': check tables and fix them after a mysql server crash
 * '''reset_classes''': reset fileclasses after a change in config file
 * '''enable_chglogs''': enable ChangeLogs (Lustre 2.x only, must be executed on MDT)
-
 * '''backup_db''':''' '''backup''' '''robinhood database
 
 = Performance tunings =
 == Lustre tunings and workarounds ==
 Several bugs or bad behaviours in Lustre can make your node crash or use a lot of memory when Robinhood is scanning or massively purging entries in the FileSystem. Here are some workarounds we had to apply on our system for making it stable:
-
-
 * If your system “Oops” in statahead function, disable this feature:echo 0 > /proc/fs/lustre/llite/*/statahead_max
-
-* CPU overload and client performance drop when free memory is low (bug <nowiki>#17282):</nowiki>in this case, lru_size must be set at CPU_count * 100:lctl set_param ldlm.namespaces.*.lru_size=800
+* CPU overload and client performance drop when free memory is low (bug <nowiki>#17282):</nowiki>in this case, lru_size must be set at CPU_count * 100:<br />
+<tt>lctl set_param ldlm.namespaces.*.lru_size=800</tt>
 
 == Linux kernel tunings ==
 Robinhood daemon retrieves attributes for large sets of entries in filesystem:
-
 * When scanning, it needs to retrieve attributes of all objects in the filesystem;
 * When purging, its checks the attributes of entries before purging them.
 
-This results in loading many inodes and direntries in Linux VFS cache.
-
-
-If the free memory of the machine is low, or if the machine swaps, this may be due to this cache. To check this, you can read the ‘/proc/slabinfo’ pseudo-file that reports how many objects are allocated by the system, and their size.
-
-
-For reducing the size of this cache, you can make VFS garbage collection more aggressive by setting the /proc/sys/vm/vfs_cache_pressure parameter. By default, its value is 100. If you increase it, garbage collection will be more aggressive and VFS cache will use less memory.
-
-
-E.g:
-
-echo 1000 > /proc/sys/vm/vfs_cache_pressure
-
+This results in loading many inodes and direntries in Linux VFS cache.</br >
+If the free memory of the machine is low, or if the machine swaps, this may be due to this cache. To check this, you can read the ‘/proc/slabinfo’ pseudo-file that reports how many objects are allocated by the system, and their size.<br />
+For reducing the size of this cache, you can make VFS garbage collection more aggressive by setting the <tt>/proc/sys/vm/vfs_cache_pressure</tt> parameter. By default, its value is 100. If you increase it, garbage collection will be more aggressive and VFS cache will use less memory.<br />
+E.g: <tt>echo 1000 > /proc/sys/vm/vfs_cache_pressure</tt>
 
 == Optimize scanning vs reporting speed ==
-By default, robinhood is optimized for speeding up common accounting reports (by user, by
-
-group, …), but this can slow database operations during filesystem scans. If you only need
-
-specific reports, you can disable some parameters to make scan faster.
-
-For instance, if you only need usage reports by user, you had better disable ''group_acct''
-
-parameter; this will improve scan performance. In this case, reports on groups will still be
-
-available, but their generation will be slower: if you request a ''group-info'' report and if
-
-''group_acct'' is ''off'', the program will iterate through all the entries (complexity: O(n) with
-
-n=number of entries). If ''group_acct'' is ''on'', robinhood will directly access the data in its
-
-accounting table, which is quite instantaneous (complexity: O(1)).
+By default, robinhood is optimized for speeding up common accounting reports (by user, by group, …), but this can slow database operations during filesystem scans. If you only need specific reports, you can disable some parameters to make scan faster. For instance, if you only need usage reports by user, you had better disable ''group_acct'' parameter; this will improve scan performance. In this case, reports on groups will still be available, but their generation will be slower: if you request a ''group-info'' report and if ''group_acct'' is ''off'', the program will iterate through all the entries (complexity: O(n) with ''n'' the number of entries). If ''group_acct'' is ''on'', robinhood will directly access the data in its accounting table, which is quite instantaneous (complexity: O(1)).
 
 Performance example: with ''group_acct'' parameter activated, ''group-info'' report is generated in 0.01sec for 1M entries. If ''group_acct'' is disabled, the same report takes about 10sec.
 
 == Database tunings ==
-For managing very large filesystems, some tuning is needed to optimize database performance and fit with available memory. Of course, using large buffers and memory caches will make DB requests faster, but if buffers are oversized, the DB engine and the client may use too much memory, slow-down filesystem performances or make the machine swap.
+For managing very large filesystems, some tuning is needed to optimize database performance and fit with available memory. Of course, using large buffers and memory caches will make DB requests faster, but if buffers are oversized, the DB engine and the client may use too much memory, slow-down filesystem performances or make the machine swap.<br />
+MySQL server tuning is to be done in <tt>/etc/my.cnf</tt>.
 
-MySQL server tuning is to be done in /etc/my.cnf.
-
-
-By default (since version 2.4), Robinhood uses innodb MySQL engine (see database parameters in section 3.13 to use MyIsam instead).
-
+By default (since version 2.4), Robinhood uses innodb MySQL engine (see database parameters to use MyIsam instead).
 
 It is recommended to tune the following parameters for innodb:
+: <tt>innodb_file_per_table</tt>
+: <tt>'''innodb_buffer_pool_size'''=16G</tt> : 50% to 90% of the physical memory
+: <tt>innodb_thread_concurrency=32</tt> : 2*nbr_cpu_cores
+: <tt>innodb_max_dirty_pages_pct=15</tt> : memory cache tuning
+: <tt>max_connections=256</tt> : robinhood is massively multithreaded: set enough connections for its threads, and its multiple instances
+: <tt>connect_timeout=60</tt>  increase this parameter if you get DB connection failures
+: <tt>'''innodb_log_file_size'''=500M</tt> : This parameter appears to have a significant impact on performances: see this article to tune it appropriately: [http://www.mysqlperformanceblog.com/2008/11/21/how-to-calculate-a-good-innodb-log-file-size]
 
-
-innodb_file_per_table
-
-
-<nowiki>#</nowiki> 50% to 90% of the physical memory
-
-innodb_buffer_pool_size=16G
-
-
-<nowiki>#</nowiki> 2*nbr_cpu_cores
-
-innodb_thread_concurrency=32
-
-
-<nowiki>#</nowiki> memory cache tuning
-
-innodb_max_dirty_pages_pct=15
-
-
-<nowiki>#</nowiki> robinhood is massively multithreaded: set enough connections
-
-<nowiki>#</nowiki> for its threads, and its multiple instances
-
-max_connections=256
-
-
-<tt><nowiki># If you get DB connection failures, increase this parameter:</nowiki></tt>connect_timeout=60
-
-
-<nowiki># This parameter appears to have a significant impact on performances:</nowiki>
-
-<nowiki># see this article to tune it appropriately:</nowiki><nowiki>#</nowiki>[http://www.mysqlperformanceblog.com/ http://www.mysqlperformanceblog.com/][http://www.mysqlperformanceblog.com/2008/11/21/how-to-calculate-a-good-innodb-log-file-size 2008/11/21/how-to-calculate-a-good-innodb-log-file-size] 
-
-innodb_log_file_size=500M 
-
-
-To manage transactions efficiently, innodb needs a storage backend with high IOPS performances. You can monitor you disk stress by running “sar –d” on your DB storage device: if ‘%util’ field is close to 100%, your database rate is limited by disk IOPS.In this case you have the choice between these 2 solutions, depending on how critical is your robinhood DB content:
-
+To manage transactions efficiently, innodb needs a storage backend with high IOPS performances. You can monitor you disk stress by running “sar –d” on your DB storage device: if ‘%util’ field is close to 100%, your database rate is limited by disk IOPS.<br />In this case you have the choice between these 2 solutions, depending on how critical is your robinhood DB content:
 * Safe (needs specific hardware): put your DB on a SSD device, or use a write-back capable storage that is protected against power-failures. In this case, no DB operation can be lost.
 * Cheap (and unsafe): add this tuning to /etc/my.cnf:innodb_flush_log_at_trx_commit=2
 
 This results in flushing transactions to disk only every second, which dramatically reduce the required IO rate. The risk is to loose the last second of recorded information if the DB host crashes. This is affordable if you use to scan your filesystem (the missing information will be added to the database during the next scan). If you read Lustre changelogs, then you will need to scan your filesystem after a DB server failure.
 
-
-This little script is also very convenient to analyze your database performance and it often suggests relevant tunings:
-
-[http://mysqltuner.pl/ http://mysqltuner.pl]
-
+This little script is also very convenient to analyze your database performance and it often suggests relevant tunings: [http://mysqltuner.pl]
 
 == DB operation batching vs. multi-threading ==
 By default (since version 2.5), robinhood performs database operation batching to limit the need for IOPS for the DB storage.
 
-Depending on your DB storage, you may want to parallelize DB accesses instead of batching them. To tune this, refer to section 3.16: ''Entry processor pipeline options''.
+Depending on your DB storage, you may want to parallelize DB accesses instead of batching them. To tune this, refer to section ''Entry processor pipeline options''.
 
 = Getting help =
 If you still have questions once you read this guide...
 
+You can find several tips and answers for frequently asked questions in the wiki pages on the robinhood project website:<br />[http://robinhood.sf.net/ http://robinhood.sf.net]
 
-You can find several tips and answers for frequently asked questions in the wiki pages on the robinhood project website:
+You can also take a look at the archive of support mailing list on ''sourceforge'':<br />
+[http://sourceforge.net/projects/robinhood http://sourceforge.net/projects/robinhood] :<br />
+Mailing Lists > robinhood-support: archive / search
 
-[http://robinhood.sf.net/ http://robinhood.sf.net]
-
-
-You can also take a look at the archive of support mailing list on ''sourceforge'':
-
-[http://sourceforge.net/projects/robinhood http://sourceforge.net/projects/robinhood]
-
-® Mailing Lists
-
-® robinhood-support: archive / search
-
-
-If that didn't help, send your question to the support mailing list:
-
+If that didn't help, send your question to the support mailing list:<br />
 [mailto:robinhood-support@lists.sf.net robinhood-support@lists.sf.net]
-
-
 
