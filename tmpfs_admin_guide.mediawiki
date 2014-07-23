@@ -7,7 +7,7 @@ May 21st, 2014
 Contact: robinhood-support@lists.sourceforge.net
 
 == Overview ==
-“Robinhood Policy Engine” is an Open-Source software developed at CEA/DAM for monitoring and purging large temporary filesystems. It is designed in order to perform all its tasks in parallel, so it is particularly adapted for managing large file systems with millions of entries and petabytes of data. Moreover, it is Lustre capable i.e. it can monitor usage per OST and also purge files per OST and/or OST pools.
+"Robinhood Policy Engine" is an Open-Source software developed at CEA/DAM for monitoring and purging large temporary filesystems. It is designed in order to perform all its tasks in parallel, so it is particularly adapted for managing large file systems with millions of entries and petabytes of data. Moreover, it is Lustre capable i.e. it can monitor usage per OST and also purge files per OST and/or OST pools.
 
 A specific mode of Robinhood also makes it possible to synchronize a cluster filesystem with a HSM by applying admin-defined migration and purge policies. However, this document only deals with temporary filesystem management purpose.
 
@@ -15,7 +15,7 @@ Temporary filesystem management mainly consists of the following aspects:
 
 * Scan a large filesystem quickly, to build/update a list of candidate files in a database. This persistent storage ensures that a list of candidates is always available if a purge is needed (for freeing space in filesystem). Scanning is done using a parallel algorithm for best efficiency;
 
-'''With Lustre v2, scanning is no longer needed '''thanks to Lustre MDT Changelog mechanism. '''Robinhood’s database is updated in soft real-time and you can use‘rbh-find’ and ‘rbh-du’ commands to query your file system faster than ever!'''
+'''With Lustre v2, scanning is no longer needed '''thanks to Lustre MDT Changelog mechanism. '''Robinhood's database is updated in soft real-time and you can use'rbh-find' and 'rbh-du' commands to query your file system faster than ever!'''
 
 * Monitor filesystem and Lustre OST usage, in order to maintain them below a given threshold. If a storage unit exceeds the threshold, it then takes the most recent list of files and purges them in the order of their last access/modification time. It can also only purge the files of a given OST. Purge operations are also performed in parallel so it can quickly free disk space;
 
@@ -23,14 +23,14 @@ Temporary filesystem management mainly consists of the following aspects:
 
 * Raise alerts, search for entries, generate accounting information and all kind of statistics about the filesystem...
 
-All those actions are done according to very customizable policies. Thus, it makes it possible for you to preserve data of nice and responsible users, and penalize “abusers” and harmful behaviors… That’s why it is called Robinhood ;-)
+All those actions are done according to very customizable policies. Thus, it makes it possible for you to preserve data of nice and responsible users, and penalize "abusers" and harmful behaviors… That's why it is called Robinhood ;-)
 
 Thanks to all of its features, Robinhood will help you to preserve the quality of service of your filesystem and avoid problematic situations.
 
 == Execution modes ==
 Robinhood can be executed in 2 modes:
 * As an ever-running daemon.
-* As a “one-shot” command you can execute whenever you want.
+* As a "one-shot" command you can execute whenever you want.
 
 In the daemon mode: 
 * Robinhood regularly refreshes its list of filesystem entries by scanning the filesystem it manages, and populating a database with this information.If you run it on a Lustre v2 file system, it continuously reads MDT changelogs to update its database in soft real-time.
@@ -47,7 +47,7 @@ Note that you can use any combination of actions in daemon and one-shot mode. Fo
 == Internal architecture overview ==
 Robinhood v2 uses a database engine for managing its list of filesystem entries, which offers a lot of benefits:
 * It can manage larger filesystems, because the size of its list is not limited by the memory of the machine.
-* The list it builds is persistent, so it can immediately purge filesystem entries, even after the daemon restarted. This also makes ‘one-shot’ runs possible.
+* The list it builds is persistent, so it can immediately purge filesystem entries, even after the daemon restarted. This also makes 'one-shot' runs possible.
 * Scan and purge actions can be run on different nodes: no direct communication is needed between them; they only need to be database clients.
 * Administrator can collect custom and complex statistics about filesystem content using a very standard language (SQL).
 
@@ -60,7 +60,7 @@ Filesystem entry processing is highly parallelized: a pool of threads is dedicat
 
 Thanks to its Boolean expression engine, Robinhood policies and alert rules are flexible and easy to configure. A large range of attributes can be tested: name, path, type, owner, group, size, access or modification time, extended attributes, depth in namespace tree, number of entries in directory…
 
-Various ways of triggering purges, to fit everyone’s need:
+Various ways of triggering purges, to fit everyone's need:
 * Purge triggers can be based on thresholds on OST usage or filesystem usage;
 * Quota-like triggers can also be specified: if a given user or group exceeds a specified volume of data, then a purge is triggered on its files;
 * Purge can be triggered when the inode count of a filesystem exceed a threshold.
@@ -76,14 +76,14 @@ Pre-generated RPMs can be downloaded on sourceforge, for the following configura
 Purpose specific RPM: <tt>robinhood-tmpfs</tt>. It must be installed on a filesystem client.
 
 It includes:
-* ‘robinhood’ daemon
-* Reporting and other commands: ‘rbh-report’, ‘rbh-find’, ‘rbh-du’ and 'rbh-diff'
+* 'robinhood' daemon
+* Reporting and other commands: 'rbh-report', 'rbh-find', 'rbh-du' and 'rbh-diff'
 * configuration templates
 * /etc/init.d/robinhood init script
 
 Admin RPM (all purposes): <tt>robinhood-adm</tt>
 
-Includes ‘rbh-config’ configuration helper. It is useful on the database host and Lustre MDS.
+Includes 'rbh-config' configuration helper. It is useful on the database host and Lustre MDS.
 
 <tt>robinhood-webgui</tt> RPM installs a web interface to visualize stats from Robinhood database.It must be installed on a HTTP server.
 
@@ -94,7 +94,7 @@ It is advised to build a RPM from sources on your target system, so the program 
 
 First, make sure the following packages are installed on your machine:
 * mysql-devel
-* lustre API library (if Robinhood is to be run on a Lustre filesystem):‘/usr/include/liblustreapi.h’ and ‘/usr/lib/liblustreapi.a’ are installed by Lustre rpm.
+* lustre API library (if Robinhood is to be run on a Lustre filesystem):'/usr/include/liblustreapi.h' and '/usr/lib/liblustreapi.a' are installed by Lustre rpm.
 
 Retrieve Robinhood tarball from sourceforge: [http://sourceforge.net/projects/robinhood/files]
 
@@ -102,18 +102,18 @@ Unzip and untar the sources:
 <pre>tar zxvf robinhood-2.5.2.tar.gz
 cd robinhood-2.5.2</pre>
 
-Then, use the “configure” script to generate Makefiles:
+Then, use the "configure" script to generate Makefiles:
 * use the --with-purpose=TMPFS option for using it as a temporary filesystem manager;
 <pre>./configure --with-purpose=TMPFS</pre>
 
-Other ‘./configure’ options:
-* You can change the default prefix of installation path (default is /usr) using:‘<nowiki>--prefix=<path></nowiki>’
-* If you want to disable Lustre specific features (getting stripe info, purge by OST…), use the ‘--disable-lustre’ option.
+Other './configure' options:
+* You can change the default prefix of installation path (default is /usr) using:'<nowiki>--prefix=<path></nowiki>'
+* If you want to disable Lustre specific features (getting stripe info, purge by OST…), use the '--disable-lustre' option.
 
 Finally, build the RPMs:
 <pre>make rpm</pre>
 
-<nowiki>RPMs are generated in the ‘rpms/RPMS/<arch>’ directory. RPM is eventually tagged with the lustre version it was built for.</nowiki>
+<nowiki>RPMs are generated in the 'rpms/RPMS/<arch>' directory. RPM is eventually tagged with the lustre version it was built for.</nowiki>
 
 '''NOTE: rpmbuild compatibility'''
 
@@ -125,10 +125,10 @@ Robinhood spec file (used for generating the RPM) is written for recent Linux di
 </pre>
 
 == Robinhood service ==
-Installing the rpm creates a ‘robinhood’ service. You can enable it like this:> chkconfig robinhood on
+Installing the rpm creates a 'robinhood' service. You can enable it like this:> chkconfig robinhood on
 
-This service starts one ‘robinhood’ instance for each configuration file it finds in ‘/etc/robinhood.d/tmpfs’ directory.
-Thus, if you want to monitor several filesystems, create one configuration file for each of them. If there are common configuration blocks for those filesystems, you can use the ‘%include’ directive in configuration files.
+This service starts one 'robinhood' instance for each configuration file it finds in '/etc/robinhood.d/tmpfs' directory.
+Thus, if you want to monitor several filesystems, create one configuration file for each of them. If there are common configuration blocks for those filesystems, you can use the '%include' directive in configuration files.
 
 '''NOTE: Suse Linux operating system'''
 
@@ -220,7 +220,7 @@ Force the type of filesystem to be managed (overides configuration value).
 <u>'''Log options:'''</u>
 
 : '''-L''' logfile, '''--log-file'''<nowiki>=</nowiki>logfile<br />
-Force the path to the log file (overides configuration value). Special values “stdout” and “stderr” can be used.
+Force the path to the log file (overides configuration value). Special values "stdout" and "stderr" can be used.
 
 : '''-l''' level, '''--log-level'''<nowiki>=</nowiki>level<br />
 Force the log verbosity level (overides configuration value).<br />
@@ -237,13 +237,13 @@ Display version info
 : '''-p''' pidfile, '''--pid-file'''<nowiki>=</nowiki>pidfile<br />
 Pid file (used for service management).
 
-<u>Notes about the ‘-f’ option:</u>
+<u>Notes about the '-f' option:</u>
 
-* If no ‘-f’ option is specified:
+* If no '-f' option is specified:
 ** robinhood first looks for RBH_CFG_DEFAULT environment variable.
-** If this variable is not set, it searches for a config file in the directory ‘/etc/robinhood.d/tmpfs’;
-* you can specify a short name (e.g. ‘foo’) for a config file: it will first search for files named ‘foo.conf’or ‘foo.cfg’ in ‘/etc/robinhood.d/tmpfs’. If none is found, it will search it in the current directory;
-* You can specify a full path to the config file (eg. ‘–f /etc/robinhood.d/tmpfs/foo.conf’)
+** If this variable is not set, it searches for a config file in the directory '/etc/robinhood.d/tmpfs';
+* you can specify a short name (e.g. 'foo') for a config file: it will first search for files named 'foo.conf'or 'foo.cfg' in '/etc/robinhood.d/tmpfs'. If none is found, it will search it in the current directory;
+* You can specify a full path to the config file (eg. '–f /etc/robinhood.d/tmpfs/foo.conf')
 
 == Signals ==
 Robinhood traps the following signals:
@@ -257,7 +257,7 @@ Before running Robinhood for the first time, you must create its database.
 
 * Install MySQL (mysql and mysql-server packages) on the node where you want to run the database engine.
 * Start the database engine: <tt>service mysqld start</tt>
-* Use the ‘rbh-config’ command to check your configuration and create Robinhood database:
+* Use the 'rbh-config' command to check your configuration and create Robinhood database:
 
  <nowiki>#</nowiki> check database requirements:
  rbh-config precheck_db
@@ -266,7 +266,7 @@ Before running Robinhood for the first time, you must create its database.
 
 * If no option is given to rbh-config, it prompts for configuration parameters (interactive mode). Else, if you specify parameters on command line, it runs in batch mode.
 
-Alternatively, you can perform the following steps of your own, without usingthe ‘rbh-config’ script:
+Alternatively, you can perform the following steps of your own, without usingthe 'rbh-config' script:
 
 * Create the database (one per filesystem) using the mysqladmin command: <tt>mysqladmin create ''<nowiki><robinhood_db_name></nowiki>''</tt>
 
@@ -274,15 +274,15 @@ Alternatively, you can perform the following steps of your own, without usingthe
 
 Then execute the following commands in the MySQL session:
 
-** Create a robinhood user and set its password (MySQL 5+ only): <tt>create user ''robinhood'' identified by ‘''password''’<nowiki>;</nowiki></tt>
-** Give access rights on database to this user (you can restrict client host access by replacing ‘%’ by the node where robinhood will be running):<br />
+** Create a robinhood user and set its password (MySQL 5+ only): <tt>create user ''robinhood'' identified by '''password'''<nowiki>;</nowiki></tt>
+** Give access rights on database to this user (you can restrict client host access by replacing '%' by the node where robinhood will be running):<br />
 Mysql 5:<br />
-<tt>GRANT USAGE ON ''robinhood_db_name.* TO ‘robinhood’@’%’'' <nowiki>;</nowiki></tt><br />
-<tt>GRANT ALL PRIVILEGES ON ''robinhood_db_name.* TO ‘robinhood’@’%’''<nowiki>;</nowiki></tt><br />
+<tt>GRANT USAGE ON ''robinhood_db_name.* TO 'robinhood'@'%''' <nowiki>;</nowiki></tt><br />
+<tt>GRANT ALL PRIVILEGES ON ''robinhood_db_name.* TO 'robinhood'@'%'''<nowiki>;</nowiki></tt><br />
 Mysql 4.1:<br />
-<tt>GRANT USAGE ON ''robinhood_db_name.* TO ‘robinhood’@’%’'' identified by ‘password’<nowiki>;</nowiki></tt><br />
-<tt>GRANT ALL PRIVILEGES ON ''robinhood_db_name.* TO ‘robinhood’@’%’''<nowiki>;</nowiki></tt>
-** The ‘super’ privilege is required for creating DB triggers (needed for accounting optimizations):
+<tt>GRANT USAGE ON ''robinhood_db_name.* TO 'robinhood'@'%''' identified by 'password'<nowiki>;</nowiki></tt><br />
+<tt>GRANT ALL PRIVILEGES ON ''robinhood_db_name.* TO 'robinhood'@'%'''<nowiki>;</nowiki></tt>
+** The 'super' privilege is required for creating DB triggers (needed for accounting optimizations):
 <tt>GRANT SUPER ON <nowiki>*.*</nowiki> TO 'robinhood'@'%' IDENTIFIED BY '''password''' <nowiki>;</nowiki></tt>
 ** Refresh server access settings: <tt>FLUSH PRIVILEGES <nowiki>;</nowiki></tt>
 ** You can check user privileges using: <tt>SHOW GRANTS FOR robinhood <nowiki>;</nowiki></tt>
@@ -290,14 +290,14 @@ Mysql 4.1:<br />
 * For testing access to database, execute the following command on the machine where robinhood will be running :
 <tt>mysql --user=''robinhood'' --password=''password'' --host=''db_host robinhood_db_name''</tt>
 
-If the command is successful, a SQL shell is started. Else, you will get a ‘permission denied’ error.
+If the command is successful, a SQL shell is started. Else, you will get a 'permission denied' error.
 
 * For now, the database schema is empty. Robinhood will automatically create it the first time it is launched.
 
 == Enabling Lustre Changelogs ==
-With Lustre 2.x, file system scans are no longer required to update robinhood’s database: it can collect events from Lustre using Lustre’s ChangeLog mechanism. This avoids over-loading the filesystem with namespace scans!
+With Lustre 2.x, file system scans are no longer required to update robinhood's database: it can collect events from Lustre using Lustre's ChangeLog mechanism. This avoids over-loading the filesystem with namespace scans!
 
-If the MDS and the MGS are on the same host, you can simply enable this feature by running ‘rbh-config’ on this host:
+If the MDS and the MGS are on the same host, you can simply enable this feature by running 'rbh-config' on this host:
  rbh-config enable_chglogs
 
 Alternatively, this can be done by running the following commands: <br />
@@ -305,7 +305,7 @@ On the MGS:
 * Enable all changelog events (except ATIME, which is not to be used in production): <tt>lctl conf_param mdd.*.changelog_mask all-ATIME</tt>
 
 On the MDS:
-* Changelogs consumers must be registered to Lustre to manage log records transactions properly. To do this, get a changelog reader id with the ‘lctl’ command:
+* Changelogs consumers must be registered to Lustre to manage log records transactions properly. To do this, get a changelog reader id with the 'lctl' command:
 
  > lctl
  lctl > device fsname-MDT0000
@@ -319,7 +319,7 @@ Remember this userid; it will be needed for writing PolicyEngine configuration f
 == Syntax ==
 '''General structure'''
 
-The configuration file consists of several blocks. They can contain key/value pairs (separated by semi-colons), sub-blocks, Boolean expressions or set definitions (see ‘'''set definitions’ '''below).
+The configuration file consists of several blocks. They can contain key/value pairs (separated by semi-colons), sub-blocks, Boolean expressions or set definitions (see ''''set definitions' '''below).
 
 In some cases, blocks have an identifier.
 
@@ -344,13 +344,13 @@ In some cases, blocks have an identifier.
 
 A value can be:
 
-* A '''string''' delimited by single or double quotes ( ‘ or “ ).
+* A '''string''' delimited by single or double quotes ( ' or " ).
 * '''<nowiki>[new</nowiki> 2.5]''' An '''environment variable''', starting with $ (e.g. $ROOT_PATH).
 * A '''Boolean''' constant. Both of the following values are accepted and the case is not significant: TRUE, FALSE, YES, NO, 0, 1, ENABLED, DISABLED.
 * A '''numerical value''' (decimal representation).
-* A '''duration''', i.e. a numerical value followed by one of those suffixes: ‘w’ for weeks, ‘d’ for days, ‘h’ for hours, ‘min’ for minutes, ‘s’ for seconds. E.g.: 1s ; 1min <nowiki>;</nowiki> 3h ; …NB: if you do not specify a suffix, the duration is interpreted as seconds. E.g.: 60 will be interpreted at 60s, i.e.1 min.
+* A '''duration''', i.e. a numerical value followed by one of those suffixes: 'w' for weeks, 'd' for days, 'h' for hours, 'min' for minutes, 's' for seconds. E.g.: 1s ; 1min <nowiki>;</nowiki> 3h ; …NB: if you do not specify a suffix, the duration is interpreted as seconds. E.g.: 60 will be interpreted at 60s, i.e.1 min.
 * A '''size''', i.e. a numerical value followed by one of those suffixes: PB for petabytes, TB for terabytes, GB for gigabytes, MB for megabytes, KB for kilobytes. No suffix is needed for bytes.
-* A '''percentage''': float value terminated by ‘%’. E.g.: 87.5%
+* A '''percentage''': float value terminated by '%'. E.g.: 87.5%
 
 '''Boolean expressions'''
 
@@ -359,31 +359,31 @@ Some blocks of configuration file are expected to be Boolean expressions on file
 * AND, OR and NOT can be used in Boolean expressions.
 * Brackets can be used for including sub-expressions.
 * Conditions on attributes are specified with the following format:<nowiki><attribute> <comparator> <value>.</nowiki>
-* <nowiki>Allowed comparators are ‘==’, ‘<>’ or ‘!=’, ‘>’, ‘>=’, ‘<’, ‘<=’.</nowiki>
+* <nowiki>Allowed comparators are '==', '<>' or '!=', '>', '>=', '<', '<='.</nowiki>
 
 The following properties can be used in Boolean expressions:
 
-* '''tree:''' entry is in the given filesystem tree. Shell-like wildcards are allowed. Example: <tt>tree == “/tmp/subdir/*/dir1”</tt> matches entry “/tmp/subdir/foo/dir1/dir2/foo” because “/tmp/subdir/foo/dir1/dir2/foo” is in the “/tmp/subdir/foo/dir1” tree, that matches “/tmp/subdir/*/dir1” expression.<br />
-A tree can be specified using an absolute path (recommanded) or a relative path (root path is the “fs_path” parameter in configuration).<br />
-The special wildcard “**” matches any count of directory levels:<br />
-E.g: <tt>tree == “**/.trash”</tt> matches any part of a filesystem under a “.trash” entry.
+* '''tree:''' entry is in the given filesystem tree. Shell-like wildcards are allowed. Example: <tt>tree == "/tmp/subdir/*/dir1"</tt> matches entry "/tmp/subdir/foo/dir1/dir2/foo" because "/tmp/subdir/foo/dir1/dir2/foo" is in the "/tmp/subdir/foo/dir1" tree, that matches "/tmp/subdir/*/dir1" expression.<br />
+A tree can be specified using an absolute path (recommanded) or a relative path (root path is the "fs_path" parameter in configuration).<br />
+The special wildcard "**" matches any count of directory levels:<br />
+E.g: <tt>tree == "**/.trash"</tt> matches any part of a filesystem under a ".trash" entry.
 
-* '''path:''' entry exactly matches the path. Shell-like wildcards are allowed. E.g: <tt>path == “/tmp/*/foo*”</tt> matches entry “/tmp/subdir/foo123”.<br />
-A path can be absolute (recommanded) or relative (root is given by the “fs_path” parameter in configuration).<br />
-The special wildcard “**” matches any count of directory levels:<br />
-E.g: path == “**/.trash/**/file” matches any entry called “file” located somewhere under a “.trash” directory (at any depth).
+* '''path:''' entry exactly matches the path. Shell-like wildcards are allowed. E.g: <tt>path == "/tmp/*/foo*"</tt> matches entry "/tmp/subdir/foo123".<br />
+A path can be absolute (recommanded) or relative (root is given by the "fs_path" parameter in configuration).<br />
+The special wildcard "**" matches any count of directory levels:<br />
+E.g: path == "**/.trash/**/file" matches any entry called "file" located somewhere under a ".trash" directory (at any depth).
 
-* '''name:''' entry name matches the given regexp. E.g: <tt>name == “*.log”</tt> matches entry “/tmp/dir/foo/abc.log”.
+* '''name:''' entry name matches the given regexp. E.g: <tt>name == "*.log"</tt> matches entry "/tmp/dir/foo/abc.log".
 
-* '''type: '''entry has the given type ('''directory''', '''file''', '''symlink''',''' chr''',''' blk''',''' fifo '''or''' sock'''). E.g: <tt>type == “symlink”</tt>.
+* '''type: '''entry has the given type ('''directory''', '''file''', '''symlink''',''' chr''',''' blk''',''' fifo '''or''' sock'''). E.g: <tt>type == "symlink"</tt>.
 
-* '''owner: '''entry has the given owner (owner name expected). E.g: <tt>owner == “root”</tt>.
+* '''owner: '''entry has the given owner (owner name expected). E.g: <tt>owner == "root"</tt>.
 
 * '''group: '''entry is owned by the given group (group name expected).
 
 * '''size: '''entry has the specified size. Value can be suffixed with KB, MB, GB… E.g: <tt>size >= 100MB</tt> matches file whose size equals 100x1024x1024 bytes or more.
 
-* '''last_access: '''condition''' '''based on the last access time to a file (for reading or writing). This is the difference between current time and max(atime, mtime, ctime). Value can be suffixed by ‘sec’, ‘min’, ‘hour’, ‘day’, ‘week’… E.g: <tt>last_access <nowiki><</nowiki> 1h</tt> matches files that have been read or written within the last hour.
+* '''last_access: '''condition''' '''based on the last access time to a file (for reading or writing). This is the difference between current time and max(atime, mtime, ctime). Value can be suffixed by 'sec', 'min', 'hour', 'day', 'week'… E.g: <tt>last_access <nowiki><</nowiki> 1h</tt> matches files that have been read or written within the last hour.
 
 * '''last_mod: '''condition''' '''based on the last modification time to a file. This is the difference between current time and max(mtime, ctime). E.g: <tt>last_mod > 1d</tt> matches files that have not been modified for more than a day.
 
@@ -396,26 +396,26 @@ E.g: path == “**/.trash/**/file” matches any entry called “file” located
 * '''ost_index: '''condition on OSTs where a file is stored. A file can be striped on several OSTs. In this case:<br /> <tt>ost_index == ''N''</tt> is true if at least one part of the file is stored in OST index ''N''.<br /> <tt>ost_index != ''N''</tt> is true if no part of the file is stored in OST index ''N''.<br />
 <nowiki>(Note: < and > are not allowed for this criteria).</nowiki>
 
-* '''ost_pool: '''condition about the OST pool name where the file was created. Wildcarded expressions are allowed.E.g. ost_pool == “pool*”.
+* '''ost_pool: '''condition about the OST pool name where the file was created. Wildcarded expressions are allowed.E.g. ost_pool == "pool*".
 
 * '''xattr.'''xxx: test the value of a user-defined extended attribute of the file.<br />
-E.g: <tt>xattr.user.tag_no_purge == “1”</tt><br />
+E.g: <tt>xattr.user.tag_no_purge == "1"</tt><br />
 ** xattr values are interpreted as text string
 ** regular expressions can be used to match xattr values. E.g: <tt>xattr.user.foo == "abc.[1-5].*"</tt> matches file having xattr user.foo = "abc.2.xyz"
 ** if an extended attribute is not set for a file, it matches empty string. Eg. <tt>xattr.user.foo == ""</tt> is satisfied if xattr 'user.foo' is not defined.
-* '''dircount '''(for directories only): the directory has the specified number of entries (except ‘.’ and ‘..’). E.g: <tt>dircount > 10000</tt> matches directories with more that 10 thousand child entries.
+* '''dircount '''(for directories only): the directory has the specified number of entries (except '.' and '..'). E.g: <tt>dircount > 10000</tt> matches directories with more that 10 thousand child entries.
 
 Example of condition:
 
  ignore {
-     ( name == “*.log”  and size < 15GB )
-     or ( owner == “root” and last_access < 2d )
-     or not tree == “/fs/dir”
+     ( name == "*.log"  and size < 15GB )
+     or ( owner == "root" and last_access < 2d )
+     or not tree == "/fs/dir"
  }
 
 '''Set definitions'''
 
-In the case of FileClass definitions, you can define FileClasses as the union or intersection of other FileClasses previously defined. This can be done using “'''union'''”, “'''inter'''” and “'''not'''” keyworks. Such expressions can be encapsulated between parenthesis.
+In the case of FileClass definitions, you can define FileClasses as the union or intersection of other FileClasses previously defined. This can be done using "'''union'''", "'''inter'''" and "'''not'''" keyworks. Such expressions can be encapsulated between parenthesis.
 
 Example:
 
@@ -426,7 +426,7 @@ Example:
 
 '''Comments'''
 
-The ‘<nowiki>#’</nowiki> and ‘//’ signs indicate the beginning of a comment (except if there are in a quoted string). The comment ends at the end of the line.
+The '<nowiki>#'</nowiki> and '//' signs indicate the beginning of a comment (except if there are in a quoted string). The comment ends at the end of the line.
 
 E.g.:
  <nowiki>#</nowiki> this is just a comment line
@@ -435,10 +435,10 @@ E.g.:
 
 '''Includes'''
 
-A configuration file can be included from another file using the ‘%include’ directive. Both relative and absolute paths can be used.
+A configuration file can be included from another file using the '%include' directive. Both relative and absolute paths can be used.
 
 E.g.:<br />
-<tt> '''%include''' “subdir/common.conf” </tt>
+<tt> '''%include''' "subdir/common.conf" </tt>
 
 
 '''Configuration blocks'''
@@ -476,22 +476,22 @@ To know the default values of configuration parameters use the --defaults option
  robinhood --defaults
 
 == General parameters ==
-General parameters are set in a configuration block whose name is ‘'''General'''’.
+General parameters are set in a configuration block whose name is ''''General''''.
 
 The following parameters can be specified in this block:
 
-* '''fs_path''' (string, mandatory): the path of the file system to be managed. This must be an absolute path. This parameter can be overridden by “--fs-path” parameter on command line.E.g.: fs_path <nowiki>=</nowiki> “/tmp_fs”<nowiki>;</nowiki>
+* '''fs_path''' (string, mandatory): the path of the file system to be managed. This must be an absolute path. This parameter can be overridden by "--fs-path" parameter on command line.E.g.: fs_path <nowiki>=</nowiki> "/tmp_fs"<nowiki>;</nowiki>
 
-* '''fs_type''' (string, mandatory): the type of the filesystem to be managed (as displayed by mount). This is mainly used for checking if the filesystem is mounted. This parameter can be overridden by “--fs-type” parameter on command line.E.g.: fs_type <nowiki>=</nowiki> “lustre”<nowiki>;</nowiki>
+* '''fs_type''' (string, mandatory): the type of the filesystem to be managed (as displayed by mount). This is mainly used for checking if the filesystem is mounted. This parameter can be overridden by "--fs-type" parameter on command line.E.g.: fs_type <nowiki>=</nowiki> "lustre"<nowiki>;</nowiki>
 
-* '''fs_key''': this indicates the filesystem property used as unique and persistent file system identifier. Possible values are: ‘fsname’, ‘devid’ or ‘fsid’ (‘fsid’ is NOT recommended as it may change at each ''mount''). <br />
+* '''fs_key''': this indicates the filesystem property used as unique and persistent file system identifier. Possible values are: 'fsname', 'devid' or 'fsid' ('fsid' is NOT recommended as it may change at each ''mount''). <br />
 '''E'''.g.: fs_key <nowiki>=</nowiki> fsname; 
 
 * '''stay_in_fs '''(Boolean): if this parameter is TRUE, robinhood checks that the entries it handles are in the same device as ''fs_path'', which prevents from traversing mount points.E.g.: stay_in_fs <nowiki>=</nowiki> TRUE<nowiki>;</nowiki>
 
 * '''check_mounted '''(Boolean): if this parameter is TRUE, robinhood checks that the filesystem of ''fs_path'' is mounted.E.g.: check_mounted <nowiki>=</nowiki> TRUE<nowiki>;</nowiki>
 
-* '''lock_file''' (string): robinhood suspends its activity when this file exists.E.g.: lock_file <nowiki>=</nowiki> “/var/lock/robinhood.lock”<nowiki>;</nowiki>
+* '''lock_file''' (string): robinhood suspends its activity when this file exists.E.g.: lock_file <nowiki>=</nowiki> "/var/lock/robinhood.lock"<nowiki>;</nowiki>
 
 == Log and alerts parameters ==
 The parameters described in this section can be specified in the ''''Log'''' block. They control logging, reporting and alerts.
@@ -499,7 +499,7 @@ The parameters described in this section can be specified in the ''''Log'''' blo
 
 '''Logging parameters'''
 
-* '''debug_level '''(string): verbosity level of logs. This parameter can be overridden by“--log-level” parameter on command line.Allowed values are&nbsp;:
+* '''debug_level '''(string): verbosity level of logs. This parameter can be overridden by"--log-level" parameter on command line.Allowed values are&nbsp;:
 ** FULL: highest level of verbosity. Trace everything.
 ** DEBUG: trace information for debugging.
 ** VERB: high level of traces (but usable in production).
@@ -508,17 +508,17 @@ The parameters described in this section can be specified in the ''''Log'''' blo
 ** CRIT: only trace critical events.<br />
 E.g.: debug_level <nowiki>=</nowiki> VERB<nowiki>;</nowiki>
 
-* '''log_file''' (string): file where logs are written. This parameter can be overridden by“--log-file” parameter on command line.E.g.: log_file <nowiki>=</nowiki> “/var/logs/robinhood/robinhood.log”<nowiki>;</nowiki>
-* '''report_file '''(string): file where purge and rmdir operations are logged.E.g.: report_file <nowiki>=</nowiki> “/var/logs/robinhood/purge_report.log”<nowiki>;</nowiki>
+* '''log_file''' (string): file where logs are written. This parameter can be overridden by"--log-file" parameter on command line.E.g.: log_file <nowiki>=</nowiki> "/var/logs/robinhood/robinhood.log"<nowiki>;</nowiki>
+* '''report_file '''(string): file where purge and rmdir operations are logged.E.g.: report_file <nowiki>=</nowiki> "/var/logs/robinhood/purge_report.log"<nowiki>;</nowiki>
 
 Notes about '''log_file''' and '''report_file''':
 * Make sure the log directory exists.
 * robinhood is compliant with log rotation (if its log file is renamed, it will automatically open a new file).
 * The following special values can be used as log files:
-** ‘'''stdout'''’: log to standard output
-** ‘'''stderr'''’: log to standard error
-** ‘'''syslog'''’: log using syslog
-* For syslog, you can select the syslog facility using the ‘'''syslog_facility'''’ parameter.E.g:log_file <nowiki>=</nowiki> syslog <nowiki>;</nowiki>syslog_facility <nowiki>=</nowiki> local1.info <nowiki>;</nowiki>
+** ''''stdout'''': log to standard output
+** ''''stderr'''': log to standard error
+** ''''syslog'''': log using syslog
+* For syslog, you can select the syslog facility using the ''''syslog_facility'''' parameter.E.g:log_file <nowiki>=</nowiki> syslog <nowiki>;</nowiki>syslog_facility <nowiki>=</nowiki> local1.info <nowiki>;</nowiki>
 
 '''<nowiki>[new 2.5.1] Log header control</nowiki>'''
 
@@ -538,8 +538,8 @@ Two methods can be used for raising alerts: sending a mail, writing to a file, o
 
 This is set by the following parameters:
 
-* '''alert_file''' (string): if this parameter is set, alerts are written to the specified file.E.g.: alert_file <nowiki>=</nowiki> “/var/logs/robinhood/alerts.log”<nowiki>;</nowiki>
-* '''alert_mail''' (string): if this parameter is set, mail alerts are sent to the specified recipient.E.g.: alert_mail <nowiki>=</nowiki> “admin@localdomain”<nowiki>;</nowiki>
+* '''alert_file''' (string): if this parameter is set, alerts are written to the specified file.E.g.: alert_file <nowiki>=</nowiki> "/var/logs/robinhood/alerts.log"<nowiki>;</nowiki>
+* '''alert_mail''' (string): if this parameter is set, mail alerts are sent to the specified recipient.E.g.: alert_mail <nowiki>=</nowiki> "admin@localdomain"<nowiki>;</nowiki>
 
 Alert parameters:
 
@@ -551,8 +551,8 @@ Alert parameters:
 
 == File classes ==
 You may need to apply different purge policies depending on file properties. To do this, you can define file classes.<br />
-A file class is defined by a ‘FileClass’ block. All file class definitions must be grouped in the ‘Filesets’ block of the configuration file.<br />
-Each file class has an identifier (that you can use for addressing it in policies) and a definition (a condition for entries to be in this file class).FileClasses can be defined as the union or the intersection of other FileClasses, using ‘inter’ and ‘union’ keywords in fileclass definition.
+A file class is defined by a 'FileClass' block. All file class definitions must be grouped in the 'Filesets' block of the configuration file.<br />
+Each file class has an identifier (that you can use for addressing it in policies) and a definition (a condition for entries to be in this file class).FileClasses can be defined as the union or the intersection of other FileClasses, using 'inter' and 'union' keywords in fileclass definition.
 
 File classes definition overview:
 
@@ -584,13 +584,13 @@ To define purge policies, you can specify:
 
 * Sets of entries that must never be purged (ignored).
 * Purge policies to be applied to file classes.
-* A default purge policy for entries that don’t match any file class.
+* A default purge policy for entries that don't match any file class.
 
-In configuration file, all those parameters are grouped in a ‘'''Purge_Policies'''’ block that consists in:
+In configuration file, all those parameters are grouped in a ''''Purge_Policies'''' block that consists in:
 
-* ‘'''Ignore'''’ sub-blocks: Boolean expressions to “white-list” filesystem entries depending on their properties.E.g.: Ignore { size <nowiki>==</nowiki> 0 or type <nowiki>==</nowiki> “symlink” }
-* '''‘Ignore_fileclass'''’: “white-list” all entries of a fileclass (see section 3.5 about defining File classes).E.g.: Ignore_FileClass <nowiki>=</nowiki> my_class_1;
-* ‘'''Policy'''’ sub-blocks: specify conditions for purging entries of file classes.A policy has a custom name, one or several target file classes, and a condition for purging files. E.g:
+* ''''Ignore'''' sub-blocks: Boolean expressions to "white-list" filesystem entries depending on their properties.E.g.: Ignore { size <nowiki>==</nowiki> 0 or type <nowiki>==</nowiki> "symlink" }
+* ''''Ignore_fileclass'''': "white-list" all entries of a fileclass (see section 3.5 about defining File classes).E.g.: Ignore_FileClass <nowiki>=</nowiki> my_class_1;
+* ''''Policy'''' sub-blocks: specify conditions for purging entries of file classes.A policy has a custom name, one or several target file classes, and a condition for purging files. E.g:
 
 <pre>
  Policy purge_classes_2and3
@@ -601,13 +601,13 @@ In configuration file, all those parameters are grouped in a ‘'''Purge_Policie
      condition { Last_access > 1h }
  }
 </pre>
-* A default policy that applies to files that don’t match any previous file class or ‘ignore’ directive. It is a special ‘Policy’ block whose name is ‘default’ and with no target_fileclass. E.g:
+* A default policy that applies to files that don't match any previous file class or 'ignore' directive. It is a special 'Policy' block whose name is 'default' and with no target_fileclass. E.g:
 
  Policy default {
      condition { last_access > 30min }
  }
 
-As a summary, the ‘purge_policies’ block will look like this:
+As a summary, the 'purge_policies' block will look like this:
 
 <pre>
  purge_policies {
@@ -633,7 +633,7 @@ As a summary, the ‘purge_policies’ block will look like this:
 
  }</pre>
 
-Note: the target fileclasses are matched in the order they appear in the purge_policies block, so make sure to specify the more restrictive classes first.Thus, in the following example, the second policy can’t never be matched, because A already matches all entries in A_inter_B: 
+Note: the target fileclasses are matched in the order they appear in the purge_policies block, so make sure to specify the more restrictive classes first.Thus, in the following example, the second policy can't never be matched, because A already matches all entries in A_inter_B: 
 
 <pre>
 Filesets {
@@ -655,7 +655,7 @@ purge_policies {
 </pre>
 
 == Purge triggers ==
-Triggers describe conditions for starting/stopping purges. They are defined by ‘purge_trigger’ blocks. Each trigger consists of:
+Triggers describe conditions for starting/stopping purges. They are defined by 'purge_trigger' blocks. Each trigger consists of:
 * The type of condition (on global filesystem usage, on OST usage, on volume used by a user or a group…).
 * A purge start condition.
 * A purge target condition.
@@ -665,7 +665,7 @@ Triggers describe conditions for starting/stopping purges. They are defined by �
 Several triggers can be specified.
 
 '''Type of condition'''<br />
-The type of condition is specified by “'''trigger_on'''” parameter.Possible values are:
+The type of condition is specified by "'''trigger_on'''" parameter.Possible values are:
 * '''global_usage: '''purge start/stop condition is based on the spaced used in the whole filesystem (based on ''df ''return). All entries in filesystem are considered for such a purge.
 * '''OST_usage: '''purge start/stop condition is based on the space used on each OST (based on ''lfs df''). Only files stored in an OST are considered for such a purge.
 * '''<nowiki>user_usage[(user1, user2…)]: </nowiki>'''purge start/stop condition is based on the space used by a user (kind of quota). Only files that are owned by a user over the limit are considered for such a purge. If it is used with no arguments, all users will be affected by this policy.<br />
@@ -683,7 +683,7 @@ A purge start condition can be specified by two ways: percentage or volume.
 * '''high_threshold_vol ('''size):''' '''specifies a volume of space used over which a purge is launched. The value for this parameter can be suffixed by KB, MB, GB, TB…
 * '''high_threshold_cnt''' (count): condition based on the number of inodes in the filesystem. It can be used for '''global_usage''',''' user_usage '''and''' group_usage''' triggers. The value can be suffixed by K, M, …
 
-No threshold is expected for ‘periodic’ triggers.
+No threshold is expected for 'periodic' triggers.
 
 '''Stop condition'''<br />
 This is mandatory for all types of conditions.<br />
@@ -692,24 +692,24 @@ A purge stop condition can also be specified by two ways: percentage or volume.
 * '''low_threshold_vol: '''specifies a volume of space used under which a purge stops. The value for this parameter can be suffixed by KB, MB, TB… (the value is interpreted as bytes if no suffix is specified).
 * '''low_threshold_cnt''' (count): condition based on the number of inodes in the filesystem. It can be used for '''global_usage''',''' user_usage '''and''' group_usage''' triggers. The value can be suffixed by K, M, …
 
-No threshold is expected for ‘periodic’ triggers.
+No threshold is expected for 'periodic' triggers.
 
 '''Runtime interval'''<br />
-The time interval for checking a condition is set by parameter “'''check_interval'''”. The value for this parameter can be suffixed by ‘sec’, ‘min’, ‘hour’, ‘day’, ‘week’, ‘year’… (the value is interpreted as seconds if no suffix is specified).
+The time interval for checking a condition is set by parameter "'''check_interval'''". The value for this parameter can be suffixed by 'sec', 'min', 'hour', 'day', 'week', 'year'… (the value is interpreted as seconds if no suffix is specified).
 
 '''Raising an alert when high threshold is reached'''<br />
-Optionally, an alert can be raised each time the high threshold is reached. This can be done by setting the “'''alert_high'''” parameter (Boolean) in the trigger:
+Optionally, an alert can be raised each time the high threshold is reached. This can be done by setting the "'''alert_high'''" parameter (Boolean) in the trigger:
 
 <tt>alert_high <nowiki>=</nowiki> TRUE;</tt>
 
-'''Don’t raise an alert when low threshold cannot be reached'''<br />
-By default, robinhood raises an alert if it can’t purge enough data to reach the low threshold.<br />
+'''Don't raise an alert when low threshold cannot be reached'''<br />
+By default, robinhood raises an alert if it can't purge enough data to reach the low threshold.<br />
 You can disable these alerts by adding this in a trigger definition:
 
 <tt>alert_low <nowiki>=</nowiki> FALSE <nowiki>;</nowiki></tt>
 
 '''Examples'''<br />
-Check ‘df’ every 5 minutes, start a purge if space used > 85% of filesystem and stop purging when space used reaches 84.5%:
+Check 'df' every 5 minutes, start a purge if space used > 85% of filesystem and stop purging when space used reaches 84.5%:
 <pre>
 Purge_Trigger {
     trigger_on = global_usage ;
@@ -763,10 +763,10 @@ Purge_Trigger {
 </pre>
 
 '''Note: check triggers conditions without purging'''<br />
-If robinhood is started with the ‘--check-thresholds’ option instead of ‘--purge’, it will only check for trigger conditions and eventually send notifications, without purging data. 
+If robinhood is started with the '--check-thresholds' option instead of '--purge', it will only check for trigger conditions and eventually send notifications, without purging data. 
 
 == Purge parameters ==
-Purge parameters are specified in a ‘purge_parameters’ block.<br />
+Purge parameters are specified in a 'purge_parameters' block.<br />
 The following options can be set:
 * '''nb_threads_purge''' (integer): this determines the number of purge operations that can be performed in parallel. E.g.: nb_threads_purge <nowiki>=</nowiki> 8 <nowiki>;</nowiki>
 * '''post_purge_df_latency''' (duration): immediately after purging data, ''df ''and ''ost df'' may return a wrong value, especially if freeing disk space is asynchronous. So, it is necessary to wait for a while before issuing a new ''df ''or ''ost df'' command after a purge. This duration is set by this parameter. E.g.:<br /> <tt>post_purge_df_latency <nowiki>=</nowiki> 1min <nowiki>;</nowiki></tt>
@@ -774,50 +774,50 @@ The following options can be set:
 * '''db_result_size_max '''(integer): this impacts memory usage of MySQL server and Robinhood daemon. The higher it is, the more memory they will use, but less DB requests will be needed.
 * '''recheck_ignored_classes '''(Boolean): this results in checking previously ignored entries when applying purge policies (default behavior). Disable it to speed-up policy application.
 
-== Specifying ‘rmdir’ policy ==
-Directory removal is driven by the ‘rmdir_policy’ section in the configuration file:
+== Specifying 'rmdir' policy ==
+Directory removal is driven by the 'rmdir_policy' section in the configuration file:
 
 * '''age_rm_empty_dirs''' (duration): indicates the time after which an empty directory is removed. If set to 0, empty directory removal is disabled.
-* You can specify one or several ‘'''ignore'''’ condition for directories you never want to be removed.
-* '''‘recursive_rmdir’''' sub-blocks indicates that the matching directories must be removed recursively. /!\In this case, the whole directories content is removed without checking policies on their content (whitelist rules…).<br />
+* You can specify one or several ''''ignore'''' condition for directories you never want to be removed.
+* ''''recursive_rmdir'''' sub-blocks indicates that the matching directories must be removed recursively. /!\In this case, the whole directories content is removed without checking policies on their content (whitelist rules…).<br />
 Example:
 <pre>
 rmdir_policy {
 	# remove empty directories after 15 days
 	age_rm_empty_dirs = 15d;
 
-	# recursively remove “.trash” directories after 15 days
+	# recursively remove ".trash" directories after 15 days
 	recursive_rmdir	{
-		name == “.trash” and last_mod > 15d
+		name == ".trash" and last_mod > 15d
 	}
 
 	# whitelist directories matching the following condition
 	ignore	{
 		depth < 2
 		or
-		owner == ‘foo’
+		owner == 'foo'
 		or
 		tree == /fs/subdir/A
 	}
 }
 </pre>
 
-== ‘Rmdir’ parameters ==
-Directory removal parameters are specified in the ‘rmdir_parameters’ block.
+== 'Rmdir' parameters ==
+Directory removal parameters are specified in the 'rmdir_parameters' block.
 
 
 The following options can be set:
 
 
 * '''runtime_interval '''(duration): interval for performing empty directory removal.
-* '''nb_threads_rmdir''' (integer): this determines the number of ‘rmdir’ operations that can be performed in parallel. E.g.: nb_threads_rmdir <nowiki>=</nowiki> 4;
-* '''rmdir_op_timeout''' (duration): this specifies the timeout for ‘rmdir’ operations. If a thread is stuck in a filesystem operation during this time, it is cancelled. E.g.: rmdir_op_timeout <nowiki>=</nowiki> 15min;
+* '''nb_threads_rmdir''' (integer): this determines the number of 'rmdir' operations that can be performed in parallel. E.g.: nb_threads_rmdir <nowiki>=</nowiki> 4;
+* '''rmdir_op_timeout''' (duration): this specifies the timeout for 'rmdir' operations. If a thread is stuck in a filesystem operation during this time, it is cancelled. E.g.: rmdir_op_timeout <nowiki>=</nowiki> 15min;
 * '''rmdir_queue_size '''(integer): this advanced parameter is for leveraging rmdir thread load.
 
 == Periodic fileclass matching ==
 By default, Robinhood matches fileclasses for an entry each time it updates its attributes. Alternatively you can match fileclasses only if it has not been updated for a given time.
 
-The fileclass matching interval is set using the ‘fileclass_update’ parameter in the new ‘db_update_policy’ section:
+The fileclass matching interval is set using the 'fileclass_update' parameter in the new 'db_update_policy' section:
 
  db_update_policy {
      fileclass_update <nowiki>=</nowiki> periodic( 1h );
@@ -832,7 +832,7 @@ Possible values are:
 '''Warning: these are advanced parameters. Changing them may affect robinhood working and cause unexpected results. It is recommended to ask robinhood-support before changing them.'''
 This is similar to fileclass periodic matching, but it is for updating file metadata and path in the database when processing Lustre changelogs.<br />
 Indeed, if robinhood receives a lot of events for a given entry, it can be very loud to update entry information when processing each event.<br />
-You can specifies the way entry path and entry metadata is updated in the database using ‘md_update’ and ‘path_update’ parameters in the new ‘db_update_policy’ section:
+You can specifies the way entry path and entry metadata is updated in the database using 'md_update' and 'path_update' parameters in the new 'db_update_policy' section:
 
  db_update_policy {
     md_update <nowiki>=</nowiki> on_event_periodic(1sec,1min);
@@ -843,19 +843,19 @@ Possible values for those parameters are:
 * never: retrieve it once, then never update the information
 * always: always update the information when receiving an event for the entry
 * periodic(''<nowiki><period></nowiki>''): update the information only if it was not updated for a while
-* on_event: update the information every time the event is related to it (eg. update entry path when the event is a ‘rename’ on the entry).
+* on_event: update the information every time the event is related to it (eg. update entry path when the event is a 'rename' on the entry).
 * <nowiki>on_event_periodic(<interval_min>,<interval_max>):</nowiki> this is the smarter one
 
 == Database parameters ==
-The ‘ListManager’ block is the configuration for accessing the database.
+The 'ListManager' block is the configuration for accessing the database.
 
 ListManager parameters:
 * '''commit_behavior''': this is the method for committing information to database.The following values are allowed:
 ** '''transaction''': group operations in transactions (best consistency, recommended).
 ** '''autocommit: '''more efficient with some DB engines, but database inconsistencies may appear.
-** '''<nowiki>periodic(<n</nowiki>br_transactions>)''': operations are packed in large transactions before they are committed. ‘Commit’ is done evry ''n'' transactions. This method is more efficient for in-file databases like SQLite. This causes no database inconsistency, but more operations are lost in case of a crash.<br />
+** '''<nowiki>periodic(<n</nowiki>br_transactions>)''': operations are packed in large transactions before they are committed. 'Commit' is done evry ''n'' transactions. This method is more efficient for in-file databases like SQLite. This causes no database inconsistency, but more operations are lost in case of a crash.<br />
 E.g: <tt>commit_behavior <nowiki>=</nowiki> periodic(1000);</tt>
-* '''connect_retry_interval_min''', '''connect_retry_interval_max''' (durations): ‘connect_retry_interval_min’ is the time (in seconds) to wait before re-establishing a lost connection to database. If reconnection fails, this time is doubled at each retry, until ‘connect_retry_interval_max’.<br />
+* '''connect_retry_interval_min''', '''connect_retry_interval_max''' (durations): 'connect_retry_interval_min' is the time (in seconds) to wait before re-establishing a lost connection to database. If reconnection fails, this time is doubled at each retry, until 'connect_retry_interval_max'.<br />
 E.g: <tt>connect_retry_interval_min <nowiki>=</nowiki> 1;</tt><br />
 <tt>connect_retry_interval_max <nowiki>=</nowiki> 30;</tt>
 
@@ -865,15 +865,15 @@ E.g: user_acct <nowiki>=</nowiki> on <nowiki>;</nowiki><br />
 group_acct <nowiki>=</nowiki> off <nowiki>;</nowiki><br />
 See section 10.3 for more details.
 
-MySQL specific configuration is set in a ‘'''MySQL'''’ sub-block, with the following parameters:
-* '''server''': machine where MySQL server is running. Both server name and IP address can be specified. E.g.: server <nowiki>=</nowiki> “mydbhost.localnetwork.net”<nowiki>;</nowiki>
-* '''db''' (string, mandatory): name of the database. E.g.: db <nowiki>=</nowiki> “robinhood_db”<nowiki>;</nowiki>
-* '''user''' (string): name of the database user. E.g.: user <nowiki>=</nowiki> “robinhood”<nowiki>;</nowiki>
-* '''password''' or '''password_file '''(string, mandatory): there are two methods for specifying the password for connecting to the database, depending of the security level you want. You can directly write it in the configuration file, by setting the ‘'''password'''’ parameter. You can also write the password in a distinct file (with more restrictive rights) and give the path to this file by setting ‘'''password_file'''’ parameter. This makes it possible to have different access rights for config file and password file. E.g.: password_file <nowiki>=</nowiki> “/etc/robinhood/.dbpass”<nowiki>;</nowiki>
+MySQL specific configuration is set in a ''''MySQL'''' sub-block, with the following parameters:
+* '''server''': machine where MySQL server is running. Both server name and IP address can be specified. E.g.: server <nowiki>=</nowiki> "mydbhost.localnetwork.net"<nowiki>;</nowiki>
+* '''db''' (string, mandatory): name of the database. E.g.: db <nowiki>=</nowiki> "robinhood_db"<nowiki>;</nowiki>
+* '''user''' (string): name of the database user. E.g.: user <nowiki>=</nowiki> "robinhood"<nowiki>;</nowiki>
+* '''password''' or '''password_file '''(string, mandatory): there are two methods for specifying the password for connecting to the database, depending of the security level you want. You can directly write it in the configuration file, by setting the ''''password'''' parameter. You can also write the password in a distinct file (with more restrictive rights) and give the path to this file by setting ''''password_file'''' parameter. This makes it possible to have different access rights for config file and password file. E.g.: password_file <nowiki>=</nowiki> "/etc/robinhood/.dbpass"<nowiki>;</nowiki>
 * '''innodb '''(Boolean): by default, Robinhood creates a database using InnoDB MySQL engine. Usually, InnoDB results in better performances, depending on your usage of robinhood.If you want to use MyISAM instead, disable this parameter:innodb <nowiki>=</nowiki> disabled <nowiki>;</nowiki>Note: if Robinhood already created its database tables, you need to drop them (run rbh-config empty_db) and restart Robinhood to create the tables with the new DB engine.
 
 == Filesystem scan parameters ==
-Parameters for scanning the filesystem are set in the ‘'''FS_Scan'''’ block.<br />
+Parameters for scanning the filesystem are set in the ''''FS_Scan'''' block.<br />
 It can contain the following parameters:
 * '''scan_interval '''(duration): specifies a fix frequency for scanning the filesystem (daemon mode).
 or
@@ -885,14 +885,14 @@ The interval between scans is computed according to this formula:<br />
 Note&nbsp;: those parameters are not compatible with simple '''scan_interval'''.
 * '''nb_threads_scan''' (integer): number of threads used for scanning the filesystem in parallel.
 * '''scan_retry_delay''' (duration): if a scan fails, this is the delay before starting another.
-* '''scan_op_timeout''' (duration): this specifies the timeout for readdir/getattr operations. If filesystem operations are blocked more than this time, there are cancelled.It is recommended to enable ‘exit_on_timeout’ option in that case.
-* '''exit_on_timeout '''(Boolean)''': '''robinhood exits if filesystem operations are blocked for a long time (specified by''' ‘'''scan_op_timeout’''').'''
+* '''scan_op_timeout''' (duration): this specifies the timeout for readdir/getattr operations. If filesystem operations are blocked more than this time, there are cancelled.It is recommended to enable 'exit_on_timeout' option in that case.
+* '''exit_on_timeout '''(Boolean)''': '''robinhood exits if filesystem operations are blocked for a long time (specified by''' ''''scan_op_timeout'''').'''
 * '''spooler_check_interval''' (duration): interval for testing FS scans, deadlines and hangs.
 * '''nb_prealloc_tasks''' (integer): number of pre-allocated task structures (advanced parameter).
 * '''completion_command''' (string): external completion command to be called when robinhood terminate a filesystem scan. The full path for the command must be specified. Command arguments can contain special values:
 ** '''{cfg} '''for the config file
 ** '''{fspath}''' for the path of the filesystem managed by robinhood<br />
-Eg.: <tt>completion_command <nowiki>=</nowiki> “/path/to/script.sh –f {cfg} –p {fspath}”<nowiki>;</nowiki></tt>
+Eg.: <tt>completion_command <nowiki>=</nowiki> "/path/to/script.sh –f {cfg} –p {fspath}"<nowiki>;</nowiki></tt>
 
 * '''Ignore '''block (Boolean expression): robinhood will skip entries and directories that match the given expression. Several ignore blocks can be defined in FS_Scan.<br />
 'Ignore' examples:
@@ -905,16 +905,16 @@ Eg.: <tt>completion_command <nowiki>=</nowiki> “/path/to/script.sh –f {cfg} 
      }
      Ignore {
          <nowiki>#</nowiki> ignore a whole part of the filesystem
-         tree <nowiki>==</nowiki> “/mnt/lustre/dont_scan_me”
+         tree <nowiki>==</nowiki> "/mnt/lustre/dont_scan_me"
      }
      ...
  }
 
 == Lustre 2.x changelog parameters ==
-With Lustre 2.x, FS scan are no longer required to update robinhood’s database.Reading Lustre’s changelog is much more efficient, because this does not load the filesystem as much as a full namespace scan.<br />
-Accessing the chngelog is driven by the ‘'''ChangeLog'''’ block of configuration. It contains one ‘MDT’ block for each MDT, with the following information:
-* '''mdt_name''' (string): name of the MDT to read ChangeLog from (basically “MDT0000”).
-* '''reader_id''' (string): log reader identifier, returned by ‘'''lctl changelog_register'''’ (see section 2.6: “Enabling Lustre Changelogs”).
+With Lustre 2.x, FS scan are no longer required to update robinhood's database.Reading Lustre's changelog is much more efficient, because this does not load the filesystem as much as a full namespace scan.<br />
+Accessing the chngelog is driven by the ''''ChangeLog'''' block of configuration. It contains one 'MDT' block for each MDT, with the following information:
+* '''mdt_name''' (string): name of the MDT to read ChangeLog from (basically "MDT0000").
+* '''reader_id''' (string): log reader identifier, returned by ''''lctl changelog_register'''' (see section 2.6: "Enabling Lustre Changelogs").
 
 So far, changelog readers need to perform active polling to get new events from MDT. Until that changes, you need to activate polling: <tt>force_polling = ON;</tt><br />
 
@@ -924,7 +924,7 @@ You can also control the frequency of acknowledging chengelog records to Lustre 
 E.g: clear changelog every 500 records<br />
 <tt>batch_ack_count <nowiki>=</nowiki> 500 <nowiki>;</nowiki></tt>
 
-A basic “ChangeLog” block looks like this:
+A basic "ChangeLog" block looks like this:
  ChangeLog {
     MDT {
         mdt_name <nowiki>=</nowiki> "MDT0000";
@@ -939,7 +939,7 @@ A basic “ChangeLog” block looks like this:
  }
 
 === <nowiki>[</nowiki>new 2.5<nowiki>]</nowiki> Lustre Changelog batching (optimization) ===
-To speed up changelog processing, robinhood retains changelog records in memory a short time, to aggregate similar/redundant Changelog records on the same entry before updating its database (e.g. both MTIME and CLOSE events mean the file mtime and size may have changed and must be updated).You can configure this batching using the following parameters in the ‘Changelog’ block:
+To speed up changelog processing, robinhood retains changelog records in memory a short time, to aggregate similar/redundant Changelog records on the same entry before updating its database (e.g. both MTIME and CLOSE events mean the file mtime and size may have changed and must be updated).You can configure this batching using the following parameters in the 'Changelog' block:
 
 * '''queue_max_size''' (integer): the maximum number of retained records. Default is 1000.
 * '''queue_max_age '''(duration): the maximum time a record is retained. Default is 5s.
@@ -958,16 +958,16 @@ on host2, to read changelogs from the second MDT (should be MDT0001):<br />
 and so on…
 
 === <nowiki>[</nowiki>new 2.5<nowiki>]</nowiki> Dealing with old Changelogs bugs ===
-In some past Lustre versions, there were a couple of lacks or defects in Changelog records. If your MDS runs an old version of Lustre, you can specify whether your MDS has the patches for the following bugs: LU-543 and LU-1331. This can be specified using the following parameters in the ‘Changelog’ block:
+In some past Lustre versions, there were a couple of lacks or defects in Changelog records. If your MDS runs an old version of Lustre, you can specify whether your MDS has the patches for the following bugs: LU-543 and LU-1331. This can be specified using the following parameters in the 'Changelog' block:
 
 * '''mds_has_lu543''' (boolean): enable if the MDS has the fix for LU-543. Disable if it has the bug.
 * '''mds_has_lu1331 '''(boolean): enable if the MDS has the fix for LU-1331. Disable if it has the bug.<br/> 
 
-If you don’t know, don’t specify those parameters. Robinhood will guess them by taking a look at record contents. In this case it will display such messages in the log: <tt>LU-543 is fixed in this version of Lustre</tt> which means the bug is not present on your MDS.
+If you don't know, don't specify those parameters. Robinhood will guess them by taking a look at record contents. In this case it will display such messages in the log: <tt>LU-543 is fixed in this version of Lustre</tt> which means the bug is not present on your MDS.
 
 == Entry processor pipeline options ==
 When scanning a filesystem or reading changelogs, robinhood process incoming information using a pool of worker threads. The processing is based on a pipeline model, with 1 stage for each kind of operation (FS operation, DB operation ...).<br />
-The behavior of this module is controlled by the ‘'''EntryProcessor'''’ block.<br />
+The behavior of this module is controlled by the ''''EntryProcessor'''' block.<br />
 '''<nowiki>[new 2.5]</nowiki>''' You have the choice between 2 strategies to maximize robinhood processing speed:
 * ''multi-threading'': perform multiple DB operations in parallel as independent transactions.
 * ''batching'': batch database operations (insert, update...) into a single transaction, which minimize the need for IOPS on the database backend. Batches are not executed in parallel.
@@ -1002,7 +1002,7 @@ Other parameters:
 
 '''Alerts'''
 
-One of the tasks of the Entry Processor is to check alert rules and raise alerts. For defining an alert, simply write an ‘'''Alert'''’ sub-block with a Boolean expression that describes the condition for raising an alert (see section 3.1 for more details about writing Boolean expressions on file attributes).
+One of the tasks of the Entry Processor is to check alert rules and raise alerts. For defining an alert, simply write an ''''Alert'''' sub-block with a Boolean expression that describes the condition for raising an alert (see section 3.1 for more details about writing Boolean expressions on file attributes).
 
 Alerts can be named, to easily identify/distinguish them in alert summaries.
 
@@ -1014,35 +1014,35 @@ E.g.: raise an alert if a directory contains more that 10 thousand entries:
     and last_mod <nowiki><</nowiki> 2h
  }
 
-Another example: raise an alert if a file is larger that 100GB (except for user ‘foo’):
+Another example: raise an alert if a file is larger that 100GB (except for user 'foo'):
 
  Alert'''Big_File''' {
     type <nowiki>==</nowiki> file
     and size > 100GB
-    and owner != ‘foo’
+    and owner != 'foo'
     and last_mod <nowiki><</nowiki> 2h
  }
 
-'''Tip:''' alert rules are matched at every scan. If you don’t want to be alerted about a given file at each scan, it is advised to specify a condition on last_mod, so you will only be alerted for recently modified entries.
+'''Tip:''' alert rules are matched at every scan. If you don't want to be alerted about a given file at each scan, it is advised to specify a condition on last_mod, so you will only be alerted for recently modified entries.
 
 '''FileClass matching'''
 
 By default, entry fileclass are matched immediately when entries are discovered (basically at scan time). This make it possible for the reporting command to display the fileclass information.
 
-If the filesystem is overloaded, this can be disabled using the ‘'''match_classes'''’ parameter in the ‘'''EntryProcessor'''’ block. In this case, entry fileclasses will only be matched when applying policies.
+If the filesystem is overloaded, this can be disabled using the ''''match_classes'''' parameter in the ''''EntryProcessor'''' block. In this case, entry fileclasses will only be matched when applying policies.
 <tt>match_classes <nowiki>=</nowiki> FALSE;</tt>
 
-'''Detecting “fake” mtime'''
+'''Detecting "fake" mtime'''
 
-You may have robinhood policies based on file modification time. If users change their file modification times using ‘touch’ command, ‘utime’ call, or copying files using ‘rsync’ or ‘cp&nbsp;–p’, it may result in unexpected policy decisions (like purging recently modified files because the user set a mtime in the past).
+You may have robinhood policies based on file modification time. If users change their file modification times using 'touch' command, 'utime' call, or copying files using 'rsync' or 'cp&nbsp;–p', it may result in unexpected policy decisions (like purging recently modified files because the user set a mtime in the past).
 
-To avoid such situation, enable the ‘'''detect_fake_mtime'''’ parameter in the ‘'''EntryProcessor'''’ block: <tt>detect_fake_mtime <nowiki>=</nowiki> TRUE;</tt>
+To avoid such situation, enable the ''''detect_fake_mtime'''' parameter in the ''''EntryProcessor'''' block: <tt>detect_fake_mtime <nowiki>=</nowiki> TRUE;</tt>
 
-Note: robinhood traces the fake mtime it detects with ‘debug’ trace level.
+Note: robinhood traces the fake mtime it detects with 'debug' trace level.
 
 = Reporting tool (rbh-report) =
 == Overview ==
-The content of Robinhood’s database can be very useful for building detailed reports about filesystem content. For example, you can know how many entries of each type (directory, file, symlink…) exist in the filesystem, the min/max/average size of files, the min/max/average count of entries in directories, the space used by a given user, etc…
+The content of Robinhood's database can be very useful for building detailed reports about filesystem content. For example, you can know how many entries of each type (directory, file, symlink…) exist in the filesystem, the min/max/average size of files, the min/max/average count of entries in directories, the space used by a given user, etc…
 
 All those statistics can easily be retrieved using Robinhood reporting tool: '''rbh-report'''.
 
@@ -1188,12 +1188,12 @@ SmallFiles     , 20218577,  9.63 TB,  9.67 TB,        0,  95.71 MB, 513.79 KB
 ImportantFiles ,   426427, 60.75 TB, 60.86 TB, 16.00 MB,   7.84 GB, 149.66 MB
 </pre>
 
-Note: if you need to list all entries of a given fileclass, use the ‘--dump-all’ andthe ‘--filter-class’ options together:<br />
+Note: if you need to list all entries of a given fileclass, use the '--dump-all' andthe '--filter-class' options together:<br />
 <tt>rbh-report –-dump-all -–filter-class project_B</tt>
 
 '''User info report '''(--user-info option)
 
-This displays about the same statistics as ‘fs-info’ for each user (or only for the user given in parameter). <br />Example of output:
+This displays about the same statistics as 'fs-info' for each user (or only for the user given in parameter). <br />Example of output:
 <pre>
 user , type,  count,  spc_used,  avg_size
 foo  ,  dir,  75450, 306.10 MB,   4.15 KB
@@ -1204,7 +1204,7 @@ Total: 191846 entries, 12248033808384 bytes used (11.14 TB)
 
 '''Group info report '''(--group-info option)
 
-Same report as ‘user-info’, for groups.
+Same report as 'user-info', for groups.
 
 '''Info per user and group '''(--split-user-groups option, or briefly: -S)
 
@@ -1234,9 +1234,9 @@ rank,         path, dircount,   avgsize,    user, group, last_mod
 </pre>
 
 * By default, directories are sorted by entry count
-* ‘--by-avgsize’ option sorts dirs by average file size
-* ‘--reverse’ option reverses sort order (e.g. smallest first)
-* Use ‘--count-min ''N''’ option to only display directories with at least ''N'' entries.
+* '--by-avgsize' option sorts dirs by average file size
+* '--reverse' option reverses sort order (e.g. smallest first)
+* Use '--count-min ''N''' option to only display directories with at least ''N'' entries.
 
 Example of use: find directories with plenty of small files (directories with at least 1000 entries, sorted by average file size, from the smaller avgsize to the bigger):<br />
 <tt>rbh-report --topdirs --count-min=1000 --by-avgsize --reverse</tt>
@@ -1274,11 +1274,11 @@ rank, user    , spc_used,  count,  avg_size
 </pre>
 
 Useful options:
-* ‘--by-count’ option sorts users by entry count
-* ‘--by-avgsize’ option sorts users by average file size
-* ‘--reverse’ option reverses sort order (e.g. smallest first)
-* Use ‘--count-min ''N''’ option to only display users with at least ''N'' entries.
-* ‘--by-size-ratio’ option makes it possible to sort users using the percentage of files in the given range.
+* '--by-count' option sorts users by entry count
+* '--by-avgsize' option sorts users by average file size
+* '--reverse' option reverses sort order (e.g. smallest first)
+* Use '--count-min ''N''' option to only display users with at least ''N'' entries.
+* '--by-size-ratio' option makes it possible to sort users using the percentage of files in the given range.
 
 <nowiki>Example of use: find users with the highest percentage of files < 32MB</nowiki> (<nowiki>users sorted by file percentage in the range [0-32M[, with at least 1000 entries):</nowiki><br />
 <tt>rbh-report --topusers --by-szratio=0..31M --count-min=1000</tt>
@@ -1350,7 +1350,7 @@ Status: OK (83 files purged, 958MB)
 '''Dump commands''' (--dump, --dump-user, --dump-group, --dump-ost)
 
 These options can be used for listing entries with a given criteria.They can be used with filtering options on path ('''–P''') or fileclass ('''-C''').<br />
-Example: listing all entries of user ‘foo’ in the ‘BigFiles’ class:<br />
+Example: listing all entries of user 'foo' in the 'BigFiles' class:<br />
 <tt>rbh-report --dump-user foo –C BigFiles</tt>
 <pre>
 type,      size, user,   group, purge class, path
@@ -1376,8 +1376,8 @@ file, 24.00 KB, /fs/dir.1/file.24 ,          2,     1.00 MB, ost#1: 797102, ost#
 
 = rbh-find =
 == Overview ==
-This is a clone of the standard ‘find’ command, much faster, as is it based on robinhood’s database (a database is much more adapted for performing queries based on criteria, than a filesystem which is more adapted for IOs).<br />
-If you are using Lustre v2 Changelogs, you will get an even more fresh result as the database is fed in soft real-time, whereas the long time of running standard ‘find’ results in an out-of-date result at the end.<br />
+This is a clone of the standard 'find' command, much faster, as is it based on robinhood's database (a database is much more adapted for performing queries based on criteria, than a filesystem which is more adapted for IOs).<br />
+If you are using Lustre v2 Changelogs, you will get an even more fresh result as the database is fed in soft real-time, whereas the long time of running standard 'find' results in an out-of-date result at the end.<br />
 Note: this command may require an access to the filesystem (not only a connection to the DB).
 
 == Syntax ==
@@ -1425,12 +1425,12 @@ Note: this command may require an access to the filesystem (not only a connectio
 : '''-V''', '''--version'''  Display version info
 
 Note:
-* The path or fid argument is optional. If not specified, the command will run on the entire filesystem specified in robinhood’s config file.
-* Size can be specified with a suffix (eg. 10M for 10 MB). No suffix means ‘bytes’.
-* Time criteria can be suffixed (e.g. 10h for 10 hours). No suffix means ‘days’, like the standard ''find ''syntax).
-* Specifying ‘+’ before a value matches values strictly higher than the value (e.g. +10M matches files whose size is > 10MB).
-* <nowiki>Specifying ‘-’ before a value matches values strictly smaller than the value (e.g. -10M matches files whose size is < 10MB).</nowiki>
-* For performance reasons, ''atime'' value stored in robinhood DB may be outdated. So the returned values for “-atime” and “-amin” options may not be accurate. Make sure to double check ''atime'' value in filesystem for exact matching.
+* The path or fid argument is optional. If not specified, the command will run on the entire filesystem specified in robinhood's config file.
+* Size can be specified with a suffix (eg. 10M for 10 MB). No suffix means 'bytes'.
+* Time criteria can be suffixed (e.g. 10h for 10 hours). No suffix means 'days', like the standard ''find ''syntax).
+* Specifying '+' before a value matches values strictly higher than the value (e.g. +10M matches files whose size is > 10MB).
+* <nowiki>Specifying '-' before a value matches values strictly smaller than the value (e.g. -10M matches files whose size is < 10MB).</nowiki>
+* For performance reasons, ''atime'' value stored in robinhood DB may be outdated. So the returned values for "-atime" and "-amin" options may not be accurate. Make sure to double check ''atime'' value in filesystem for exact matching.
 * '''<nowiki>[new 2.5.1]</nowiki>''' When running <tt>rbh-find</tt> on the filesystem root, rbh-find automatically switches to bulk DB request instead of browsing the namespace from the DB. This speeds up the query, but this may result in an arbitrary output ordering, and a single path may be displayed in case of multiple hardlinks. You need to specify the <tt>'''-nobulk'''</tt> option to disable this optimization.
 
 == Performance ==
@@ -1454,7 +1454,7 @@ Performance comparison on a 1 million entry Lustre filesystem:
 
 = rbh-du =
 == Overview ==
-This is a clone of the standard ‘du’ command, querying robinhood’s DB, with additional features and enhancements:
+This is a clone of the standard 'du' command, querying robinhood's DB, with additional features and enhancements:
 * filtering per user ('''-u''' option), per group ('''-g''' option) or per type ('''-t '''option)
 * more detailed outputs ('''-d''' option): display entry count, size and disk usage per type. 
 
@@ -1499,7 +1499,7 @@ file count:116250, size:11.1T, spc_used:11.1T
 </pre>
 > '''16.815s'''
 
-* '''12 times faster than ''du'' (for 200k entries in user’s directory)'''
+* '''12 times faster than ''du'' (for 200k entries in user's directory)'''
 
 = <nowiki>[new 2.5]</nowiki> rbh-diff =
 == Overview ==
@@ -1562,13 +1562,13 @@ In a web browser, enter the robinhood URL: <tt>http://yourserver/robinhood</tt><
 The first time you connect to this address, fill-in database parameters (host, login, password, …).<br />
 Those parameters are saved in: <tt>/var/www/http/robinhood/app/config/database.xml</tt>
 
-That’s done. You can enjoy charts.
+That's done. You can enjoy charts.
 
 = Configuration and admin helper (rbh-config) =
 '''rbh-config''' is a script (installed in /usr/sbin) that helps administrator for configuration and maintenance operations (mostly on robinhood database). It can be used as an interactive command, or in batch mode:
 * Interactive mode: just specify an action, it prompts for additional parameters.E.g: rbh-config test_db
 * Batch mode: specify all required parameters on command line.<br />
-E.g.: <tt>rbh-config test_db “robinhood_scratch” “passw0rd”</tt>
+E.g.: <tt>rbh-config test_db "robinhood_scratch" "passw0rd"</tt>
 
 Available actions:
 * '''precheck_db''': check database packages and service
@@ -1583,7 +1583,7 @@ Available actions:
 = Performance tunings =
 == Lustre tunings and workarounds ==
 Several bugs or bad behaviours in Lustre can make your node crash or use a lot of memory when Robinhood is scanning or massively purging entries in the FileSystem. Here are some workarounds we had to apply on our system for making it stable:
-* If your system “Oops” in statahead function, disable this feature:echo 0 > /proc/fs/lustre/llite/*/statahead_max
+* If your system "Oops" in statahead function, disable this feature:echo 0 > /proc/fs/lustre/llite/*/statahead_max
 * CPU overload and client performance drop when free memory is low (bug <nowiki>#17282):</nowiki>in this case, lru_size must be set at CPU_count * 100:<br />
 <tt>lctl set_param ldlm.namespaces.*.lru_size=800</tt>
 
@@ -1593,7 +1593,7 @@ Robinhood daemon retrieves attributes for large sets of entries in filesystem:
 * When purging, its checks the attributes of entries before purging them.
 
 This results in loading many inodes and direntries in Linux VFS cache.</br >
-If the free memory of the machine is low, or if the machine swaps, this may be due to this cache. To check this, you can read the ‘/proc/slabinfo’ pseudo-file that reports how many objects are allocated by the system, and their size.<br />
+If the free memory of the machine is low, or if the machine swaps, this may be due to this cache. To check this, you can read the '/proc/slabinfo' pseudo-file that reports how many objects are allocated by the system, and their size.<br />
 For reducing the size of this cache, you can make VFS garbage collection more aggressive by setting the <tt>/proc/sys/vm/vfs_cache_pressure</tt> parameter. By default, its value is 100. If you increase it, garbage collection will be more aggressive and VFS cache will use less memory.<br />
 E.g: <tt>echo 1000 > /proc/sys/vm/vfs_cache_pressure</tt>
 
@@ -1617,7 +1617,7 @@ It is recommended to tune the following parameters for innodb:
 : <tt>connect_timeout=60</tt>  increase this parameter if you get DB connection failures
 : <tt>'''innodb_log_file_size'''=500M</tt> : This parameter appears to have a significant impact on performances: see this article to tune it appropriately: [http://www.mysqlperformanceblog.com/2008/11/21/how-to-calculate-a-good-innodb-log-file-size]
 
-To manage transactions efficiently, innodb needs a storage backend with high IOPS performances. You can monitor you disk stress by running “sar –d” on your DB storage device: if ‘%util’ field is close to 100%, your database rate is limited by disk IOPS.<br />In this case you have the choice between these 2 solutions, depending on how critical is your robinhood DB content:
+To manage transactions efficiently, innodb needs a storage backend with high IOPS performances. You can monitor you disk stress by running "sar –d" on your DB storage device: if '%util' field is close to 100%, your database rate is limited by disk IOPS.<br />In this case you have the choice between these 2 solutions, depending on how critical is your robinhood DB content:
 * Safe (needs specific hardware): put your DB on a SSD device, or use a write-back capable storage that is protected against power-failures. In this case, no DB operation can be lost.
 * Cheap (and unsafe): add this tuning to /etc/my.cnf:innodb_flush_log_at_trx_commit=2
 
