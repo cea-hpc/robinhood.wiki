@@ -1535,7 +1535,7 @@ The example below simply lists the changes in the filesystem since the last scan
 * '''New entries''' in the filesystem are represented in lines starting with '++'.
 * '''Removed entries''' are represented in lines starting with '--'.
 
-<pre>
+<pre><nowiki>
 # rbh-diff
 ---db 
 +++fs 
@@ -1555,6 +1555,7 @@ The example below simply lists the changes in the filesystem since the last scan
 -[0x200000bd0:0x11:0x0] mode=0750 
 +[0x200000bd0:0x11:0x0] mode=0700 
 --[0x200000bd0:0x15:0x0] path=/mnt/lustre/dir.1/b
+</nowiki>
 </pre>
 
 = Web interface =
