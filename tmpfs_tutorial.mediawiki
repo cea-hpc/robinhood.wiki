@@ -24,14 +24,14 @@ It must be installed on a filesystem client.
 
 It includes:
 
-* ''robinhood'' daemon
-* Reporting and other commands: ''rbh-report'', ''rbh-find'', ''rbh-du'' and 'rbh-diff'
+* 'robinhood' daemon
+* Reporting and other commands: 'rbh-report', 'rbh-find', 'rbh-du' and 'rbh-diff'
 * configuration templates
 * /etc/init.d/robinhood init script
 
 admin RPM (all purposes): robinhood-adm
 
-Includes ''rbh-config'' configuration helper. It is helpful on the DB host and Lustre MDS.
+Includes 'rbh-config' configuration helper. It is helpful on the DB host and Lustre MDS.
 
 
 robinhood-webgui RPM installs a web interface to visualize stats from Robinhood database. 
@@ -46,98 +46,86 @@ See section 6 for more details about this interface.
 Before building Robinhood, make sure the following packages are installed on your system:
 
 * mysql-devel
-* lustre API library (if Robinhood is to be run on a Lustre filesystem):''/usr/include/liblustreapi.h'' and ''/usr/lib*/liblustreapi.a'' are installed by lustre rpm.
+* lustre API library (if Robinhood is to be run on a Lustre filesystem):'/usr/include/liblustreapi.h' and '/usr/lib*/liblustreapi.a' are installed by lustre rpm.
 
 === Build ===
 Retrieve Robinhood tarball from sourceforge: [http://sourceforge.net/projects/robinhood/ http://sourceforge.net/projects/robinhood]
 
-
 Unzip and untar the sources:
-
-
-tar zxvf robinhood-2.5.2.tar.gz
-
-cd robinhood-2.5.2
-
+<pre>tar zxvf robinhood-2.5.2.tar.gz
+cd robinhood-2.5.2</pre>
 
 Then, use the <tt>configure</tt> script to generate Makefiles:
-
 * use the --with-purpose=TMPFS option for using it as a temporary filesystem manager;
+<pre> ./configure --with-purpose=TMPFS</pre>
 
-./configure --with-purpose=TMPFS
-
-
-Other ''./configure'' options:
-
-* You can change the default prefix of installation path (default is /usr) using:''<nowiki>--prefix=<path></nowiki>''
-* If you want to disable Lustre specific features (getting stripe info, purge by OST...), use the ''--disable-lustre'' option.
+Other './configure' options:
+* You can change the default prefix of installation path (default is /usr) using:'<nowiki>--prefix=<path></nowiki>'
+* If you want to disable Lustre specific features (getting stripe info, purge by OST...), use the '--disable-lustre' option.
 
 Finally, build the RPMs:
+<pre>make rpm</pre>
 
-make rpm
-
-
-<nowiki>RPMs are generated in the ''rpms/RPMS/<arch>'' directory. RPM is eventually tagged with the lustre version it was built for.</nowiki>
-
+<nowiki>RPMs are generated in the 'rpms/RPMS/<arch>' directory. RPM is eventually tagged with the lustre version it was built for.</nowiki>
 
 == MySQL database ==
 Robinhood needs a MySQL database for storing its data. This database can run on a different machine than the Robinhood commands.
 
-
 == Requirements ==
-Install ''mysql'' and ''mysql-server'' packages on the node where you want to run the database engine.
+Install 'mysql' and 'mysql-server' packages on the node where you want to run the database engine.
 
-
-Start the database engine:service mysqld start
-
+Start the database engine:<br />
+<tt>service mysqld start</tt>
 
 == Creating database ==
-'''With the helper script:'''
+'''Using the helper script:'''
 
+To easily create robinhood database, you can use <tt>rbh-config</tt> script. Run this script on the database host to check your system configuration and perform database creation steps:
 
-To easily create robinhood database, you can use the ''rbh-config'' script. Run this script on the database host to check your system configuration and perform database creation steps:
-
-
+<pre>
 <nowiki>#</nowiki> check database requirements:
-
 rbh-config precheck_db
 
 <nowiki>#</nowiki> create the database:
-
 rbh-config create_db
-
+</pre>
 
 Note: if no option is given to rbh-config, it prompts for configuration parameters interactively. Else, if you specify parameters on command line, it runs in batch mode.
 
-
-Write the database password to a file with restricted access (root/600),
-
-e.g. /etc/robinhood.d/.dbpassword
-
+Write the database password to a file with restricted access (root/600), e.g. <tt>/etc/robinhood.d/.dbpassword</tt>
 
 '''or manually:'''
 
-
 Alternatively, if you want a better control on the database configuration and access rights, you can perform the following steps of your own:
 
+* Create the database (one per filesystem) using the mysqladmin command: <tt>mysqladmin create ''<nowiki><robinhood_db_name></nowiki>''</tt>
 
-* Create the database (one per filesystem) using the mysqladmin command:mysqladmin create ''<nowiki><robinhood_db_name></nowiki>''
-* Connect to the database:mysql ''<nowiki><robinhood_db_name></nowiki>''
-* Then execute the following commands in the MySQL session:
-** GRANT USAGE ON ''robinhood_db_name''.* TO ''robinhood''@''%'' identified by ''password''<nowiki>;</nowiki>
-** GRANT ALL PRIVILEGES ON ''robinhood_db_name.* TO ''robinhood''@''%'' ''identified by ''password''<nowiki>;</nowiki>
-** The ''super'' privilege is required for creating DB triggers (needed for accounting optimizations):<br />
-GRANT SUPER ON <nowiki>*.*</nowiki> TO 'robinhood'@'%' IDENTIFIED BY '''password''' <nowiki>;</nowiki>
-** Refresh server access settings:FLUSH PRIVILEGES <nowiki>;</nowiki>
-** You can check user privileges using:SHOW GRANTS FOR robinhood <nowiki>;</nowiki>
-* For testing access to database, execute the following command on the machine where robinhood will be running :<br />
-<tt>mysql --user=''robinhood'' --password=''password'' --host=''db_host robinhood_db_name''</tt><br />
-If the command is successful, a SQL shell is started. Else, you will get a ''permission denied'' error.
+* Connect to the database: <tt>mysql ''<nowiki><robinhood_db_name></nowiki>''</tt>
+
+Then execute the following commands in the MySQL session:
+
+** Create a robinhood user and set its password (MySQL 5+ only): <tt>create user ''robinhood'' identified by '''password'''<nowiki>;</nowiki></tt>
+** Give access rights on database to this user (you can restrict client host access by replacing '%' by the node where robinhood will be running):<br />
+Mysql 5:<br />
+<tt>GRANT USAGE ON ''robinhood_db_name.* TO 'robinhood'@'%''' <nowiki>;</nowiki></tt><br />
+<tt>GRANT ALL PRIVILEGES ON ''robinhood_db_name.* TO 'robinhood'@'%'''<nowiki>;</nowiki></tt><br />
+Mysql 4.1:<br />
+<tt>GRANT USAGE ON ''robinhood_db_name.* TO 'robinhood'@'%''' identified by 'password'<nowiki>;</nowiki></tt><br />
+<tt>GRANT ALL PRIVILEGES ON ''robinhood_db_name.* TO 'robinhood'@'%'''<nowiki>;</nowiki></tt>
+** The 'super' privilege is required for creating DB triggers (needed for accounting optimizations):
+<tt>GRANT SUPER ON <nowiki>*.*</nowiki> TO 'robinhood'@'%' IDENTIFIED BY '''password''' <nowiki>;</nowiki></tt>
+** Refresh server access settings: <tt>FLUSH PRIVILEGES <nowiki>;</nowiki></tt>
+** You can check user privileges using: <tt>SHOW GRANTS FOR robinhood <nowiki>;</nowiki></tt>
+
+* For testing access to database, execute the following command on the machine where robinhood will be running :
+<tt>mysql --user=''robinhood'' --password=''password'' --host=''db_host robinhood_db_name''</tt>
+
+If the command is successful, a SQL shell is started. Else, you will get a 'permission denied' error.
 
 At this time, the database schema is empty. Robinhood will automatically create it the first time it is launched.
 
 = Run your first Robinhood instance =
-Let''s begin with a simple case: we want to monitor the content of /tmp ext3 filesystem, by scanning it periodically.
+Let's begin with a simple case: we want to monitor the content of /tmp ext3 filesystem, by scanning it periodically.
 
 == Configuration file ==
 We first need to write a very basic configuration file:
@@ -194,7 +182,7 @@ You can specify the configuration file using the ''-f'' option, else it will use
 
 You can use a short name for a config file located in ''/etc/robinhood.d/tmpfs'', e.g. ''test'' for ''/etc/robinhood.d/tmpfs/test.conf''.
 
-If you want to override configuration values for log file, use the ''-L'' option. For example, let''s use ''-L stdout''
+If you want to override configuration values for log file, use the ''-L'' option. For example, let's use ''-L stdout''
 
 <tt>robinhood -f test -L stdout --scan --once</tt><br />
 or just: <br />
@@ -226,7 +214,7 @@ Now we performed a scan, we can get stats about users, files, directories, etc. 
 </pre>
 
 
-* Split user''s usage per group: -S option
+* Split user's usage per group: -S option
 
 '''rbh-report -u bar -S'''user , group, type, count, spc_used, avg_sizebar , '''proj1''', file, 4, 40.00 MB, 10.00 MB
 
@@ -383,7 +371,7 @@ rbh-du -H -u foo /tmp
 In the first example, we have used Robinhood as a ''one-shot'' command. It can also be used as a daemon that will periodically scan the filesystem for updating its database. You can also configure alerts when entries in the filesystem match a condition you specified.
 
 
-Let''s configure Robinhood to scan the filesystem once a day.
+Let's configure Robinhood to scan the filesystem once a day.
 
 Add a FS_Scan section to the config file:
 
@@ -487,7 +475,7 @@ Those alerts are written to the alert_file specified in Log section. They can al
 You can now batch alert e-mails as a single summary (instead of sending 1 mail per file). This is driven by the batch_alert_max parameter of Log section (0=no batch limit, 1=no batching).
 
 
-Now, let''s run Robinhood as a daemon. Use the ''--detach'' option to start it in background and detach it from your terminal:robinhood --scan --detach
+Now, let's run Robinhood as a daemon. Use the ''--detach'' option to start it in background and detach it from your terminal:robinhood --scan --detach
 
 = Resource monitoring and purges =
 One of the main purposes of robinhood is to monitor disk space usage and trigger purges when disk space runs low.
@@ -495,7 +483,7 @@ One of the main purposes of robinhood is to monitor disk space usage and trigger
 Purge triggering is based on high/low thresholds and files removal is based on a LRU list: when the used space reaches a high threshold, Robinhood will build a list of least recently accessed files (from its database) and purge them until the disk space is back to the low threshold.
 
 == Defining purge triggers ==
-First of all, let''s specify thresholds for triggering purge.This can be done on several criteria:
+First of all, let's specify thresholds for triggering purge.This can be done on several criteria:
 
 * Global filesystem usage
 * OST usage (for Lustre filesystems)
@@ -947,7 +935,7 @@ In a web browser, enter the robinhood URL: [http://yourserver/robinhood http://]
 
 Those parameters are saved in: /var/www/http/robinhood/app/config/database.xml
 
-That''s done. You can enjoy statistics charts.
+That's done. You can enjoy statistics charts.
 
 
 = Robinhood on Lustre =
@@ -1028,7 +1016,7 @@ ost_pool <nowiki>==</nowiki> <tt>da1*</tt>
 
 
 == Use Lustre changelogs instead of scanning the filesystem with Lustre 2! ==
-With Lustre 2.x, file system scans are no longer required to update robinhood''s database: it can collect events from Lustre using Lustre''s ChangeLog mechanism. This avoids over-loading the filesystem with namespace scans!
+With Lustre 2.x, file system scans are no longer required to update robinhood's database: it can collect events from Lustre using Lustre's ChangeLog mechanism. This avoids over-loading the filesystem with namespace scans!
 
 
 If filesystem MDS and MGS are on the same host, you can simply enable this feature by running ''rbh-config'' on this host (for other cases, see ''Robinhood admin guide''):
@@ -1037,7 +1025,7 @@ If filesystem MDS and MGS are on the same host, you can simply enable this featu
 rbh-config enable_chglogs
 
 
-Then, set related information into robinhood''s configuration:
+Then, set related information into robinhood's configuration:
 
 
 ChangeLog
@@ -1131,28 +1119,22 @@ rbh-find /lustre/project1 -u foo -size +32M -mtime +1h '''-ost 2''' -ls
 rbh-find /lustre/ '''-pool '''fastdisk -ls
 
 = Optimizations and compatibility =
-== [new 2.5] Performance strategy for DB operations ==
+== <nowiki>[new 2.5]</nowiki> Performance strategy for DB operations ==
 You have the choice between 2 strategies to maximize robinhood processing speed:
+* ''multi-threading'': perform multiple DB operations in parallel as independent transactions.
+* ''batching'': batch database operations (insert, update...) into a single transaction, which minimize the need for IOPS on the database backend. Batches are not executed in parallel.
 
-- ''multi-threading'': perform multiple DB operations in parallel as independent transactions.
+The following benchmark evaluated the DB performance for each strategy. This benchmark ran on a simple test-bed using basic SATA disk as DB storage for innodb.
 
-- ''batching'': batch database operations (insert, update...) into a single transaction, which minimize the need for IOPS on the database backend. Batches are not executed in parallel as they may results in DB deadlocks.
-
-
-The following benchmark evaluates the DB performance for each strategy. This benchmark ran on a simple test-bed using basic SATA disk as DB storage for innodb.
-
-The results show that batching is more efficient than multi-threading whatever the thread count, so it has been made the defaut behavior for robinhood 2.5.
-
+''Database performance benchmark over ext3/SATA'':<br />
+[[http://robinhood.sourceforge.net/images/bench_db.gif]]<br />
+In this configuration, batching looks more efficient than multi-threading whatever the thread count, so it has been made the defaut behavior for robinhood 2.5.
 
 You can control batches size defining this parameter in the ''EntryProcessor'' configuration block (see section 3):
+* '''<nowiki>[new 2.5] max_batch_size </nowiki>'''(positive integer): by default,''' '''the''' '''entry processor tries to batch similar database operations to speed them. This can be controlled by the max_batch_size parameter. The default max batch size is 1000.<br/> 
 
-
-* '''<nowiki>[new 2.5] max_batch_size </nowiki>'''(positive integer): by default,''' '''the''' '''entry processor tries to batch similar database operations to speed them. This can be controlled by the max_batch_size parameter. The default max batch size is 1000.
-
-If your DB storage backend is efficient enough (high IOPS) you may want to give a try to the other strategy. To switch from ''batching ''strategy to ''multi-threading, ''set '''max_batch_size = 1'''.This will automatically disable batching and enables multi-threading for DB operations. Consider increasing '''nb_threads''' parameter in this case (''EntryProcessor'' configuration block):
-
-
-* '''nb_threads''' (integer): total number of threads for performing pipeline tasks.Default is 4. Consider increasing it if you disable ''batching''.
+However, if your DB storage backend is efficient enough (high IOPS) you may want to give a try to the other strategy. To switch from ''batching ''strategy to ''multi-threading, ''set '''max_batch_size = 1'''.This will automatically disable batching and enables multi-threading for DB operations. Consider increasing '''nb_threads''' parameter in this case (in ''EntryProcessor'' configuration block):
+* '''nb_threads''' (integer): total number of threads for performing pipeline tasks. Default is 4. Consider increasing it if you disable ''batching''.
 
 == Database tunings ==
 You can modify those parameters in /etc/my.cnf to speed-up database requests:(tuning innodb_buffer_pool_size is strongly recommended)

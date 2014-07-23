@@ -984,7 +984,7 @@ You can control batch size using this parameter:
 However, if your DB storage backend is efficient enough (high IOPS) you may want to give a try to the other strategy. To switch from ''batching ''strategy to ''multi-threading, ''set '''max_batch_size = 1'''.This will automatically disable batching and enables multi-threading for DB operations. Consider increasing '''nb_threads''' parameter in this case (see below).
 
 You can control the number of worker thread for the pipeline using the following parameter:
-* '''nb_threads''' (integer): total number of threads for performing pipeline tasks.Default is 4. Consider increasing it if you disable ''batching''.
+* '''nb_threads''' (integer): total number of threads for performing pipeline tasks. Default is 4. Consider increasing it if you disable ''batching''.
 
 You can also precisely control the max number of threads that work for each pipeline step, using those parameters:
 * '''STAGE_GET_FID_threads_max&nbsp;'''(integer): when scanning a filesystem, this indicates the maximum number of threads that can perform a llapi_path2fid operation simultaneously.
