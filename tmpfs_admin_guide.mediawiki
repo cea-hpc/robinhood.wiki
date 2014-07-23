@@ -1357,63 +1357,43 @@ Storage unit usage max: 55.33%
 Last purge: 2011/05/04 13:45:44
 Target: OST #16
 Status: OK (83 files purged, 958MB)
+</pre>
 
 '''Dump commands''' (--dump, --dump-user, --dump-group, --dump-ost)
 
-
-These options can be used for listing entries with a given criteria.They can be used with filtering options on path (–P) or fileclass (-C).
-
-
-Example: listing all entries of user ‘foo’ in the ‘BigFiles’ class:
-
-
-<nowiki>#</nowiki> rbh-report --dump-user foo –C BigFiles
-
-type, size, user, group, purge class, path
-
-file, 32.00 GB, foo, grp2191, BigFiles, /lustre/foo/job2389/data.1123
-
-file, 135.32 GB, foo, grp2191, BigFiles, /lustre/foo/job1223/data.2332
-
+These options can be used for listing entries with a given criteria.They can be used with filtering options on path ('''–P''') or fileclass ('''-C''').<br />
+Example: listing all entries of user ‘foo’ in the ‘BigFiles’ class:<br />
+<tt><nowiki>#</nowiki> rbh-report --dump-user foo –C BigFiles</tt>
+<pre>
+type,      size, user,   group, purge class, path
+file,  32.00 GB,  foo, grp2191,    BigFiles, /lustre/foo/job2389/data.1123
+file, 135.32 GB,  foo, grp2191,    BigFiles, /lustre/foo/job1223/data.2332
 
 Total: 2 entries, 179658481991 bytes (167.32 GB) 
+</pre>
 
-
-'''<nowiki>[new 2.5]</nowiki>''' Example: listing all entries in OSTs 2 + 5 to 8 (using OST sets)
-
-Note that a file may be striped on an OST, but may have no data on it (depending on file size, stripe order and stripe size). This is indicated by the last column in the report:
-
-
-<nowiki># rbh-report --dump-ost 2,5-8</nowiki>
-
-<tt>type, size, path, stripe_cnt, stripe_size, stripes, </tt><nowiki>data_on_ost[2,5-8]</nowiki>
-
-<tt>file, 8.00 MB, /fs/dir.1/file.8, 2, 1.00 MB, ost#2: 797094, ost#0: 796997, </tt>yes
-
-<tt>file, 29.00 MB, /fs/dir.1/file.29, 2, 1.00 MB, ost#2: 797104, ost#0: 797007, </tt>yes
-
-<tt>file, 1.00 MB, /fs/dir.4/file.1, 2, 1.00 MB, ost#3: 797154, ost#2: 797090, </tt>no
-
-<tt>file, 27.00 MB, /fs/dir.1/file.27, 2, 1.00 MB, ost#3: 797167, ost#2: 797103, </tt>yes
-
-<tt>file, 14.00 MB, /fs/dir.5/file.14, 2, 1.00 MB, ost#3: 797161, ost#2: 797097, </tt>yes
-
-<tt>file, 13.00 MB, /fs/dir.7/file.13, 2, 1.00 MB, ost#2: 797096, ost#0: 796999, </tt>yes
-
-<tt>file, 24.00 KB, /fs/dir.1/file.24, 2, 1.00 MB, ost#1: 797102, ost#2: 797005, </tt>no
-
+'''<nowiki>[new 2.5]</nowiki>''' Example: listing all entries in OSTs 2 + 5 to 8 (using OST sets)<br />
+Note that a file may be striped on an OST, but may have no data on it (depending on file size, stripe order and stripe size). This is indicated by the last column of the report:<br />
+<tt>rbh-report --dump-ost 2,5-8</tt>
+<pre>
+type,     size, path              , stripe_cnt, stripe_size, stripes                     , data_on_ost[2,5-8]
+file,  8.00 MB, /fs/dir.1/file.8  ,          2,     1.00 MB, ost#2: 797094, ost#0: 796997,    yes
+file, 29.00 MB, /fs/dir.1/file.29 ,          2,     1.00 MB, ost#2: 797104, ost#0: 797007,    yes
+file,  1.00 MB, /fs/dir.4/file.1  ,          2,     1.00 MB, ost#3: 797154, ost#2: 797090,    no
+file, 27.00 MB, /fs/dir.1/file.27 ,          2,     1.00 MB, ost#3: 797167, ost#2: 797103,    yes
+file, 14.00 MB, /fs/dir.5/file.14 ,          2,     1.00 MB, ost#3: 797161, ost#2: 797097,    yes
+file, 13.00 MB, /fs/dir.7/file.13 ,          2,     1.00 MB, ost#2: 797096, ost#0: 796999,    yes
+file, 24.00 KB, /fs/dir.1/file.24 ,          2,     1.00 MB, ost#1: 797102, ost#2: 797005,    no
+</pre>
 
 = rbh-find =
 == Overview ==
-This is a clone of the standard ‘find’ command, much faster, as is it based on robinhood’s database (a database is much more adapted for performing queries based on criteria, than a filesystem which is more adapted for IOs).
-
-If you are using Lustre v2 Changelogs, you will get an even more fresh result as the database is fed in soft real-time, whereas the long time of running standard ‘find’ results in an out-of-date result at the end.
-
+This is a clone of the standard ‘find’ command, much faster, as is it based on robinhood’s database (a database is much more adapted for performing queries based on criteria, than a filesystem which is more adapted for IOs).<br />
+If you are using Lustre v2 Changelogs, you will get an even more fresh result as the database is fed in soft real-time, whereas the long time of running standard ‘find’ results in an out-of-date result at the end.<br />
 Note: this command may require an access to the filesystem (not only a connection to the DB).
 
 == Syntax ==
 '''<nowiki>* =</nowiki> new in version 2.5.1'''
-
 
 '''Usage:''' rbh-find <nowiki>[options]</nowiki> <nowiki>[path|fid]...</nowiki>
 
