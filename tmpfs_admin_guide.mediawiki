@@ -348,7 +348,7 @@ A value can be:
 * '''<nowiki>[new</nowiki> 2.5]''' An '''environment variable''', starting with $ (e.g. $ROOT_PATH).
 * A '''Boolean''' constant. Both of the following values are accepted and the case is not significant: TRUE, FALSE, YES, NO, 0, 1, ENABLED, DISABLED.
 * A '''numerical value''' (decimal representation).
-* A '''duration''', i.e. a numerical value followed by one of those suffixes: ‘w’ for weeks, ‘d’ for days, ‘h’ for hours, ‘min’ for minutes, ‘s’ for seconds. E.g.: 1s ; 1min <nowiki>;</nowiki> 3h ; …NB: if you do not specify a suffix, the duration is interpreted as seconds.E.g.: 60 will be interpreted at 60s, i.e.1 min.
+* A '''duration''', i.e. a numerical value followed by one of those suffixes: ‘w’ for weeks, ‘d’ for days, ‘h’ for hours, ‘min’ for minutes, ‘s’ for seconds. E.g.: 1s ; 1min <nowiki>;</nowiki> 3h ; …NB: if you do not specify a suffix, the duration is interpreted as seconds. E.g.: 60 will be interpreted at 60s, i.e.1 min.
 * A '''size''', i.e. a numerical value followed by one of those suffixes: PB for petabytes, TB for terabytes, GB for gigabytes, MB for megabytes, KB for kilobytes. No suffix is needed for bytes.
 * A '''percentage''': float value terminated by ‘%’. E.g.: 87.5%
 
@@ -363,45 +363,47 @@ Some blocks of configuration file are expected to be Boolean expressions on file
 
 The following properties can be used in Boolean expressions:
 
-* '''tree:''' entry is in the given filesystem tree. Shell-like wildcards are allowed.Example:tree == “/tmp/subdir/*/dir1” matches entry “/tmp/subdir/foo/dir1/dir2/foo” because “/tmp/subdir/foo/dir1/dir2/foo” is in the “/tmp/subdir/foo/dir1” tree, that matches “/tmp/subdir/*/dir1” expression.<br />
+* '''tree:''' entry is in the given filesystem tree. Shell-like wildcards are allowed. Example: <tt>tree == “/tmp/subdir/*/dir1”</tt> matches entry “/tmp/subdir/foo/dir1/dir2/foo” because “/tmp/subdir/foo/dir1/dir2/foo” is in the “/tmp/subdir/foo/dir1” tree, that matches “/tmp/subdir/*/dir1” expression.<br />
 A tree can be specified using an absolute path (recommanded) or a relative path (root path is the “fs_path” parameter in configuration).<br />
 The special wildcard “**” matches any count of directory levels:<br />
-E.g: tree == “**/.trash” matches any part of a filesystem under a “.trash” entry.
+E.g: <tt>tree == “**/.trash”</tt> matches any part of a filesystem under a “.trash” entry.
 
-* '''path:''' entry exactly matches the path. Shell-like wildcards are allowed.E.g: path == “/tmp/*/foo*” matches entry “/tmp/subdir/foo123”.<br />
+* '''path:''' entry exactly matches the path. Shell-like wildcards are allowed. E.g: <tt>path == “/tmp/*/foo*”</tt> matches entry “/tmp/subdir/foo123”.<br />
 A path can be absolute (recommanded) or relative (root is given by the “fs_path” parameter in configuration).<br />
 The special wildcard “**” matches any count of directory levels:<br />
 E.g: path == “**/.trash/**/file” matches any entry called “file” located somewhere under a “.trash” directory (at any depth).
 
-* '''name:''' entry name matches the given regexp.E.g: name == “*.log” matches entry “/tmp/dir/foo/abc.log”.
+* '''name:''' entry name matches the given regexp. E.g: <tt>name == “*.log”</tt> matches entry “/tmp/dir/foo/abc.log”.
 
-* '''type: '''entry has the given type ('''directory''', '''file''', '''symlink''',''' chr''',''' blk''',''' fifo '''or''' sock''').E.g: type == “symlink”.
+* '''type: '''entry has the given type ('''directory''', '''file''', '''symlink''',''' chr''',''' blk''',''' fifo '''or''' sock'''). E.g: <tt>type == “symlink”</tt>.
 
-* '''owner: '''entry has the given owner (owner name expected).E.g: owner == “root”.
+* '''owner: '''entry has the given owner (owner name expected). E.g: <tt>owner == “root”</tt>.
 
 * '''group: '''entry is owned by the given group (group name expected).
 
-* '''size: '''entry has the specified size. Value can be suffixed with KB, MB, GB…E.g: size >= 100MB matches file whose size equals 100x1024x1024 bytes or more.
+* '''size: '''entry has the specified size. Value can be suffixed with KB, MB, GB… E.g: <tt>size >= 100MB</tt> matches file whose size equals 100x1024x1024 bytes or more.
 
-* '''last_access: '''condition''' '''based on the last access time to a file (for reading or writing). This is the difference between current time and max(atime, mtime, ctime). Value can be suffixed by ‘sec’, ‘min’, ‘hour’, ‘day’, ‘week’…<nowiki>E.g: last_access < 1h matches files that have been read or written within the last hour.</nowiki>
+* '''last_access: '''condition''' '''based on the last access time to a file (for reading or writing). This is the difference between current time and max(atime, mtime, ctime). Value can be suffixed by ‘sec’, ‘min’, ‘hour’, ‘day’, ‘week’… E.g: <tt>last_access <nowiki><</nowiki> 1h</tt> matches files that have been read or written within the last hour.
 
-* '''last_mod: '''condition''' '''based on the last modification time to a file. This is the difference between current time and max(mtime, ctime).E.g: last_mod > 1d matches files that have not been modified for more than a day.
+* '''last_mod: '''condition''' '''based on the last modification time to a file. This is the difference between current time and max(mtime, ctime). E.g: <tt>last_mod > 1d</tt> matches files that have not been modified for more than a day.
 
-* '''creation: '''condition''' '''based on file creation time. With scanning mode, this value is an estimation based on the time when robinhood sees a file for the first time and ctime.E.g.: creation > 1h matches files created more than 1 hour ago.
+* '''creation: '''condition''' '''based on file creation time. With scanning mode, this value is an estimation based on the time when robinhood sees a file for the first time and ctime. E.g.: <tt>creation > 1h</tt> matches files created more than 1 hour ago.
 
-* '''last_archive '''(HSM and backup modes only): condition on the last time the file has been archived. The special value of 0 matches files that have never been archived.E.g. last_archive > 1d matches files that have been archived more than 1 day ago.
+* '''last_archive '''(HSM and backup modes only): condition on the last time the file has been archived. The special value of 0 matches files that have never been archived. E.g. <tt>last_archive > 1d</tt> matches files that have been archived more than 1 day ago.
 
-* '''last_restore '''<nowiki>(HSM mode only): condition on the last time the file has been restore from the backend storage. E.g. last_restore < 1d matches files that have been restored in the last 24 hours.</nowiki>
+* '''last_restore '''(HSM mode only): condition on the last time the file has been restore from the backend storage. E.g. <tt>last_restore <nowiki><</nowiki> 1d</tt> matches files that have been restored in the last 24 hours.
 
-* '''ost_index: '''condition on OSTs where a file is stored. A file can be striped on several OSTs, thus:“ost_index == ''N''” is true if at least one part of the file is stored in OST index #''N''.“ost_index != ''N''” is true if no part of the file is stored in OST index #''N''.<nowiki>(Note: < and > are not allowed for this criteria).</nowiki>
+* '''ost_index: '''condition on OSTs where a file is stored. A file can be striped on several OSTs. In this case:<br /> <tt>ost_index == ''N''</tt> is true if at least one part of the file is stored in OST index ''N''.<br /> <tt>ost_index != ''N''</tt> is true if no part of the file is stored in OST index ''N''.<br />
+<nowiki>(Note: < and > are not allowed for this criteria).</nowiki>
 
 * '''ost_pool: '''condition about the OST pool name where the file was created. Wildcarded expressions are allowed.E.g. ost_pool == “pool*”.
 
-* '''xattr.'''xxx: test the value of a user-defined extended attribute of the file.E.g: xattr.user.tag_no_purge == “1”
-** xattr values are interpreted as text string<nowiki>;</nowiki>
-** regular expressions can be used to match xattr values;<nowiki>E.g: xattr.user.foo == "abc.[1-5].*" matches file having xattr user.foo = "abc.2.xyz"</nowiki>
-** if an extended attribute is not set for a file, it matches empty string.Eg. xattr.user.foo == ""  xattr 'user.foo' is not defined
-* '''dircount '''(for directories only): the directory has the specified number of entries (except ‘.’ and ‘..’).E.g: dircount > 10000 matches directories with more that 10 thousand child entries.
+* '''xattr.'''xxx: test the value of a user-defined extended attribute of the file.<br />
+E.g: <tt>xattr.user.tag_no_purge == “1”</tt><br />
+** xattr values are interpreted as text string
+** regular expressions can be used to match xattr values. E.g: <tt>xattr.user.foo == "abc.[1-5].*"</tt> matches file having xattr user.foo = "abc.2.xyz"
+** if an extended attribute is not set for a file, it matches empty string. Eg. <tt>xattr.user.foo == ""</tt> is satisfied if xattr 'user.foo' is not defined.
+* '''dircount '''(for directories only): the directory has the specified number of entries (except ‘.’ and ‘..’). E.g: <tt>dircount > 10000</tt> matches directories with more that 10 thousand child entries.
 
 Example of condition:
 
@@ -410,7 +412,6 @@ Example of condition:
      or ( owner == “root” and last_access < 2d )
      or not tree == “/fs/dir”
  }
-
 
 '''Set definitions'''
 
@@ -1153,7 +1154,7 @@ Example of output:
 Displays all informations stored in database about an entry.<br />
 Example of output:
 <pre>
-id          : <nowiki>[0x200000400:0x16a94:0x0] </nowiki>
+id          :     <nowiki>[0x200000400:0x16a94:0x0] </nowiki>
 parent_id   :     <nowiki>[0x200000007:0x1:0x0] </nowiki>
 name        :     file.1 
 path updt   :     2013/10/30 10:25:30 
@@ -1193,278 +1194,169 @@ Note: if you need to list all entries of a given fileclass, use the ‘--dump-al
 '''User info report '''(--user-info option)
 
 This displays about the same statistics as ‘fs-info’ for each user (or only for the user given in parameter). <br />Example of output:
-
-user , type, count, spc_used, avg_size
-
-foo , dir, 75450, 306.10 MB, 4.15 KB
-
-foo , file, 116396, 11.14 TB, 100.34 MB
-
+<pre>
+user , type,  count,  spc_used,  avg_size
+foo  ,  dir,  75450, 306.10 MB,   4.15 KB
+foo  , file, 116396,  11.14 TB, 100.34 MB
 
 Total: 191846 entries, 12248033808384 bytes used (11.14 TB)
-
+</pre>
 
 '''Group info report '''(--group-info option)
 
-
 Same report as ‘user-info’, for groups.
-
 
 '''Info per user and group '''(--split-user-groups option, or briefly: -S)
 
-
-This option splits user stats by group.
-
-E.g. : rbh-report -u john -S 
-
-
-user , group, type, count, spc_used, avg_size
-
-'''john ''', grp'''1''', dir, 208, 106.49 KB, 0
-
-'''john ''', grp'''1''', file, 259781, 781.21 GB, 3.08 MB
-
-'''john ''', grp'''2''', dir, 125, 64.00 KB, 0
-
-'''john ''', grp'''2''', file, 34525, 4.26 GB, 123.46 KB
-
+This option splits user stats by group.<br />
+E.g. : <tt>rbh-report -u john -S</tt><br/>
+output:
+<pre>
+user , group, type,  count,  spc_used,  avg_size
+john ,  grp1,  dir,    208, 106.49 KB,         0
+john ,  grp1, file, 259781, 781.21 GB,   3.08 MB
+john ,  grp2,  dir,    125,  64.00 KB,         0
+john ,  grp2, file,  34525,   4.26 GB, 123.46 KB
+</pre>
 
 '''Top directories '''(--top-dirs option)
 
-
-This option displays directories with the highest number of child entries.
-
-Useful information is given for each of them: path, owner, number of entries, avg size of dir entries, last modification time.
-
-
+This option displays directories with the highest number of child entries.<br />
+Useful information is given for each of them: path, owner, number of entries, avg size of dir entries, last modification time.<br />
 Example of output:
-
-
-rank, path, dircount, avgsize, user, group, last_mod
-
-1, /lustre/90k, 89957, 0, john, pr01, 2012/03/21 21:50:14
-
-2, /lustre/foooo, 80939, 79.13 KB, tod, pr32, 2011/05/25 13:33:05
-
-3, /lustre/results, 73983, 197.49 KB, eddy, pr32, 2011/06/15 19:23:40
-
-4, /lustre/bar, 73524, 1.72 MB, charlie, pr87, 2012/09/15 19:36:17
-
-5, /lustre/log, 53693, 350.94 KB, lily, pr14, 2012/10/22 18:32:31
-
+rank,         path, dircount,   avgsize,    user, group, last_mod
+1,     /lustre/90k,    89957,         0,    john,  pr01, 2012/03/21 21:50:14
+2,   /lustre/foooo,    80939,  79.13 KB,     tod,  pr32, 2011/05/25 13:33:05
+3, /lustre/results,    73983, 197.49 KB,    eddy,  pr32, 2011/06/15 19:23:40
+4,     /lustre/bar,    73524,   1.72 MB, charlie,  pr87, 2012/09/15 19:36:17
+5,     /lustre/log,    53693, 350.94 KB,    lily,  pr14, 2012/10/22 18:32:31
 
 * By default, directories are sorted by entry count
 * ‘--by-avgsize’ option sorts dirs by average file size
 * ‘--reverse’ option reverses sort order (e.g. smallest first)
 * Use ‘--count-min ''N''’ option to only display directories with at least ''N'' entries.
 
-Example of use: find directories with plenty of small files
-
-(directories with at least 1000 entries, sorted by average file size, from the smaller avgsize to the bigger)
-
-rbh-report --topdirs --count-min=1000 --by-avgsize –-reverse
-
-
-rank, path, dircount, avgsize, user, group, last_mod
-
-1, /lustre/dir1, 1121, 6.01 KB, foo, gp1, 2012/04/29 18:20:34
-
-2, /lustre/dir2, 1543, 7.75 KB, foo, gp1, 2012/04/17 15:34:55
-
-3, /lustre/x, 1029, 12.88 KB, bar, gp2, 2011/02/16 01:22:57
-
-4, /lustre/y, 1019, 12.99 KB, bar, gp2, 2011/01/21 11:16:06
-
+Example of use: find directories with plenty of small files (directories with at least 1000 entries, sorted by average file size, from the smaller avgsize to the bigger):<br />
+<tt>rbh-report --topdirs --count-min=1000 --by-avgsize --reverse</tt><br />
+output:
+<pre>
+rank,      path, dircount,  avgsize, user, group, last_mod
+1, /lustre/dir1,     1121,  6.01 KB,  foo,   gp1, 2012/04/29 18:20:34
+2, /lustre/dir2,     1543,  7.75 KB,  foo,   gp1, 2012/04/17 15:34:55
+3,    /lustre/x,     1029, 12.88 KB,  bar,   gp2, 2011/02/16 01:22:57
+4,    /lustre/y,     1019, 12.99 KB,  bar,   gp2, 2011/01/21 11:16:06
 ...
+</pre>
 
 
 '''Top file size '''(--top-size option)
 
-
-This option displays a list of largest files, with useful information: path, size, last access time, last modification time, owner, stripe information.
-
-
+This option displays a list of largest files, with useful information: path, size, last access time, last modification time, owner, stripe information.<br />
 Example of output:
-
-
-rank, path, size, user, group, last_access, last_mod, purge class
-
-1, /tmp/file.big1, 512.00 GB, foo1, p01, 2012/10/14 17:41:38, 2011/05/25 14:22:41, BigFiles
-
-2, /tmp/file2.tar, 380.53 GB, foo2, p01, 2012/10/14 21:38:07, 2012/02/01 14:30:48, BigFiles
-
-3, /tmp/big.1, 379.92 GB, foo1, p02, 2012/10/14 20:24:20, 2012/05/17 17:40:57, BigFiles
-
+<pre>
+rank,           path,      size, user, group,         last_access,            last_mod, purge class
+   1, /tmp/file.big1, 512.00 GB, foo1,   p01, 2012/10/14 17:41:38, 2011/05/25 14:22:41, BigFiles
+   2, /tmp/file2.tar, 380.53 GB, foo2,   p01, 2012/10/14 21:38:07, 2012/02/01 14:30:48, BigFiles
+   3,     /tmp/big.1, 379.92 GB, foo1,   p02, 2012/10/14 20:24:20, 2012/05/17 17:40:57, BigFiles
 ...
-
+</pre>
 
 '''Top disk space consumers '''(--top-users option)
 
-
 Display users who consume the larger disk space.
-
-
-rank, user , spc_used, count, avg_size
-
-1, usr0021 , 11.14 TB, 116396, 100.34 MB
-
-2, usr3562 , 5.54 TB, 575, 9.86 GB
-
-3, usr2189 , 5.52 TB, 9888, 585.50 MB
-
+<pre>
+rank, user    , spc_used,  count,  avg_size
+   1, usr0021 , 11.14 TB, 116396, 100.34 MB
+   2, usr3562 ,  5.54 TB,    575,   9.86 GB
+   3, usr2189 ,  5.52 TB,   9888, 585.50 MB
 ...
-
+</pre>
 
 Useful options:
-
 * ‘--by-count’ option sorts users by entry count
 * ‘--by-avgsize’ option sorts users by average file size
 * ‘--reverse’ option reverses sort order (e.g. smallest first)
 * Use ‘--count-min ''N''’ option to only display users with at least ''N'' entries.
 * ‘--by-size-ratio’ option makes it possible to sort users using the percentage of files in the given range.
 
-<nowiki>Example of use: find users with the highest percentage of files < 32MB</nowiki>
-
-(<nowiki>users sorted by file percentage in the range [0-32M[, with at least 1000 entries)</nowiki>
-
-rbh-report --topusers --by-szratio=0..31M --count-min=1000
-
-
-rank, user , spc_used, count, avg_size, ... , ratio(0..31M)
-
-1, foo1 , 1.23 GB, 2915, 440.57 KB, ... , 100.00%
-
-2, bar2 , 1.60 MB, 3876, 42.50 KB, ... , 100.00%
-
-3, foo2 , 511.36 MB, 11298, 47.79 KB, ... , 99.95%
-
-4, bar3 , 40.06 GB, 5247, 39.35 MB, ... , 99.77%
-
-5, usr202, 8.72 GB, 58152, 5.10 MB, ... , 99.75%
-
+<nowiki>Example of use: find users with the highest percentage of files < 32MB</nowiki> (<nowiki>users sorted by file percentage in the range [0-32M[, with at least 1000 entries):</nowiki><br />
+<tt>rbh-report --topusers --by-szratio=0..31M --count-min=1000</tt>
+<pre>
+rank, user  ,  spc_used, count,  avg_size, ... , ratio(0..31M)
+   1, foo1  ,   1.23 GB,  2915, 440.57 KB, ... , 100.00%
+   2, bar2  ,   1.60 MB,  3876,  42.50 KB, ... , 100.00%
+   3, foo2  , 511.36 MB, 11298,  47.79 KB, ... , 99.95%
+   4, bar3  ,  40.06 GB,  5247,  39.35 MB, ... , 99.77%
+   5, usr202,   8.72 GB, 58152,   5.10 MB, ... , 99.75%
+</pre>
 
 '''Size profile '''(--size-profile option)
 
+This option can be used to display the file size profile in the filesystem (with with --fs-info), for a user (with --user-info), or a group (with --group-info).<br />
+<tt>rbh-report -u foo --szprof</tt>
+<pre>
+ user, type,  count, spc_used,  avg_size,  0, 1~31, 32~1K-, 1K~31K, 32K~1M-, 1M~31M, 32M~1G-, 1G~31G, 32G~1T-, +1T
+ foo , file, 116396, 11.14 TB, 100.34 MB, 56, 2536,  28661,  11054,   16286,  14443,   43291,     68, 1, 0
+</pre>
 
-This option can be used to display the file size profile in the filesystem (with with --fs-info), for a user (with --user-info), or a group (with --group-info).
-
-
-rbh-report -u foo --szprof
-
-user, type, count, spc_used, avg_size, '''0, 1~31, 32~1K-, 1K~31K, 32K~1M-, 1M~31M, 32M~1G-, 1G~31G, 32G~1T-, +1T'''
-
-foo , file, 116396, 11.14 TB, 100.34 MB, '''56, 2536, 28661, 11054, 16286, 14443, 43291, 68, 1, 0'''
-
-
-Note: such information is also available as chart via the robinhood’s web UI
-
+Note: such information is also available as a chart in robinhood web UI.
 
 '''robinhood activity '''(--activity option)
 
-
-This reports the last actions Robinhood did, and their status: last filesystem scan, last purge…
-
-
+This reports the last actions Robinhood did, and their status: last filesystem scan, last purge…<br />
+<pre>
 Filesystem scan activity:
-
-
 Current scan interval: 2.8d
 
-
 Previous filesystem scan:
-
 start: 2012/02/07 11:16:12
-
 duration: 2h 28min 50s
 
-
 Last filesystem scan:
-
 status: running
-
 start: 2012/02/08 15:00:26 (1h 13min 16s ago)
-
 last action: 2012/02/08 16:00:27 (1min 15s ago)
 
-
 Statistics:
-
 entries scanned: 3757494
-
 errors: 0
-
 timeouts: 0
-
-<nowiki>#</nowiki> threads: 1
-
+threads: 1
 average speed: 4177 entries/sec
-
 >>> current speed: 1985 entries/sec
 
-
 Changelog stats:
-
-
 Last read record id: 71812545
-
 Last record read time: 2012/02/08 16:00:14
-
 Last committed record id: 71812545
 
-Changelog stats:
-
-type total (diff) (rate)
-
-MARK: 135406 (+28) (0.03/sec)
-
-CREAT: 16911356 (+82) (0.09/sec)
-
-MKDIR: 629730
-
-HLINK: 128048
-
-SLINK: 601645 (+11) (0.01/sec)
-
-MKNOD: 0
-
-UNLNK: 11150277 (+47) (0.05/sec)
-
-RMDIR: 411672
-
-RNMFM: 1566093
-
-RNMTO: 1572679 (+26) (0.03/sec)
-
-OPEN: 0
-
-CLOSE: 0
-
-IOCTL: 0
-
-TRUNC: 0
-
-SATTR: 6674152 (+24) (0.03/sec)
-
-XATTR: 0
-
-HSM: 0
-
-MTIME: 8201315 (+193) (0.21/sec)
-
-CTIME: 0
-
-ATIME: 0
-
+Changelog records stats:
+type      total (diff) (rate)
+MARK:    135406  (+28) (0.03/sec)
+CREAT: 16911356  (+82) (0.09/sec)
+MKDIR:   629730
+HLINK:   128048
+SLINK:   601645  (+11) (0.01/sec)
+MKNOD:        0
+UNLNK: 11150277  (+47) (0.05/sec)
+RMDIR:   411672
+RNMFM:  1566093
+RNMTO:  1572679  (+26) (0.03/sec)
+OPEN:         0
+CLOSE:        0
+IOCTL:        0
+TRUNC:        0
+SATTR:  6674152  (+24) (0.03/sec)
+XATTR:        0
+HSM:          0
+MTIME:  8201315 (+193) (0.21/sec)
+CTIME:        0
+ATIME:        0
 
 Storage unit usage max: 55.33%
-
-
 Last purge: 2011/05/04 13:45:44
-
-Target: OST <nowiki>#16</nowiki>
-
+Target: OST #16
 Status: OK (83 files purged, 958MB)
-
 
 '''Dump commands''' (--dump, --dump-user, --dump-group, --dump-ost)
 
