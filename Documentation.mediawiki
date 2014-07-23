@@ -1,6 +1,3 @@
-= Doc home =
+= Online documentation =
 
-* [http://sourceforge.net/projects/robinhood/files/robinhood/2.5.2/doc all pdf documentation]
-
-*'''online doc:'''<br />
-**[[tmpfs_admin_guide]] (full admin guide for tmpfs mode)
+*[[tmpfs_admin_guide]] (full admin guide for tmpfs mode)
