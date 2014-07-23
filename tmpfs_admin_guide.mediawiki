@@ -919,7 +919,7 @@ So far, changelog readers need to perform active polling to get new events from 
 
 The polling interval control the frequency for reading changelog records from the MDTs: <tt>polling_interval = 1s;</tt><br />
 
-You can also control the frequency of acknowledging chengelog records to Lustre (this reduces the number of filesystem calls), by specifying <tt>batch_ack_count</tt>. Zero indicates that changelog records are acknowledged once they have all been read and processed.<br />
+You can also control the frequency of acknowledging chengelog records to Lustre (this reduces the number of filesystem calls), by specifying '''batch_ack_count'''. Zero indicates that changelog records are acknowledged once they have all been read and processed.<br />
 E.g: clear changelog every 500 records<br />
 <tt>batch_ack_count <nowiki>=</nowiki> 500 <nowiki>;</nowiki></tt>
 
@@ -929,7 +929,7 @@ A basic “ChangeLog” block looks like this:
         mdt_name <nowiki>=</nowiki> "MDT0000";
         reader_id <nowiki>=</nowiki> "cl1";
     }
-    <nowiki>#</nowiki> If you use DNE, define 1 block per MDT.
+    <nowiki>#</nowiki> With DNE, define 1 block per MDT.
     <nowiki>#</nowiki> Here is a 2nd MDT:
     MDT {
         mdt_name <nowiki>=</nowiki> "MDT0001";
@@ -937,69 +937,54 @@ A basic “ChangeLog” block looks like this:
     }
  }
 
-=== [new 2.5] Lustre Changelog batching (optimization) ===
+=== <nowiki>[</nowiki>new 2.5<nowiki>]</nowiki> Lustre Changelog batching (optimization) ===
 To speed up changelog processing, robinhood retains changelog records in memory a short time, to aggregate similar/redundant Changelog records on the same entry before updating its database (e.g. both MTIME and CLOSE events mean the file mtime and size may have changed and must be updated).You can configure this batching using the following parameters in the ‘Changelog’ block:
 
 * '''queue_max_size''' (integer): the maximum number of retained records. Default is 1000.
 * '''queue_max_age '''(duration): the maximum time a record is retained. Default is 5s.
 * '''queue_check_interval''' (duration): the period for checking records age (related to queue_max_age parameter). Default is 1s.
 
-=== [new 2.5] Reading Changelogs with Lustre DNE ===
+=== <nowiki>[</nowiki>new 2.5<nowiki>]</nowiki> Reading Changelogs with Lustre DNE ===
 For handling several Lustre MDTs (with DNE), there are 2 possible configurations:
 
-* 
-** You can run Changelog readers for all MDTs as a single Robinhood process. In this case, robinhood will have 1 changelog reader thread per MDT in the same Robinhood process. To do so, simply run Robinhood as usual (with no option, or with --readlog option).
-** You can run 1 changelog reader process per MDT, possibly distributed on different hosts. To do so, give the MDT index as an option to --readlog.Example:on host1, to read changelogs from the first MDT in config file (should be MDT0000):robinhood --readlog=0
+* You can run Changelog readers for all MDTs as a single Robinhood process. In this case, robinhood will have 1 changelog reader thread per MDT in the same Robinhood process. To do so, simply run Robinhood as usual (with no option, or with the <tt>--readlog</tt> option).
 
-on host2, to read changelogs from the second MDT (should be MDT0001):robinhood --readlog=1and so on…
+* You can run 1 changelog reader process per MDT, possibly distributed on different hosts. To do so, give the MDT index as an option to --readlog:<br />
+Example: on host1, to read changelogs from the first MDT in config file (should be MDT0000): <br />
+<tt>robinhood --readlog=0</tt><br />
+on host2, to read changelogs from the second MDT (should be MDT0001):<br />
+<tt>robinhood --readlog=1</tt><br />
+and so on…
 
-=== [new 2.5] Dealing with old Changelogs bugs ===
-In some past Lustre versions, there were a couple of lacks or defects in Changelog records.If your MDS runs an old version of Lustre, you can specify whether your MDS has the patches for the following bugs: LU-543, LU-1331.This can be specified using the following parameters in the ‘Changelog’ block:
+=== <nowiki>[</nowiki>new 2.5<nowiki>]</nowiki> Dealing with old Changelogs bugs ===
+In some past Lustre versions, there were a couple of lacks or defects in Changelog records. If your MDS runs an old version of Lustre, you can specify whether your MDS has the patches for the following bugs: LU-543 and LU-1331. This can be specified using the following parameters in the ‘Changelog’ block:
 
 * '''mds_has_lu543''' (boolean): enable if the MDS has the fix for LU-543. Disable if it has the bug.
 * '''mds_has_lu1331 '''(boolean): enable if the MDS has the fix for LU-1331. Disable if it has the bug.<br/> 
 
-
-If you don’t know, don’t specify those parameters. Robinhood will guess them by taking a look at record contents. In this case it will display such messages in the log:
-
-Detected LU-543.which means the bug is not present on your MDS.
-
+If you don’t know, don’t specify those parameters. Robinhood will guess them by taking a look at record contents. In this case it will display such messages in the log: <tt>LU-543 is fixed in this version of Lustre</tt> which means the bug is not present on your MDS.
 
 == Entry processor pipeline options ==
-When scanning a filesystem or reading changelogs, robinhood process incoming information using a pool of worker threads. The processing is based on a pipeline model, with 1 stage for each kind of operation (FS operation, DB operation ...).
-
-The behavior of this module is controlled by the ‘'''EntryProcessor'''’ block.
-
-
+When scanning a filesystem or reading changelogs, robinhood process incoming information using a pool of worker threads. The processing is based on a pipeline model, with 1 stage for each kind of operation (FS operation, DB operation ...).<br />
+The behavior of this module is controlled by the ‘'''EntryProcessor'''’ block.<br />
 '''<nowiki>[new 2.5]</nowiki>''' You have the choice between 2 strategies to maximize robinhood processing speed:
+* ''multi-threading'': perform multiple DB operations in parallel as independent transactions.
+* ''batching'': batch database operations (insert, update...) into a single transaction, which minimize the need for IOPS on the database backend. Batches are not executed in parallel.
 
-- ''multi-threading'': perform multiple DB operations in parallel as independent transactions.
+The following benchmark evaluated the DB performance for each strategy. This benchmark ran on a simple test-bed using basic SATA disk as DB storage for innodb.<br />
+''Database performance benchmark over ext3/SATA.'':<br />
+[[http://robinhood.sourceforge.net/images/bench_db.gif]]<br />
+In this configuration, batching looks more efficient than multi-threading whatever the thread count, so it has been made the defaut behavior for robinhood 2.5.
 
-- ''batching'': batch database operations (insert, update...) into a single transaction, which minimize the need for IOPS on the database backend. Batches are not executed in parallel.
-
-
-The following benchmark evaluated the DB performance for each strategy. This benchmark ran on a simple test-bed using basic SATA disk as DB storage for innodb.
-
-The results show that batching is more efficient than multi-threading whatever the thread count, so it has been made the defaut behavior for robinhood 2.5.
-
-
-You can control batches size using this parameter:
-
-
+You can control batch size using this parameter:
 * '''<nowiki>[new 2.5] max_batch_size </nowiki>'''(positive integer): by default,''' '''the''' '''entry processor tries to batch similar database operations to speed them. This can be controlled by the max_batch_size parameter. The default max batch size is 1000.<br/> 
 
-
-If your DB storage backend is efficient enough (high IOPS) you may want to give a try to the other strategy. To switch from ''batching ''strategy to ''multi-threading, ''set '''max_batch_size = 1'''.This will automatically disable batching and enables multi-threading for DB operations. Consider increasing '''nb_threads''' parameter in this case (see below).
-
+However, if your DB storage backend is efficient enough (high IOPS) you may want to give a try to the other strategy. To switch from ''batching ''strategy to ''multi-threading, ''set '''max_batch_size = 1'''.This will automatically disable batching and enables multi-threading for DB operations. Consider increasing '''nb_threads''' parameter in this case (see below).
 
 You can control the number of worker thread for the pipeline using the following parameter:
-
-
 * '''nb_threads''' (integer): total number of threads for performing pipeline tasks.Default is 4. Consider increasing it if you disable ''batching''.
 
 You can also precisely control the max number of threads that work for each pipeline step, using those parameters:
-
-
 * '''STAGE_GET_FID_threads_max&nbsp;'''(integer): when scanning a filesystem, this indicates the maximum number of threads that can perform a llapi_path2fid operation simultaneously.
 * '''STAGE_GET_INFO_DB_threads_max&nbsp;'''(integer): this limits the number of threads that simultaneously check if an entry already exists in database.
 * '''STAGE_GET_INFO_FS_threads_max&nbsp;'''(integer): this limits the number of threads that simultaneously retrieve information from filesystem (getstripe…).
@@ -1007,83 +992,49 @@ You can also precisely control the max number of threads that work for each pipe
 * '''STAGE_PRE_APPLY_threads_max''' (integer): this step is only filtering entries before the DB_APPLY step. No reason to limit it.
 * '''STAGE_DB_APPLY_threads_max&nbsp;'''(integer): this limits the number of threads that simultaneously insert/upate entries in the database.
 
-E.g.: for limiting the number of simultaneous database operations:
-
-STAGE_DB_APPLY_threads_max <nowiki>=</nowiki> 4;
-
+E.g.: for limiting the number of simultaneous database operations:<br />
+<tt>STAGE_DB_APPLY_threads_max <nowiki>=</nowiki> 4;</tt>
 
 Other parameters:
-
-
 * '''max_pending_operations''' (integer): this parameter limits the number of pending operations in the pipeline, so this prevents from using too much memory. When the number of queued entries reaches this value, the scanning process is slowed-down to keep the pending operation count below this value. <br/> 
-
 
 '''Alerts'''
 
-
-One''' '''of the tasks''' '''of the Entry Processor is to check alert rules and raise alerts. For defining an alert, simply write an ‘'''Alert'''’ sub-block with a Boolean expression that describes the condition for raising an alert (see section 3.1 for more details about writing Boolean expressions on file attributes).
+One of the tasks of the Entry Processor is to check alert rules and raise alerts. For defining an alert, simply write an ‘'''Alert'''’ sub-block with a Boolean expression that describes the condition for raising an alert (see section 3.1 for more details about writing Boolean expressions on file attributes).
 
 Alerts can be named, to easily identify/distinguish them in alert summaries.
 
-
 E.g.: raise an alert if a directory contains more that 10 thousand entries:
 
-
-Alert'''Large_flat_directory'''
-
-{
-
-type <nowiki>==</nowiki> directory
-
-and
-
-dircount > 10000
-
-andlast_mod <nowiki><</nowiki> 2h
-
-}
-
+ Alert '''Large_flat_directory''' {
+    type <nowiki>==</nowiki> directory
+    and dircount > 10000
+    and last_mod <nowiki><</nowiki> 2h
+ }
 
 Another example: raise an alert if a file is larger that 100GB (except for user ‘foo’):
 
+ Alert'''Big_File''' {
+    type <nowiki>==</nowiki> file
+    and size > 100GB
+    and owner != ‘foo’
+    and last_mod <nowiki><</nowiki> 2h
+ }
 
-Alert'''Big_File'''
-
-{
-
-type <nowiki>==</nowiki> file
-
-and
-
-size > 100GB
-
- and
-
-owner != ‘foo’andlast_mod <nowiki><</nowiki> 2h
-
-}
-
-
-Tip: alert rules are matched at every scan. If you don’t want to be alerted about a given file at each scan, it is advised to specify a condition on last_mod, so you will only be alerted for recently modified entries.
-
+'''Tip:''' alert rules are matched at every scan. If you don’t want to be alerted about a given file at each scan, it is advised to specify a condition on last_mod, so you will only be alerted for recently modified entries.
 
 '''FileClass matching'''
-
 
 By default, entry fileclass are matched immediately when entries are discovered (basically at scan time). This make it possible for the reporting command to display the fileclass information.
 
 If the filesystem is overloaded, this can be disabled using the ‘'''match_classes'''’ parameter in the ‘'''EntryProcessor'''’ block. In this case, entry fileclasses will only be matched when applying policies.
-
-match_classes <nowiki>=</nowiki> FALSE;
-
+<tt>match_classes <nowiki>=</nowiki> FALSE;</tt>
 
 '''Detecting “fake” mtime'''
 
-
 You may have robinhood policies based on file modification time. If users change their file modification times using ‘touch’ command, ‘utime’ call, or copying files using ‘rsync’ or ‘cp&nbsp;–p’, it may result in unexpected policy decisions (like purging recently modified files because the user set a mtime in the past).
 
-To avoid such situation, enable the ‘'''detect_fake_mtime'''’ parameter in the ‘'''EntryProcessor'''’ block:detect_fake_mtime <nowiki>=</nowiki> TRUE;
-
+To avoid such situation, enable the ‘'''detect_fake_mtime'''’ parameter in the ‘'''EntryProcessor'''’ block: <tt>detect_fake_mtime <nowiki>=</nowiki> TRUE;</tt>
 
 Note: robinhood traces the fake mtime it detects with ‘debug’ trace level.
 
@@ -1092,7 +1043,6 @@ Note: robinhood traces the fake mtime it detects with ‘debug’ trace level.
 The content of Robinhood’s database can be very useful for building detailed reports about filesystem content. For example, you can know how many entries of each type (directory, file, symlink…) exist in the filesystem, the min/max/average size of files, the min/max/average count of entries in directories, the space used by a given user, etc…
 
 All those statistics can easily be retrieved using Robinhood reporting tool: '''rbh-report'''.
-
 
 == Command line ==
 Legend:
