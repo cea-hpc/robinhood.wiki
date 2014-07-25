@@ -82,10 +82,7 @@ Start the database engine:<br />
 To easily create robinhood database, you can use <tt>rbh-config</tt> script. Run this script on the database host to check your system configuration and perform database creation steps:
 
 <pre>
-<nowiki>#</nowiki> check database requirements:
-rbh-config precheck_db
-
-<nowiki>#</nowiki> create the database:
+<nowiki>#</nowiki> check database requirements and create it:
 rbh-config create_db
 </pre>
 
