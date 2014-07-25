@@ -490,8 +490,8 @@ Note 2: if you do not want to have a daemon on your system, you can perform reso
 <tt>robinhood --purge --once</tt><br />
 It will check the disk usage: it will exit immediately if disk usage does not exceed the high threshold; else, it will purge entries.
 
-'''Only check thresholds/triggers without purging data:'''
-if robinhood is started with the '''--check-thresholds''' option instead of '''--purge''', it will only check for trigger conditions without purging data. 
+'''Checking thresholds/triggers without purging data:'''<br />
+if robinhood is started with the '''--check-thresholds''' option instead of '''--purge''', it only checks for trigger conditions without purging data. 
 
 == Purge parameters ==
 You can add a "Purge_parameters" block to the configuration file, to have a better control on purges:
@@ -512,7 +512,7 @@ Purge_Parameters {
 Robinhood makes it possible to apply different purge policies to files, depending on their properties (path, posix attributes, ...). This can be done by defining file classes that will be addressed in policies.
 
 In this section of the tutorial, we will define 3 classes and apply different policies to them:
-* We don''t want <tt>*.log</tt> files that belong to ''root'' to be purged;
+* We don't want <tt>*.log</tt> files of user ''root'' to be purged;
 * We want to keep files from directory <tt>/tmp/A</tt> to be kept longer on disk than files from other directories.
 
 First, we need to define those file classes, in a '''filesets''' section of the configuration file. We associate a custom name to each FileClass, and specify the definition of the class:
