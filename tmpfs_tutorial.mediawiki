@@ -459,6 +459,7 @@ Purge_policies {
        condition { last_access > 1h }
     }
 }
+</pre>
 
 * ''default'' policy is a special policy that applies to files that are not in a file class.
 
