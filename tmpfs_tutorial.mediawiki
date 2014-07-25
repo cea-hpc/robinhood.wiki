@@ -251,7 +251,7 @@ Notes:
 
 * Filesystem content summary: -i option
 
-<t>'''rbh-report -i'''</tt>
+<tt>'''rbh-report -i'''</tt>
 <pre>
 type    ,    count,   volume, avg_size
 dir     ,  1780074,  8.02 GB,  4.72 KB
@@ -274,25 +274,25 @@ ImportantFiles ,   426427, 60.75 TB, 60.86 TB, 16.00 MB,   7.84 GB, 149.66 MB
 </pre>
 
 * <nowiki>[new 2.5] entry information: -e option</nowiki><br/>
-<tt>'''rbh-report -e /mnt/lustre/dir1/file.1 '''</tt><br/> 
 
+<tt>'''rbh-report -e /mnt/lustre/dir1/file.1'''</tt>
 <pre>
-id          :     <nowiki>[0x200000400:0x16a94:0x0] </nowiki>
-parent_id   :     <nowiki>[0x200000007:0x1:0x0] </nowiki>
-name        :     file.1 
-path updt   :     2013/10/30 10:25:30 
-path 	    : 	  /mnt/lustre/dir1/file.1 
-depth       :     0 
-user        :     root 
-group       :     root 
-size        :     1.42 MB 
+id          :     <nowiki>[0x200000400:0x16a94:0x0]</nowiki>
+parent_id   :     <nowiki>[0x200000007:0x1:0x0]</nowiki>
+name        :     file.1
+path updt   :     2013/10/30 10:25:30
+path 	    : 	  /mnt/lustre/dir1/file.1
+depth       :     0
+user        :     root
+group       :     root
+size        :     1.42 MB
 spc_used    :     1.42 MB
-creation    :     2013/10/30 10:07:17 
-last_access :     2013/10/30 10:15:28 
+creation    :     2013/10/30 10:07:17
+last_access :     2013/10/30 10:15:28
 last_mod    :     2013/10/30 10:10:52
-type        :     file 
-mode        :     rw-r--r-- 
-nlink       :     1 
+type        :     file
+mode        :     rw-r--r--
+nlink       :     1
 md updt     :     2013/10/30 10:25:30
 stripe_cnt, stripe_size, pool:  2, 1.00 MB,
 stripes     :     ost#1: 30515, ost#0: 30520
