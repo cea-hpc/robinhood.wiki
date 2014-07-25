@@ -311,9 +311,10 @@ Example:
 == rbh-du ==
 ''du'' clone using robinhood database.It provides extra features like filtering on a given user, group or type…Example:
 
-<tt>rbh-du -H -u foo /tmp</tt><br />
-<tt>45.0G /tmp</tt>
-
+<pre>
+> rbh-du -H -u foo /tmp
+45.0G /tmp
+</pre>
 
 = Scan options and alerts =
 In the first example, we have used Robinhood as a ''one-shot'' command. It can also be used as a daemon that will periodically scan the filesystem for updating its database. You can also configure alerts when entries in the filesystem match a condition you specified.
@@ -371,429 +372,254 @@ Those alerts are written to the '''alert_file''' specified in Log section. They 
 
 You can batch alert e-mails as a single summary (instead of sending 1 mail per file). This is driven by the '''batch_alert_max''' parameter of Log section (0=no batch limit, 1=no batching).
 
-Now, let's run Robinhood as a daemon. Use the '''--detach''' option to start it in background and detach it from your terminal: <tt>robinhood --scan --detach</tt>
+Now, let's run Robinhood as a daemon. Use the '''--detach''' (or -d) option to start it in background and detach it from the console:<br />
+<tt>robinhood --scan -d</tt>
 
 = Resource monitoring and purges =
-One of the main purposes of robinhood is to monitor disk space usage and trigger purges when disk space runs low.
+One of the main purposes of robinhood is to monitor disk space usage and trigger purges when free disk space is too low.
 
 Purge triggering is based on high/low thresholds and files removal is based on a LRU list: when the used space reaches a high threshold, Robinhood will build a list of least recently accessed files (from its database) and purge them until the disk space is back to the low threshold.
 
 == Defining purge triggers ==
-First of all, let's specify thresholds for triggering purge.This can be done on several criteria:
-
+First of all, let's specify thresholds for triggering purge.<br />
+This can be done on several criteria:
 * Global filesystem usage
 * OST usage (for Lustre filesystems)
 * User or group usage (quota-like purge)
 * Periodic purge (whatever the filesystem usage is)
 
 Write the following block to configuration file for triggering purge on global filesystem usage:
-
-
-Purge_Trigger
-
-{
-
-trigger_on <nowiki>=</nowiki> global_usage <nowiki>;</nowiki>
-
-high_threshold_pct <nowiki>=</nowiki> 90% <nowiki>;</nowiki>
-
-low_threshold_pct <nowiki>=</nowiki> 85% <nowiki>;</nowiki>
-
-check_interval <nowiki>=</nowiki> 5min <nowiki>;</nowiki>
-
+<pre>
+Purge_Trigger {
+    trigger_on <nowiki>=</nowiki> global_usage <nowiki>;</nowiki>
+    high_threshold_pct <nowiki>=</nowiki> 90% <nowiki>;</nowiki>
+    low_threshold_pct <nowiki>=</nowiki> 85% <nowiki>;</nowiki>
+    check_interval <nowiki>=</nowiki> 5min <nowiki>;</nowiki>
 }
+</pre>
 
+* '''trigger_on''' specifies the type of trigger.
+* '''high_threshold_pct''' indicates the disk usage that must be reached for starting purge.
+* '''low_threshold_pct''' indicates the disk usage that must be reached for stopping purge.
+* '''check_interval''' is the interval for checking disk usage.
 
-''trigger_on'' specifies the type of trigger.
-
-''high_threshold_pct'' indicates the disk usage that must be reached for starting purge.
-
-''low_threshold_pct'' indicates the disk usage that must be reached for stopping purge.
-
-''check_interval'' is the interval for checking disk usage.
-
-
-We can also do the same for users, by specifying a kind of <tt>quota</tt>:
-
-
-Purge_Trigger
-
-{
-
-trigger_on <nowiki>=</nowiki> user_usage <nowiki>;</nowiki>
-
-high_threshold_vol <nowiki>=</nowiki> 10GB <nowiki>;</nowiki>
-
-low_threshold_vol <nowiki>=</nowiki> 9GB <nowiki>;</nowiki>
-
-check_interval <nowiki>=</nowiki> 12h <nowiki>;</nowiki>
-
+We can also do the same for users, by specifying a kind of "quota":
+<pre>
+Purge_Trigger {
+    trigger_on <nowiki>=</nowiki> user_usage <nowiki>;</nowiki>
+    high_threshold_vol <nowiki>=</nowiki> 10GB <nowiki>;</nowiki>
+    low_threshold_vol <nowiki>=</nowiki> 9GB <nowiki>;</nowiki>
+    check_interval <nowiki>=</nowiki> 12h <nowiki>;</nowiki>
 }
-
+</pre>
 
 Every 12h, the daemon will check the space used by users. If a user uses more than 10GB, his files will be purged from the least recently accessed until the space he uses decrease to 9GB.
 
-
-You can also specify quotas on inode count using ''high_threshokld_cnt'' and ''low_threshold_cnt'':
-
-Purge_Trigger
-
-{
-
-trigger_on <nowiki>=</nowiki> user_usage <nowiki>;</nowiki>
-
-high_threshold_cnt <nowiki>=</nowiki> 1M <nowiki>;</nowiki> <nowiki>#</nowiki> i.e: user inode usage > 1 million
-
-low_threshold_cnt <nowiki>=</nowiki> 900k <nowiki>;</nowiki>
-
-check_interval <nowiki>=</nowiki> 1h <nowiki>;</nowiki>}
-
+You can also specify quotas on inode count using '''high_threshokld_cnt''' and '''low_threshold_cnt''':
+<pre>
+Purge_Trigger {
+    trigger_on <nowiki>=</nowiki> user_usage <nowiki>;</nowiki>
+    high_threshold_cnt <nowiki>=</nowiki> 1M <nowiki>;</nowiki> <nowiki>#</nowiki> i.e: user inode usage > 1 million
+    low_threshold_cnt <nowiki>=</nowiki> 900k <nowiki>;</nowiki>
+    check_interval <nowiki>=</nowiki> 1h <nowiki>;</nowiki>
+}
+</pre>
 
 A list of users (separated by coma) can also be specified for quotas (wildcards are allowed), e.g:
-
-
+<pre>
 Purge_Trigger {
-
-trigger_on <nowiki>=</nowiki> user_usage(foo,charlie,project*) <nowiki>;</nowiki>
-
-…
-
+    trigger_on <nowiki>=</nowiki> user_usage(foo,charlie,project*) <nowiki>;</nowiki>
+    ...
 }
-
+</pre>
 
 Periodic trigger periodically purge all entries that match purge policies (no threshold is expected in this case): 
-
+<pre>
 Purge_Trigger {
-
-trigger_on <nowiki>=</nowiki> periodic;
-
-check_interval <nowiki>=</nowiki> 12h;
-
+    trigger_on <nowiki>=</nowiki> periodic;
+    check_interval <nowiki>=</nowiki> 12h;
 }
+</pre>
 
+To receive a mail notification each time a high threshold (or quota) is reached, add this parameter to a trigger:<br />
+<tt>alert_high <nowiki>=</nowiki> true <nowiki>;</nowiki></tt>
 
-To receive a mail notification each time a high threshold (or quota) is reached, add this parameter to a trigger:
-
-alert_high <nowiki>=</nowiki> true <nowiki>;</nowiki>
-
-
-By default, robinhood raises an alert if it can''t purge enough data to reach the low threshold.
-
-You can disable those alerts by adding this in a trigger definition:
-
-alert_low <nowiki>=</nowiki> false <nowiki>;</nowiki>
-
+By default, robinhood raises an alert if it can't purge enough data to reach the low threshold. <br />
+You can disable those alerts by adding this in a trigger definition: <br />
+<tt>alert_low <nowiki>=</nowiki> false <nowiki>;</nowiki></tt>
 
 == Minimal purge policy ==
 Robinhood makes it possible to define different purge policies for several file classes.
 
-In this example, we will only define a single purge policy for all files.
-
+In this example, we will only define a single purge policy for all files.<br />
 This can be done in a ''Purge_Policies'' section of config file:
-
-
+<pre>
 Purge_policies {
-
-Policy default{
-
-Condition {last_access > 1h }
-
+    policy default{
+       condition { last_access > 1h }
+    }
 }
 
-}
+* ''default'' policy is a special policy that applies to files that are not in a file class.
 
-
-''default'' policy is a special policy that applies to files that are not in a file class.
-
-In a policy, you must specify a condition for allowing entries to be purged. In this example, we don''t want recently accessed entries (read or written within the last hour) to be purged.
-
+In a policy, you must specify a condition for allowing entries to be purged. In this example, we don't want recently accessed entries (read or written within the last hour) to be purged.
 
 == Space monitoring and purges ==
 Robinhood is now able to monitor disk usage and purge entries when needed.
 
-Start the daemon with the ''--purge'' option. If your are not sure of your configuration, you can specify the ''--dry-run'' option, so it won''t really purge files.
-
-
-robinhood --purge --detach --dry-run
-
+Start the daemon with the '''--purge''' option. If your are not sure of your configuration, you can specify the '''--dry-run''' option, so it won't really purge files. <br />
+<tt>robinhood --purge --detach --dry-run</tt>
 
 You will get something like this in the log file:
-
-
+<pre>
 Main | Resource Monitor successfully initialized
-
 ResMonitor | Filesystem usage: 92.45% (786901 blocks) / high threshold: 90.00% (764426 blocks)
-
 ResMonitor | 34465 blocks (x512) must be purged on Filesystem (used=786901, target=734426, block size=4096)
-
 Purge | Building a purge list from last full FS Scan: 2009/07/17 13:49:06
-
 Purge | Starting purge on global filesystem
-
 ResMonitor | Global filesystem purge summary: 34465 blocks purged/34465 blocks needed in /tmp
-
-
+</pre>
 The list of purged files is written in the report file.
 
-
-Note 1: you can use the same daemon for performing scans periodically and monitoring resource, by combining options on command line.
-
-E.g.: robinhood --purge --scan --detach
-
+Note 1: you can use the same daemon for performing scans periodically and monitoring resource, by combining options on command line. <br />
+E.g.: <tt>robinhood --purge --scan -d</tt> <br />
 By default, if you start Robinhood with no parameter, it will run all configured actions.
 
-Note 2: if you do not want to have a daemon on your system, you can perform resource monitoring with a ''one-shot'' command that you can launch in cron, for example:
-
-robinhood --purge --once
-
+Note 2: if you do not want to have a daemon on your system, you can perform resource monitoring with a "one-shot" command that you can launch in cron, for example:<br />
+<tt>robinhood --purge --once</tt><br />
 It will check the disk usage: it will exit immediately if disk usage does not exceed the high threshold; else, it will purge entries.
 
-
-'''Only check thresholds/triggers''' '''without purging data:'''
-
-if robinhood is started with the ''--check-thresholds'' option instead of ''--purge'', it will only check for trigger conditions without purging data. 
-
+'''Only check thresholds/triggers without purging data:'''
+if robinhood is started with the '''--check-thresholds''' option instead of '''--purge''', it will only check for trigger conditions without purging data. 
 
 == Purge parameters ==
-You can add a <tt>Purge_parameters</tt> block to the configuration file, to have a better control on purges:
-
-
-Purge_Parameters
-
-{
-
-nb_threads_purge <nowiki>=</nowiki> 4;
-
-post_purge_df_latency <nowiki>=</nowiki> 1min;
-
-db_result_size_max <nowiki>=</nowiki> 10000;
-
-recheck_ignored_classes <nowiki>=</nowiki> true;
-
+You can add a "Purge_parameters" block to the configuration file, to have a better control on purges:
+<pre>
+Purge_Parameters {
+    nb_threads_purge <nowiki>=</nowiki> 4;
+    post_purge_df_latency <nowiki>=</nowiki> 1min;
+    db_result_size_max <nowiki>=</nowiki> 10000;
+    recheck_ignored_classes <nowiki>=</nowiki> true;
 }
+</pre>
 
-
-Purge actions are performed in parallel. You can specify the number of purge threads by setting the ''nb_threads_purge'' parameter.
-
-On filesystems where releasing data is asynchronous, the ''df'' command may take a few minutes before returning an up-to-date value after purging a lot of files. Thus, Robinhood must wait before checking disk usage again after a purge. This is driven by the ''post_purge_df_latency'' parameter.
-
-If purge policies application looks too slow, you can speed-up it by disabling ''recheck_ignored_classes''. This with result in not rechecking previously ignored entries when applying a policy. It is recommended re-enable it after you changed policy definitions.
+* Purge actions are performed in parallel. You can specify the number of purge threads by setting the '''nb_threads_purge''' parameter.
+* On filesystems where releasing data is asynchronous, the ''df'' command may take a few minutes before returning an up-to-date value after purging a lot of files. Thus, Robinhood must wait before checking disk usage again after a purge. This is driven by the '''post_purge_df_latency''' parameter.
+* If purge policies application looks too slow, you can speed-up it by disabling '''recheck_ignored_classes'''. This with result in not rechecking previously ignored entries when applying a policy. It is recommended enable it after you changed policy definitions.
 
 == Using file classes ==
-Robinhood makes it possible to apply different purge policies to files, depending on their properties (path, posix attributes, …). This can be done by defining file classes that will be addressed in policies.
-
+Robinhood makes it possible to apply different purge policies to files, depending on their properties (path, posix attributes, ...). This can be done by defining file classes that will be addressed in policies.
 
 In this section of the tutorial, we will define 3 classes and apply different policies to them:
-
 * We don''t want <tt>*.log</tt> files that belong to ''root'' to be purged;
-* We want to keep files from directory /tmp/A to be kept longer on disk than files from other directories.
+* We want to keep files from directory <tt>/tmp/A</tt> to be kept longer on disk than files from other directories.
 
-First, we need to define those file classes, in a ''filesets'' section of the configuration file.We associate a custom name to each FileClass, and specify the definition of the class:
+First, we need to define those file classes, in a '''filesets''' section of the configuration file. We associate a custom name to each FileClass, and specify the definition of the class:
+<pre>
+Filesets {
+    <nowiki>#</nowiki> log files owned by root
+    FileClass root_log_files {
+        definition { owner <nowiki>==</nowiki> root
+		     and name <nowiki>==</nowiki> <nowiki>"*.log"</nowiki>
+        }
+    }
 
-
-Filesets
-
-{
-
-<nowiki>#</nowiki> log files owned by root
-
-FileClass root_log_files
-
-{
-
-Definition {
-
-owner <nowiki>==</nowiki> root
-
-and
-
-name <nowiki>==</nowiki> <tt><nowiki>*.log</nowiki></tt>
-
+    <nowiki>#</nowiki> files in filesystem tree /fs/A
+    FileClass A_files {
+    	Definition { tree <nowiki>==</nowiki> <tt>/fs/A</tt> }
+    }
 }
-
-}
-
-
-<nowiki>#</nowiki> files in filesystem tree /fs/A
-
-FileClass A_files
-
-{
-
-Definition { tree <nowiki>==</nowiki> <tt>/fs/A</tt> }
-
-}
-
-
-}
-
+</pre>
 
 Then, those classes can be used in policies:
+* entries can be white-listed using an '''ignore_fileclass''' statement;
+* they can be targeted in a policy, using a '''target_fileclass''' directive.
 
-* entries can be white-listed using a ''ignore_fileclass'' statement;
-* they can be targeted in a policy, using a ''target_fileclass'' directive.
+<pre>
+Purge_Policies {
+    <nowiki>#</nowiki> whitelist log files of root
+    ignore_fileclass <nowiki>=</nowiki> root_log_file<nowiki>;</nowiki>
 
-Purge_Policies
+    <nowiki>#</nowiki> keep files in /fs/A at least 12h after their last access
+    policy purge_A_files {
+        target_fileclass <nowiki>=</nowiki> '''A_files'''<nowiki>;</nowiki>
+        condition {last_access > 12h}
+    }
 
-{
-
-<nowiki>#</nowiki> whitelist log files of ''root''
-
-ignore_fileclass <nowiki>=</nowiki> '''root_log_file'''<nowiki>;</nowiki>
-
-
-<nowiki>#</nowiki> keep files in /fs/A at least 12h after their last access
-
-Policy purge_A_files
-
-{
-
-target_fileclass <nowiki>=</nowiki> '''A_files'''<nowiki>;</nowiki>
-
-condition {last_access > 12h}
-
+    <nowiki>#</nowiki> The default policy applies to all other files
+    <nowiki>#</nowiki> (files not in /fs/A and that don''t own to root)
+    policy default {
+	condition {last_access > 1h}
+    }
 }
-
-
-<nowiki>#</nowiki> The default policy applies to all other files
-
-<nowiki>#</nowiki> (files not in /fs/A and that don''t own to root)
-
-Policy '''default'''
-
-{
-
-Condition {last_access > 1h }
-
-}
-
-}
-
+</pre>
 
 Notes:
-
 * a given FileClass cannot be targeted simultaneously in several purge policies;
 * policies are matched in the order they appear in configuration file. In particular, if 2 policy targets overlap, the first matching policy will be used;
-* If you modify a fileclass definition or target fileclasses of policies, you need to reset fileclass information in database. To do so, run this command:rbh-config reset_classes
-* For ignoring entries, you can directly specify a condition in the ''purge_policies'' section, using a ''ignore'' block:
-
-Purge_Policies
-
-{
-
-Ignore
-
-{
-
-owner <nowiki>==</nowiki> root
-
-and
-
-name <nowiki>==</nowiki> <tt><nowiki>*.log</nowiki></tt>
-
-}
-
-
-…
-
+* If you modify a fileclass definition or target fileclasses of policies, you need to reset fileclass information in database. To do so, run this command: <tt>rbh-config reset_classes</tt>
+* For ignoring entries, you can directly specify a condition in the '''purge_policies''' section, using a '''ignore''' block:
+<pre>
+Purge_Policies {
+     ignore { owner <nowiki>==</nowiki> root
+	      and
+	      name <nowiki>==</nowiki> <nowiki>"*.log"</nowiki>
+	    }
+...
+</pre>
 
 FileClasses can be defined as the union or the intersection of other FileClasses. To do so, use the special keywords <tt>union</tt>, <tt>inter</tt> and <tt>not</tt> in the fileclass definition:
-
-
-FileClass root_log_A
-
-{
-
-Definition {
-
-(root_log_files '''inter''' A_files)
-
-'''union '''('''not''' B_files)
-
+<pre>
+FileClass root_log_A {
+    definition { 
+        (root_log_files inter A_files)
+        union (not B_files)
+    }
 }
-
-}
-
+</pre>
 
 = Directory removal =
-Purge after purge, there will be more and more empty directories in the filesystem namespace. Robinhood provides a mechanism for removing directories that have been empty for a long time.
+Purge after purge, there will be more and more empty directories in the filesystem namespace. Robinhood provides a mechanism for removing directories that have been empty for a long time.<br />
+It is also possible to recursively remove entire parts of the filesystem (''rm -rf''), by specifying a condition on the top-level directory.
 
-It is also possible to recursively remove entire parts of the filesystem (<tt>rm -rf</tt>), by specifying a condition on the top-level directory.
+Directory removal is driven by a '''rmdir_policy''' section in the configuration file:
 
+* The condition for removing empty directories is given by the '''age_rm_empty_dirs''' parameter, that indicates the duration after which an empty directory is removed.
+* You can specify one or several '''ignore''' conditions for directories you never want to be removed.
+* Use ''recursive_rmdir'' sub-blocks to indicate what matching directories are to be removed recursively. /!\The whole directories content is removed without checking policies on their content (whitelist rules...).
+<pre>
+rmdir_policy {
+    <nowiki>#</nowiki> remove empty directories after 15 days
+    age_rm_empty_dirs <nowiki>=</nowiki> 15d;
 
-Directory removal is driven by a ''rmdir_policy'' section in the configuration file:
-
-* The condition for removing empty directories is given by the ''age_rm_empty_dirs'' parameter, that indicates the duration after which an empty directory is removed.
-* You can specify one or several ''ignore'' condition for directories you never want to be removed.
-* Use ''recursive_rmdir'' sub-blocks to indicate what matching directories are to be removed recursively. /!\The whole directories content is removed without checking policies on their content (whitelist rules…).
-
-rmdir_policy
-
-{
-
-<nowiki>#</nowiki> remove empty directories after 15 days
-
-age_rm_empty_dirs <nowiki>=</nowiki> 15d;
-
-
-<nowiki>#</nowiki> recursively remove <tt>.trash</tt> directories after 15 days
-
-recursive_rmdir
-
-{
-
-name <nowiki>==</nowiki> <tt>.trash</tt> and last_mod > 15d
-
+    <nowiki>#</nowiki> recursively remove ".trash" directories after 15 days
+    recursive_rmdir {
+        name <nowiki>==</nowiki> ".trash" and last_mod > 15d
+    }
+    <nowiki>#</nowiki> whitelist directories matching the following condition
+    ignore {
+        depth <nowiki><</nowiki> 2
+        or owner <nowiki>==</nowiki> foo
+        or tree <nowiki>==</nowiki> /fs/subdir/A
+    }
 }
-
-
-<nowiki>#</nowiki> whitelist directories matching the following condition
-
-ignore
-
-{
-
-depth <nowiki><</nowiki> 2
-
-or
-
-owner <nowiki>==</nowiki> ''foo''
-
-or
-
-tree <nowiki>==</nowiki> /fs/subdir/A
-
-}
-
-}
-
+</pre>
 
 You can specify advanced parameters by writing an ''rmdir_parameters'' block:
+<pre>
+rmdir_parameters {
+    <nowiki>#</nowiki> Interval for performing empty directory removal
+    runtime_interval <nowiki>=</nowiki> 12h <nowiki>;</nowiki>
 
+    <nowiki>#</nowiki> Number of threads for performing rmdir operations
+    nb_threads_rmdir <nowiki>=</nowiki> 4 <nowiki>;</nowiki>
+}
+</pre>
 
-rmdir_parameters
+In this section, you can also specify the period for checking empty directories ('''runtime_interval''' parameter).
 
-{
-
-<nowiki>#</nowiki> Interval for performing empty directory removal
-
-runtime_interval <nowiki>=</nowiki> 12h <nowiki>;</nowiki>
-
-
-<nowiki>#</nowiki> Number of threads for performing rmdir operations
-
-nb_threads_rmdir <nowiki>=</nowiki> 4 <nowiki>;</nowiki>
-
-} 
-
-
-In this section, you can also specify the period for checking empty directories (''runtime_interval'' parameter).
-
-
-For running empty directory removal, start robinhood with the ''--rmdir'' option:
-
-robinhood -f /etc/robinhood.d/test.conf -rmdir
-
+For running empty directory removal, start robinhood with the '''--rmdir''' option:<br />
+<tt>robinhood -f /etc/robinhood.d/test.conf --rmdir</tt>
 
 = Setting up web interface =
 Web interface is a new feature in Robinhood 2.3.2. It makes it possible for an administrator to visualize top disk space consumers (per user or per group), top inode consumers with fancy charts, details for each user. It also makes it possible to search for specific entries in the filesystem.
