@@ -311,120 +311,67 @@ Example:
 == rbh-du ==
 ''du'' clone using robinhood database.It provides extra features like filtering on a given user, group or type…Example:
 
-rbh-du -H -u foo /tmp
-
-45.0G /tmp
+<tt>rbh-du -H -u foo /tmp</tt><br />
+<tt>45.0G /tmp</tt>
 
 
 = Scan options and alerts =
 In the first example, we have used Robinhood as a ''one-shot'' command. It can also be used as a daemon that will periodically scan the filesystem for updating its database. You can also configure alerts when entries in the filesystem match a condition you specified.
 
-
-Let's configure Robinhood to scan the filesystem once a day.
+Let's configure Robinhood to scan the filesystem once a day.<br />
 
 Add a FS_Scan section to the config file:
+<pre>
+FS_Scan {
+    scan_interval <nowiki>=</nowiki> 1d <nowiki>;</nowiki>
+    nb_threads_scan <nowiki>=</nowiki> 2 <nowiki>;</nowiki>
 
-
-FS_Scan
-
-{
-
-scan_interval <nowiki>=</nowiki> 1d <nowiki>;</nowiki>
-
-nb_threads_scan <nowiki>=</nowiki> 2 <nowiki>;</nowiki>
-
-
-Ignore
-
-{
-
-<nowiki>#</nowiki> ignore ".snapshot" and ".snapdir" directories (don't scan them)
-
-type <nowiki>==</nowiki> directory
-
-and
-
-( name <nowiki>==</nowiki> ".snapdir" or name <nowiki>==</nowiki> ".snapshot" )
-
+    Ignore {
+        <nowiki>#</nowiki> ignore ".snapshot" and ".snapdir" directories (don't scan them)
+        type <nowiki>==</nowiki> directory
+        and
+        (name <nowiki>==</nowiki> ".snapdir" or name <nowiki>==</nowiki> ".snapshot")
+    }
+    Ignore {
+        <nowiki>#</nowiki> ignore the content of /tmp/dir1
+        tree <nowiki>==</nowiki> <tt>/tmp/dir1</tt>
+    }
 }
+</pre>
 
-
-Ignore
-
-{
-
-<nowiki>#</nowiki> ignore the content of /tmp/dir1
-
-tree <nowiki>==</nowiki> <tt>/tmp/dir1</tt>
-
-}
-
-}
-
-
-For a daily scan, we set scan_interval to 1 day (1d).
-
-
-Robinhood uses a parallel algorithm for scanning large filesystems efficiently. You can set the number of threads used for scanning using the nb_threads_scan parameter.
-
-
-You may need to ignore some parts of the filesystem (like .snapshot dirs etc…). For this, you can use a <tt>ignore</tt> sub-block, like in the example above, and specify complex Boolean expressions on file properties (refer to Robinhood admin guide for more details about available attributes).
-
+* For a daily scan, we set scan_interval to 1 day (1d).<br />
+* Robinhood uses a parallel algorithm for scanning large filesystems efficiently. You can set the number of threads used for scanning using the '''nb_threads_scan''' parameter.
+* You may need to ignore some parts of the filesystem (like special dirs etc...). For this, you can use an '''ignore''' sub-block, like in the example above, and specify sophisticated Boolean expressions on file properties (refer to Robinhood admin guide for more details about available attributes).
 
 To create alerts about filesystem entries, add an EntryProcessor section to configuration file:
+<pre>
+EntryProcessor {
+    Alert Large_Directory {
+        type <nowiki>==</nowiki> directory
+        and dircount > 10000
+        and last_mod <nowiki><</nowiki> 1d
+    }
 
-
-EntryProcessor
-
-{
-
-Alert '''Large_Directory'''
-
-{
-
-type <nowiki>==</nowiki> directory
-
-and
-
-dircount > 10000
-
-and last_mod <nowiki><</nowiki> 1d
-
+    <nowiki>#</nowiki> Raise alerts for large files
+    Alert Large_file {
+        type <nowiki>==</nowiki> file
+        and size > 100GB
+        and last_mod <nowiki><</nowiki> 1d
+    }
 }
-
-
-<nowiki>#</nowiki> Raise alerts for large files
-
-Alert '''Large_file'''
-
-{
-
-type <nowiki>==</nowiki> file
-
-and
-
-size > 100GB
-
-and last_mod <nowiki><</nowiki> 1d
-
-}
-
-}
-
+</pre>
 
 In this example, we want to raise alerts for directories with more that 10.000 entries and file larger than 100GB.
 
-Note that these rules are matched at each scan. If you don''t want to be alerted about a given file at every scan, it is advised to specify a condition on last_mod, so you will only be alerted for recently modified entries.
+Note that these rules are matched at each scan. If you don't want to be alerted about a given file at every scan, it is advised to specify a condition on last_mod, so you will only be alerted for recently modified entries.
 
+Alerts are named, so you can easily identify the issue in the alert title (in e-mail title).
 
-You can now specify a name for alerts, so you can easily identify the issue in the alert title (in e-mail title).
+Those alerts are written to the '''alert_file''' specified in Log section. They can also be sent by mail by specifying a mail address in the '''alert_mail''' parameter of Log section.
 
-Those alerts are written to the alert_file specified in Log section. They can also be sent by mail by specifying a mail address in the alert_mail parameter of Log section.
+You can batch alert e-mails as a single summary (instead of sending 1 mail per file). This is driven by the '''batch_alert_max''' parameter of Log section (0=no batch limit, 1=no batching).
 
-You can now batch alert e-mails as a single summary (instead of sending 1 mail per file). This is driven by the batch_alert_max parameter of Log section (0=no batch limit, 1=no batching).
-
-
-Now, let's run Robinhood as a daemon. Use the ''--detach'' option to start it in background and detach it from your terminal:robinhood --scan --detach
+Now, let's run Robinhood as a daemon. Use the '''--detach''' option to start it in background and detach it from your terminal: <tt>robinhood --scan --detach</tt>
 
 = Resource monitoring and purges =
 One of the main purposes of robinhood is to monitor disk space usage and trigger purges when disk space runs low.
