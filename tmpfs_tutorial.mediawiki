@@ -695,7 +695,7 @@ Filesets {
 == Use Lustre changelogs instead of scanning the filesystem with Lustre 2! ==
 With Lustre 2.x, file system scans are no longer required to update robinhood's database: it can collect events from Lustre using Lustre's ChangeLog mechanism. This avoids over-loading the filesystem with namespace scans!
 
-If filesystem MDS and MGS are on the same host, you can simply enable this feature by using <tt>rbh-config</tt> on this host (for other cases, see ''Robinhood admin guide''):
+If filesystem MDS and MGS are on the same host, you can simply enable this feature by using <tt>rbh-config</tt> on this host (for other cases, see [[tmpfs_admin_guide|Robinhood admin guide]]):
 <pre>
 rbh-config enable_chglogs
 </pre>
@@ -763,12 +763,20 @@ You can modify those parameters in /etc/my.cnf to speed-up database requests:<br
 
 <pre>
 innodb_file_per_table
-innodb_buffer_pool_size=16G # 50% to 90% of the physical memory
-innodb_thread_concurrency=32 # 2*nbr_cpu_cores
-innodb_max_dirty_pages_pct=15 # memory cache tuning
-max_connections=256 # robinhood is massively multithreaded: set enough connections for its threads, and its multiple instances
-connect_timeout=60  # increase this parameter if you get DB connection failures
-innodb_log_file_size=500M # This parameter appears to have a significant impact on performances: see this article to tune it appropriately: [http://www.mysqlperformanceblog.com/2008/11/21/how-to-calculate-a-good-innodb-log-file-size]
+# 50% to 90% of the physical memory
+innodb_buffer_pool_size=16G
+# 2*nbr_cpu_cores
+innodb_thread_concurrency=32
+# memory cache tuning
+innodb_max_dirty_pages_pct=15
+# robinhood is massively multithreaded: set enough connections for its threads, and its multiple instances
+max_connections=256
+# increase this parameter if you get DB connection failures
+connect_timeout=60
+# This parameter appears to have a significant impact on performances:
+# see the following article to tune it appropriately:
+# http://www.mysqlperformanceblog.com/2008/11/21/how-to-calculate-a-good-innodb-log-file-size
+innodb_log_file_size=500M
 </pre>
 
 To manage transactions efficiently, innodb needs a storage backend with high IOPS performances. You can monitor you disk stress by running <tt>sar -d</tt> on your DB storage device: if ''%util'' field is close to 100%, your database rate is limited by disk IOPS.In this case you have the choice between these 2 solutions, depending on how critical is your robinhood DB content:
