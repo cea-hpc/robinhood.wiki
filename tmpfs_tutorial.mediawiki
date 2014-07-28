@@ -525,9 +525,9 @@ Filesets {
         }
     }
 
-    <nowiki>#</nowiki> files in filesystem tree /fs/A
+    <nowiki>#</nowiki> files in filesystem tree "/fs/A"
     FileClass A_files {
-    	Definition { tree <nowiki>==</nowiki> <tt>/fs/A</tt> }
+    	Definition { tree <nowiki>==</nowiki> "/fs/A" }
     }
 }
 </pre>
@@ -543,12 +543,12 @@ Purge_Policies {
 
     <nowiki>#</nowiki> keep files in /fs/A at least 12h after their last access
     policy purge_A_files {
-        target_fileclass <nowiki>=</nowiki> '''A_files'''<nowiki>;</nowiki>
+        target_fileclass <nowiki>=</nowiki> A_files<nowiki>;</nowiki>
         condition {last_access > 12h}
     }
 
     <nowiki>#</nowiki> The default policy applies to all other files
-    <nowiki>#</nowiki> (files not in /fs/A and that don''t own to root)
+    <nowiki>#</nowiki> (files not in /fs/A and that don't own to root)
     policy default {
 	condition {last_access > 1h}
     }
@@ -562,7 +562,8 @@ Notes:
 * For ignoring entries, you can directly specify a condition in the '''purge_policies''' section, using a '''ignore''' block:
 <pre>
 Purge_Policies {
-     ignore { owner <nowiki>==</nowiki> root
+     ignore {
+              owner <nowiki>==</nowiki> root
 	      and
 	      name <nowiki>==</nowiki> <nowiki>"*.log"</nowiki>
 	    }
@@ -623,223 +624,120 @@ For running empty directory removal, start robinhood with the '''--rmdir''' opti
 <tt>robinhood -f /etc/robinhood.d/test.conf --rmdir</tt>
 
 = Setting up web interface =
-Web interface is a new feature in Robinhood 2.3.2. It makes it possible for an administrator to visualize top disk space consumers (per user or per group), top inode consumers with fancy charts, details for each user. It also makes it possible to search for specific entries in the filesystem.
+Web interface makes it possible for an administrator to visualize top disk space consumers (per user or per group), top inode consumers with fancy charts, details for each user. It also makes it possible to search for specific entries in the filesystem.
 
+[[http://robinhood.sourceforge.net/images/webui_overview.jpg]]
 
-
-{| style="border-spacing:0;"
-| style="border:none;padding-top:0cm;padding-bottom:0cm;padding-left:0.191cm;padding-right:0.191cm;"| [[Image:]]
-| style="border:none;padding-top:0cm;padding-bottom:0cm;padding-left:0.191cm;padding-right:0.191cm;"| [[Image:]]
-
-|}
 You can install it on any machine with a web server (not necessarily the robinhood or the database node). Of course, the web server must be able to contact the Robinhood database.
 
-
-Requirements: php/mysql support must be enabled in the web server configuration.The following packages must be installed on the web server: php, php-mysql, php-xml, php-pdo, php-gd
-
+Requirements: php/mysql support must be enabled in the web server configuration.<br />
+The following packages must be installed on the web server: <tt>php</tt>, <tt>php-mysql</tt>, <tt>php-xml</tt>, <tt>php-pdo</tt>, <tt>php-gd</tt>
 
 The following parameter must be set in httpd.conf:
-
+<pre>
 AllowOverride All
-
+</pre>
 
 Install robinhood interface:
-
-* install robinhood-webgui RPM on the web server (it will install php files into /var/www/html/robinhood)
-
+* install <tt>robinhood-webgui</tt> RPM on the web server (it will install php files into /var/www/html/robinhood)<br />
 or
-
 * untar the robinhood-webgui tarball in your web server root directory(e.g. /var/www/http)
 
-[[Image:]]Configuration:
-
-In a web browser, enter the robinhood URL: [http://yourserver/robinhood http://][http://yourserver/robinhood yourserver][http://yourserver/robinhood /robinhood]The first time you connect to this address, fill-in database parameters (host, login, password, …):
-
-
-Those parameters are saved in: /var/www/http/robinhood/app/config/database.xml
+'''Configuration:'''<br />
+In a web browser, enter the robinhood URL: <tt>http://yourserver/robinhood</tt><br />
+The first time you connect to this address, fill-in database parameters (host, login, password, ...).<br />
+Those parameters are saved in: <tt>/var/www/http/robinhood/app/config/database.xml</tt>
 
 That's done. You can enjoy statistics charts.
-
 
 = Robinhood on Lustre =
 Robinhood provides special features for Lustre filesystems:
 
-
 == Purge triggers on OST usage ==
-Robinhood can monitor OST usage independently, and trigger purges only for the files of a given OST when it exceeds a threshold.
-
-
+Robinhood can monitor OST usage independently, and trigger purges only for the files of a given OST when it exceeds a threshold.<br />
 E.g.:
-
-Purge_Trigger
-
-{
-
-trigger_on <nowiki>=</nowiki> OST_usage <nowiki>;</nowiki>
-
-high_threshold_pct <nowiki>=</nowiki> 85% <nowiki>;</nowiki>
-
-low_threshold_pct <nowiki>=</nowiki> 80% <nowiki>;</nowiki>
-
-check_interval <nowiki>=</nowiki> 5min <nowiki>;</nowiki>
-
+<pre>
+Purge_Trigger {
+    trigger_on <nowiki>=</nowiki> OST_usage <nowiki>;</nowiki>
+    high_threshold_pct <nowiki>=</nowiki> 85% <nowiki>;</nowiki>
+    low_threshold_pct <nowiki>=</nowiki> 80% <nowiki>;</nowiki>
+    check_interval <nowiki>=</nowiki> 5min <nowiki>;</nowiki>
 }
-
+</pre>
 
 == File classes and conditions on OST indexes ==
-On Lustre filesystem, you can specify policy conditions and fileclasses based on ost indexes.
-
-
+On Lustre filesystem, you can specify policy conditions and fileclasses based on ost indexes.<br />
 E.g.:
-
-Filesets
-
-{
-
-FileClass retired_ost
-
-{
-
-ost_index <nowiki>==</nowiki> 1 or ost_index <nowiki>==</nowiki> 4 or ost_index <nowiki>==</nowiki> 7
-
-and ost_index != 9
-
+<pre>
+Filesets {
+    FileClass retired_ost {
+        ost_index <nowiki>==</nowiki> 1 or ost_index <nowiki>==</nowiki> 4 or ost_index <nowiki>==</nowiki> 7
+        and ost_index != 9
+    }
 }
+</pre>
 
-}
-
-
-<tt>ost_index == ''N''</tt> is true if at least one part of the file is stored in OST index #''N''.
-
-<tt>ost_index != ''N''</tt> is true if no part of the file is stored in OST index #''N''.
-
-
-<nowiki>(Note: ''<'' and ''>'' comparators are not allowed for this condition).</nowiki>
-
+* <tt>ost_index == ''N''</tt> is true if at least one part of the file is stored in OST index ''N''.
+* <tt>ost_index != ''N''</tt> is true if no part of the file is stored in OST index ''N''.
+* <nowiki>Note: ''<'' and ''>'' comparators are not allowed for this condition.</nowiki>
 
 == File classes/conditions on OST pool names ==
-In Lustre 1.8 release and later, you can use OST pool names for specifying file classes.
-
-
+In Lustre 1.8 release and later, you can use OST pool names for specifying file classes.<br />
 E.g.:
-
-Filesets
-
-{
-
-FileClass da1x_storage
-
-{
-
-ost_pool <nowiki>==</nowiki> <tt>da1*</tt>
-
+<pre>
+Filesets {
+   FileClass da1x_storage {
+        ost_pool <nowiki>==</nowiki> "da1*"
+   }
 }
-
-}
-
+</pre>
 
 == Use Lustre changelogs instead of scanning the filesystem with Lustre 2! ==
 With Lustre 2.x, file system scans are no longer required to update robinhood's database: it can collect events from Lustre using Lustre's ChangeLog mechanism. This avoids over-loading the filesystem with namespace scans!
 
-
-If filesystem MDS and MGS are on the same host, you can simply enable this feature by running ''rbh-config'' on this host (for other cases, see ''Robinhood admin guide''):
-
-
+If filesystem MDS and MGS are on the same host, you can simply enable this feature by using <tt>rbh-config</tt> on this host (for other cases, see ''Robinhood admin guide''):
+<pre>
 rbh-config enable_chglogs
-
-
+</pre>
 Then, set related information into robinhood's configuration:
-
-
-ChangeLog
-
-{
-
-MDT
-
-{
-
-mdt_name <nowiki>=</nowiki> "MDT0000";
-
-reader_id <nowiki>=</nowiki> "cl1";
-
+<pre>
+ChangeLog {
+   MDT {
+        mdt_name <nowiki>=</nowiki> "MDT0000";
+        reader_id <nowiki>=</nowiki> "cl1";
+   }
 }
+</pre>
 
-}
+By default, on Lustre v2, robinhood performs event handling when it is started with no option (instead of scanning).<br />
+You can start a robinhood instance for reading events only, using the '''--readlog''' option.
 
-
-By default, on Lustre v2, robinhood performs event handling when it is started with no option (instead of scanning).
-
-You can start a robinhood instance for reading events only, using the ''--read-log'' option.
-
-
-robinhood also maintains changelog record stats. You can get them using ''rbh-report -a'':
-
+robinhood also maintains changelog record stats. You can get them by executing <tt>rbh-report -a</tt>:
+<pre>
 Changelog stats:
-
-
 Last read record id: 71812545
-
 Last record read time: 2012/02/08 16:00:14
-
 Last committed record id: 71812545
 
-Changelog stats:
-
-type total (diff) (rate)
-
-MARK: 135406 (+282) (0.38/sec)
-
-CREAT: 16911356 (+824) (0.91/sec)
-
-MKDIR: 629730
-
-HLINK: 128048
-
-SLINK: 601645 (+117) (0.12/sec)
-
-MKNOD: 0
-
-UNLNK: 11150277 (+472) (0.55/sec)
-
-RMDIR: 411672
-
-RNMFM: 1566093
-
-RNMTO: 1572679 (+268) (0.43/sec)
-
-OPEN: 0
-
-CLOSE: 0
-
-IOCTL: 0
-
-TRUNC: 0
-
-SATTR: 6674152 (+241) (0.40/sec)
-
-XATTR: 0
-
-HSM: 0
-
-MTIME: 8201315 (+1930) (2.21/sec)
-
-CTIME: 0
-
-ATIME: 0
-
+Changelog records stats:
+type      total (diff) (rate)
+MARK:    135406  (+28) (0.03/sec)
+CREAT: 16911356  (+82) (0.09/sec)
+MKDIR:   629730
+UNLNK: 11150277  (+47) (0.05/sec)
+RMDIR:   411672
+RENME:  1566093
+...
+</pre>
 
 == rbh-find ''-ost'' and '-pool' options ==
 ''rbh-find'' provides specific options for Lustre:
-
 * <nowiki>'-ost <idx>' filter entries in the specified OST</nowiki>
 * <nowiki>'-pool <pool_name>' filter entries in the given pool name</nowiki>
 
 Examples:
-
-rbh-find /lustre/project1 -u foo -size +32M -mtime +1h '''-ost 2''' -ls
-
-rbh-find /lustre/ '''-pool '''fastdisk -ls
+<tt>rbh-find /lustre/project1 -u foo -size +32M -mtime +1h '''-ost 2''' -ls</tt><br />
+<tt>rbh-find /lustre/ '''-pool '''fastdisk -ls</tt>
 
 = Optimizations and compatibility =
 == <nowiki>[new 2.5]</nowiki> Performance strategy for DB operations ==
@@ -860,41 +758,18 @@ However, if your DB storage backend is efficient enough (high IOPS) you may want
 * '''nb_threads''' (integer): total number of threads for performing pipeline tasks. Default is 4. Consider increasing it if you disable ''batching''.
 
 == Database tunings ==
-You can modify those parameters in /etc/my.cnf to speed-up database requests:(tuning innodb_buffer_pool_size is strongly recommended)
+You can modify those parameters in /etc/my.cnf to speed-up database requests:<br />
+(tuning innodb_buffer_pool_size is strongly recommended)
 
+<pre>
 innodb_file_per_table
-
-<nowiki>#</nowiki> 50% to 90% of the physical memory
-
-innodb_buffer_pool_size=16G
-
-
-<nowiki>#</nowiki> 2*nbr_cpu_cores
-
-innodb_thread_concurrency=32
-
-
-<nowiki>#</nowiki> memory cache tuning
-
-innodb_max_dirty_pages_pct=15
-
-
-<nowiki>#</nowiki> robinhood is massively multithreaded: set enough connections
-
-<nowiki>#</nowiki> for its threads, and its multiple instances
-
-max_connections=256
-
-
-<tt><nowiki># If you get DB connection failures, increase this parameter:</nowiki></tt>connect_timeout=60
-
-
-<nowiki># This parameter appears to have a significant impact on performances:</nowiki>
-
-<nowiki># see this article to tune it appropriately:</nowiki><nowiki>#</nowiki>[http://www.mysqlperformanceblog.com/ http://www.mysqlperformanceblog.com/][http://www.mysqlperformanceblog.com/2008/11/21/how-to-calculate-a-good-innodb-log-file-size 2008/11/21/how-to-calculate-a-good-innodb-log-file-size] 
-
-innodb_log_file_size=500M 
-
+innodb_buffer_pool_size=16G # 50% to 90% of the physical memory
+innodb_thread_concurrency=32 # 2*nbr_cpu_cores
+innodb_max_dirty_pages_pct=15 # memory cache tuning
+max_connections=256 # robinhood is massively multithreaded: set enough connections for its threads, and its multiple instances
+connect_timeout=60  # increase this parameter if you get DB connection failures
+innodb_log_file_size=500M # This parameter appears to have a significant impact on performances: see this article to tune it appropriately: [http://www.mysqlperformanceblog.com/2008/11/21/how-to-calculate-a-good-innodb-log-file-size]
+</pre>
 
 To manage transactions efficiently, innodb needs a storage backend with high IOPS performances. You can monitor you disk stress by running <tt>sar -d</tt> on your DB storage device: if ''%util'' field is close to 100%, your database rate is limited by disk IOPS.In this case you have the choice between these 2 solutions, depending on how critical is your robinhood DB content:
 
