@@ -782,33 +782,22 @@ innodb_log_file_size=500M
 To manage transactions efficiently, innodb needs a storage backend with high IOPS performances. You can monitor you disk stress by running <tt>sar -d</tt> on your DB storage device: if ''%util'' field is close to 100%, your database rate is limited by disk IOPS.In this case you have the choice between these 2 solutions, depending on how critical is your robinhood DB content:
 
 * Safe (needs specific hardware): put your DB on a SSD device, or use a write-back capable storage that is protected against power-failures. In this case, no DB operation can be lost.
-* Cheap (and unsafe): add this tuning to /etc/my.cnf:innodb_flush_log_at_trx_commit=2
+* Cheap (and unsafe): add this tuning to /etc/my.cnf: <tt>innodb_flush_log_at_trx_commit=2</tt>
 
 This results in flushing transactions to disk only every second, which dramatically reduce the required IO rate. The risk is to loose the last second of recorded information if the DB host crashes. This is affordable if you use to scan your filesystem (the missing information will be added to the database during the next scan). If you read Lustre changelogs, then you will need to scan your filesystem after a DB server failure.
 
-
-This little script is also very convenient to analyze your database performance and it often suggests relevant tunings:
-
+This little script is also very convenient to analyze your database performance and it often suggests relevant tunings:</br />
 [http://mysqltuner.pl/ http://mysqltuner.pl]
-
 
 == Optimize scanning vs reporting speed ==
 By default, robinhood is optimized for speeding up common accounting reports (by user, by
-
-group, …), but this can slow database operations during filesystem scans. If you only need
-
-specific reports, you can disable some parameters to make scan faster.
-
+group, ...), but this can slow database operations during filesystem scans. If you only need
+specific reports, you can disable some parameters to make scan faster.<br />
 For instance, if you only need usage reports by user, you had better disable ''group_acct''
-
-parameter; this will improve scan performance. In this case, reports on groups will still be
-
+dd parameter; this will improve scan performance. In this case, reports on groups will still be
 available, but their generation will be slower: if you request a ''group-info'' report and if
-
 ''group_acct'' is ''off'', the program will iterate through all the entries (complexity: O(n) with
-
 n=number of entries). If ''group_acct'' is ''on'', robinhood will directly access the data in its
-
 accounting table, which is quite instantaneous (complexity: O(1)).
 
 Performance example: with ''group_acct'' parameter activated, ''group-info'' report is generated in 0.01sec for 1M entries. If ''group_acct'' is disabled, the same report takes about 10sec.
@@ -817,41 +806,29 @@ Performance example: with ''group_acct'' parameter activated, ''group-info'' rep
 == SLES init depedencies ==
 On SLES systems, the default dependency for boot scheduling is on "mysql" service. However, in many cases, it should be too early for starting robinhood daemon, especially if the filesystem it manages is not yet mounted. In such case, you have to modify the following lines in scripts/robinhood.init.sles.in before you run ./configure:
 
+<pre>
 <nowiki>#</nowiki> Required-Start: <nowiki><required</nowiki> service>
-
+</pre>
 
 == Lustre troubles ==
 Several bugs or bad behaviours in Lustre can make your node crash or use a lot of memory when Robinhood is scanning or massively purging entries in the FileSystem. Here are some workarounds we had to apply on our system for making it stable:
 
+* If your system ''Oops'' in statahead function, disable statahead feature:
+<pre>echo 0 > /proc/fs/lustre/llite/*/statahead_max</pre>
 
-* If your system <tt>Oops</tt> in statahead function, disable this feature:echo 0 > /proc/fs/lustre/llite/*/statahead_max<br/> 
-
-* CPU overload and client performance drop when free memory is low (bug #17282):in this case, lru_size must be set at CPU_count * 100:lctl set_param ldlm.namespaces.*.lru_size=800
+* CPU overload and client performance drop when free memory is low (bug #17282):<br />in this case, lru_size must be set at CPU_count * 100:
+<pre> lctl set_param ldlm.namespaces.*.lru_size=800 </pre>
 
 = Getting more information =
-'''In-line help'''
 
-''--help'' options of ''robinhood'' and ''rbh-report'' commands provide you with detailed descriptions of command-line parameters.
+[[tmpfs_admin_guide|Robinhood admin guide]] gives more details about robinhood configuration.
 
+You can find several tips and answers for frequently asked questions in the wiki pages on the robinhood project website:<br />[http://robinhood.sf.net/ http://robinhood.sf.net]
 
-'''Admin guide'''
+You can also take a look at the archive of support mailing list on ''sourceforge'':<br />
+[http://sourceforge.net/projects/robinhood http://sourceforge.net/projects/robinhood] :<br />
+Mailing Lists > robinhood-support: archive / search
 
-For more details about robinhood configuration, you can refer to the admin guide.
-
-It is usually located in the doc/admin_guides directory of the distribution tarball.
-
-
-'''Project website and wiki'''
-
-You can get extra information on the website, especially in the wiki: [http://robinhood.sf.net/ http://robinhood.sf.net]
-
-
-'''Mailing list'''
-
-* You can get support by posting your issue to robinhood-support mailing list:[mailto:robinhood-support@lists.sourceforge.net robinhood-support@lists.sourceforge.net]
-
-* To keep updated about new versions of robinhood, subscribe to:[mailto:robinhood-news@lists.sourceforge.net robinhood-news@lists.sourceforge.net]
-
-* Robinhood is Open Source. To participate to its development, join:[mailto:robinhood-devel@lists.sourceforge.net robinhood-devel@lists.sourceforge.net]
-
+If that didn't help, send your question to the support mailing list:<br />
+[mailto:robinhood-support@lists.sf.net robinhood-support@lists.sf.net]
 
