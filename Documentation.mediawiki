@@ -1,3 +1,4 @@
 = Online documentation =
 
-*[[tmpfs_admin_guide]] (full admin guide for tmpfs mode)
+*[[tmpfs_tutorial]]: quick start guide for tmpfs mode
+*[[tmpfs_admin_guide]]: full admin guide for tmpfs mode
