@@ -15,7 +15,7 @@ Temporary filesystem management mainly consists of the following aspects:
 
 * Scan a large filesystem quickly, to build/update a list of candidate files in a database. This persistent storage ensures that a list of candidates is always available if a purge is needed (for freeing space in filesystem). Scanning is done using a parallel algorithm for best efficiency;
 
-'''With Lustre v2, scanning is no longer needed '''thanks to Lustre MDT Changelog mechanism. '''Robinhood's database is updated in soft real-time and you can use'rbh-find' and 'rbh-du' commands to query your file system faster than ever!'''
+'''With Lustre v2, scanning is no longer needed '''thanks to Lustre MDT Changelog mechanism. '''An initial scan is still required to populate robinhood DB, then Robinhood's database is updated in soft real-time and you can use 'rbh-find' and 'rbh-du' commands to query your file system faster than ever!'''
 
 * Monitor filesystem and Lustre OST usage, in order to maintain them below a given threshold. If a storage unit exceeds the threshold, it then takes the most recent list of files and purges them in the order of their last access/modification time. It can also only purge the files of a given OST. Purge operations are also performed in parallel so it can quickly free disk space;
 
@@ -295,7 +295,7 @@ If the command is successful, a SQL shell is started. Else, you will get a 'perm
 * For now, the database schema is empty. Robinhood will automatically create it the first time it is launched.
 
 == Enabling Lustre Changelogs ==
-With Lustre 2.x, file system scans are no longer required to update robinhood's database: it can collect events from Lustre using Lustre's ChangeLog mechanism. This avoids over-loading the filesystem with namespace scans!
+With Lustre 2.x, file system scans are no longer required to update robinhood database. You just need to run an '''initial scan''' to populate robinhood DB. After that, robinhood gets events from Lustre using ChangeLog mechanism to update its DB. This avoids over-loading the filesystem with regular namespace scans!
 
 If the MDS and the MGS are on the same host, you can simply enable this feature by running 'rbh-config' on this host:
  rbh-config enable_chglogs
@@ -911,7 +911,7 @@ Eg.: <tt>completion_command <nowiki>=</nowiki> "/path/to/script.sh â€“f {cfg} â€
  }
 
 == Lustre 2.x changelog parameters ==
-With Lustre 2.x, FS scan are no longer required to update robinhood's database.Reading Lustre's changelog is much more efficient, because this does not load the filesystem as much as a full namespace scan.<br />
+With Lustre 2.x, FS scan are no longer required to update robinhood's database.Reading Lustre's changelog is much more efficient, because this does not load the filesystem as much as a full namespace scan. However, '''an initial scan is still required''' to initially populate robinhood DB.<br />
 Accessing the chngelog is driven by the ''''ChangeLog'''' block of configuration. It contains one 'MDT' block for each MDT, with the following information:
 * '''mdt_name''' (string): name of the MDT to read ChangeLog from (basically "MDT0000").
 * '''reader_id''' (string): log reader identifier, returned by ''''lctl changelog_register'''' (see section 2.6: "Enabling Lustre Changelogs").
