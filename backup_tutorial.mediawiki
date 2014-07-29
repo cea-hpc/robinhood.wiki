@@ -463,90 +463,55 @@ Robinhood provides a fine control of migration streams: number of simultaneous c
 
 Those parameters are set in the 'migration_parameters' section. See the main parameters below:
 
-
+<pre>
 Migration_Parameters {
+    <nowiki>#</nowiki> simultaneous copies
+    nb_threads_migration <nowiki>=</nowiki> 4 <nowiki>;</nowiki>
+    <nowiki>#</nowiki> sort order for applying migration policy
+    <nowiki>#</nowiki> can be one of: last_mod, last_access, creation, last_archive
+    lru_sort_attr <nowiki>=</nowiki> last_mod <nowiki>;</nowiki>
+    <nowiki>#</nowiki> interval for running migrations
+    runtime_interval <nowiki>=</nowiki> 15min <nowiki>;</nowiki>
 
-''<nowiki>#</nowiki> simultaneous copies''
+    <nowiki>#</nowiki> maximum number of migration requests per pass (0: unlimited)
+    max_migration_count <nowiki>=</nowiki> 50000 <nowiki>;</nowiki>
+    <nowiki>#</nowiki> maximum volume of migration requests per pass (0: unlimited)
+    max_migration_volume <nowiki>=</nowiki> 10TB <nowiki>;</nowiki>
 
-nb_threads_migration <nowiki>=</nowiki> 4 <nowiki>;</nowiki>
-
-
-''<nowiki>#</nowiki> sort order for applying migration policy''
-
-''<nowiki>#</nowiki> can be one of: last_mod, last_access, creation, last_archive''
-
-lru_sort_attr <nowiki>=</nowiki> last_mod <nowiki>;</nowiki>
-
-
-''<nowiki>#</nowiki> interval for running migrations''
-
-runtime_interval <nowiki>=</nowiki> 15min <nowiki>;</nowiki>
-
-''<nowiki>#</nowiki> maximum number of migration requests per pass (0: unlimited)''
-
-max_migration_count <nowiki>=</nowiki> 50000 <nowiki>;</nowiki>
-
-''<nowiki>#</nowiki> maximum volume of migration requests per pass (0: unlimited)''
-
-max_migration_volume <nowiki>=</nowiki> 10TB <nowiki>;</nowiki>
-
-
-''<nowiki>#</nowiki> stop current migration if 50% of copies fail <nowiki>#(after</nowiki> at least 100 errors)''
-
-suspend_error_pct <nowiki>=</nowiki> 50% <nowiki>;</nowiki>
-
-suspend_error_min <nowiki>=</nowiki> 100 <nowiki>;</nowiki>
-
+    <nowiki>#</nowiki> stop current migration if 50% of copies fail
+    <nowiki>#(after</nowiki> at least 100 errors)
+    suspend_error_pct <nowiki>=</nowiki> 50% <nowiki>;</nowiki>
+    suspend_error_min <nowiki>=</nowiki> 100 <nowiki>;</nowiki>
 }
-
+</pre>
 
 == Manual migration actions ==
-In previous migration commands we run, all files were considered.
-
+In previous migration commands we run, all files were considered.<br />
 You can apply policies only to a subset of files:
-
-
-* To apply migration policies only for files on a specific '''OST''', run (one-shot command):rbh-backup <nowiki>--migrate-ost=<ost_index></nowiki>
-
-•To apply migration policies only for a given '''user''', run (one-shot command):
-
-rbh-backup <nowiki>--migrate-user=<username></nowiki>
-
-
-* To apply migration policies only for a given '''group''', run (one-shot command):rbh-backup <nowiki>--migrate-group=<groupname></nowiki>
-
+* To apply migration policies only for files on a specific '''OST''', run (one-shot command): <pre>rbh-backup <nowiki>--migrate-ost=<ost_index></nowiki></pre>
+* To apply migration policies only for a given '''user''', run (one-shot command):
+<pre>rbh-backup <nowiki>--migrate-user=<username></nowiki></pre>
+* To apply migration policies only for a given '''group''', run (one-shot command):
+<pre>rbh-backup <nowiki>--migrate-group=<groupname></nowiki></pre>
 * To apply migration policies only for a given fileclass, run (one-shot command):
-
-rbh-backup <nowiki>--migrate-class=<fileclass></nowiki>
-
-
+<pre>rbh-backup <nowiki>--migrate-class=<fileclass></nowiki></pre>
 * To apply migration policies to a single file, run (one-shot command):
-
-rbh-backup <nowiki>--migrate-file=<filepath></nowiki>
-
-
-* To force archiving all files and ignore policy time conditions, run:rbh-backup --sync
+<pre>rbh-backup <nowiki>--migrate-file=<filepath></nowiki></pre>
+* To force archiving all files and ignore policy time conditions, run:
+<pre>rbh-backup --sync</pre>
 
 == Customized copy command and remote copy agents ==
-By default, robinhood uses a built-in function to copy data from the filesystem to the backend.You may need to perform specific actions for archiving, or use your favorite copy command instead.
+By default, robinhood uses a built-in function to copy data from the filesystem to the backend.<br />You may need to perform specific actions for archiving, or use your favorite copy command instead.<br />
+To customize it, you can specify a copy command in the ''Backend '' block of the configuration file, using the 'action_cmd' parameter, e.g.:
+<pre>action_cmd = "/usr/local/bin/my_copy_wrapper.sh";</pre>
 
-To customize it, you can specify a copy command in the ''Backend ''block of the configuration file, using the 'action_cmd' parameter, e.g.:
-
-action_cmd = /usr/local/bin/my_copy_wrapper.sh
-
-
-The copy wrapper must implement the following interface:
-
-''cmd ''<nowiki>ARCHIVE <source_path> <target_path></nowiki>
-
-''cmd ''<nowiki>RESTORE <source_path> <target_path></nowiki>
-
+The copy wrapper must implement the following interface:<br />
+<tt>''cmd ''<nowiki>ARCHIVE <source_path> <target_path></nowiki></tt><br />
+<tt>''cmd ''<nowiki>RESTORE <source_path> <target_path></nowiki></tt>
 
 A template script is installed with robinhood-backup: <tt>rbhext_tool</tt>.
 
-
-You can use multiple copy nodes using rbhext_tool_clnt as copy command and rbhext_tool_svr as xinetd server on remote copy nodes.
-
+You can use multiple copy nodes using <tt>rbhext_tool_clnt</tt> as copy command, and <tt>rbhext_tool_svr</tt> as xinetd server on remote copy nodes.
 
 == Advanced backend parameters ==
 The following parameters can be set in 'backend' config block:
@@ -563,24 +528,18 @@ The following parameters can be set in 'backend' config block:
 
 = Orphan cleaning and un-delete =
 == Orphan cleaning in archive ==
-Robinhood keeps track of deleted files in Lustre and clean the related entries in the archive after a certain delay (default delay is 1day).
-
-This cleaning is done when running 'rbh-backup --hsm-remove' (with --once to run just one-shot).
-
+Robinhood keeps track of deleted files in Lustre and clean the related entries in the archive after a certain delay (default delay is 1day).<br />
+This cleaning is done when running 'rbh-backup --hsm-remove' (with --once to run just one-shot).<br />
 To change the delay, or disable orphan cleaning, define a 'hsm_remove_policy' block in the config:
-
+<pre>
 hsm_remove_policy {
+    <nowiki>#</nowiki> set this parameter to 'off' for disabling removal in the archive
+    hsm_remove <nowiki>=</nowiki> enabled;
 
-''<nowiki>#</nowiki> set this parameter to 'off' for disabling removal in the archive''
-
-hsm_remove <nowiki>=</nowiki> enabled;
-
-
-''<nowiki>#</nowiki> delay before cleaning deleted object in the archive''
-
-deferred_remove_delay <nowiki>=</nowiki> 30d;
-
+    <nowiki>#</nowiki> delay before cleaning deleted object in the archive
+    deferred_remove_delay <nowiki>=</nowiki> 30d;
 }
+</pre>
 
 == Undelete ==
 If ''hsm_remove'' is enabled, robinhood keeps track of deleted files and their original location during the specified ''deferred_remove_delay''. During this delay, you can recover a deleted file from the archive, using 'rbh-backup-undo-rm' command.
