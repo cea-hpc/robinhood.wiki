@@ -162,7 +162,7 @@ Handle events from Lustre MDT ChangeLog. If mdt_idx is specified, only read Chan
 
 Default mode is: --scan --purge --rmdir
 
-On Lustre 2: Default mode is: --read-log --purge –-rmdir
+On Lustre 2: Default mode is: --read-log --purge --rmdir
 
 : <tt>'''<nowiki>*></nowiki>'''</tt> '''--diff'''<nowiki>=</nowiki>attrset : when scanning or reading changelogs, 
 display changes for the given set of attributes (to stdout). 
@@ -193,7 +193,7 @@ Perform only one pass of the specified action and exit.
 Daemonize the process (detach from parent process).
 
 : <tt>'''<nowiki>*></nowiki>'''</tt> '''--no-gc '''<br />
-Garbage collection of entries in DB is a long operation when terminating a scan. This option skips this operation if you don't care about removed entries (or don't expect entries to be removed). This is also recommended for partial scanning (see –scan=dir option).
+Garbage collection of entries in DB is a long operation when terminating a scan. This option skips this operation if you don't care about removed entries (or don't expect entries to be removed). This is also recommended for partial scanning (see -scan=dir option).
 
 <u>'''Config file options:'''</u>
 
@@ -243,14 +243,14 @@ Pid file (used for service management).
 ** robinhood first looks for RBH_CFG_DEFAULT environment variable.
 ** If this variable is not set, it searches for a config file in the directory '/etc/robinhood.d/tmpfs';
 * you can specify a short name (e.g. 'foo') for a config file: it will first search for files named 'foo.conf'or 'foo.cfg' in '/etc/robinhood.d/tmpfs'. If none is found, it will search it in the current directory;
-* You can specify a full path to the config file (eg. '–f /etc/robinhood.d/tmpfs/foo.conf')
+* You can specify a full path to the config file (eg. '-f /etc/robinhood.d/tmpfs/foo.conf')
 
 == Signals ==
 Robinhood traps the following signals:
 
 * '''SIGTERM'''<nowiki> (kill <pid>) and SIGINT: perform a clean shutdown;</nowiki>
-* '''SIGHUP'''<nowiki> (kill –HUP <pid>): reload dynamic parameters from config file;</nowiki>
-* '''SIGUSR1'''<nowiki> (kill –USR1 <pid>): dump process stats to its log file</nowiki>
+* '''SIGHUP'''<nowiki> (kill -HUP <pid>): reload dynamic parameters from config file;</nowiki>
+* '''SIGUSR1'''<nowiki> (kill -USR1 <pid>): dump process stats to its log file</nowiki>
 
 == Creating the database ==
 Before running Robinhood for the first time, you must create its database.
@@ -890,7 +890,7 @@ Note&nbsp;: those parameters are not compatible with simple '''scan_interval'''.
 * '''completion_command''' (string): external completion command to be called when robinhood terminate a filesystem scan. The full path for the command must be specified. Command arguments can contain special values:
 ** '''{cfg} '''for the config file
 ** '''{fspath}''' for the path of the filesystem managed by robinhood<br />
-Eg.: <tt>completion_command <nowiki>=</nowiki> "/path/to/script.sh –f {cfg} –p {fspath}"<nowiki>;</nowiki></tt>
+Eg.: <tt>completion_command <nowiki>=</nowiki> "/path/to/script.sh -f {cfg} -p {fspath}"<nowiki>;</nowiki></tt>
 
 * '''Ignore '''block (Boolean expression): robinhood will skip entries and directories that match the given expression. Several ignore blocks can be defined in FS_Scan.<br />
 'Ignore' examples:
@@ -1034,7 +1034,7 @@ If the filesystem is overloaded, this can be disabled using the ''''match_classe
 
 '''Detecting "fake" mtime'''
 
-You may have robinhood policies based on file modification time. If users change their file modification times using 'touch' command, 'utime' call, or copying files using 'rsync' or 'cp&nbsp;–p', it may result in unexpected policy decisions (like purging recently modified files because the user set a mtime in the past).
+You may have robinhood policies based on file modification time. If users change their file modification times using 'touch' command, 'utime' call, or copying files using 'rsync' or 'cp&nbsp;-p', it may result in unexpected policy decisions (like purging recently modified files because the user set a mtime in the past).
 
 To avoid such situation, enable the ''''detect_fake_mtime'''' parameter in the ''''EntryProcessor'''' block: <tt>detect_fake_mtime <nowiki>=</nowiki> TRUE;</tt>
 
@@ -1189,7 +1189,7 @@ ImportantFiles ,   426427, 60.75 TB, 60.86 TB, 16.00 MB,   7.84 GB, 149.66 MB
 </pre>
 
 Note: if you need to list all entries of a given fileclass, use the '--dump-all' andthe '--filter-class' options together:<br />
-<tt>rbh-report –-dump-all -–filter-class project_B</tt>
+<tt>rbh-report --dump-all --filter-class project_B</tt>
 
 '''User info report '''(--user-info option)
 
@@ -1349,9 +1349,9 @@ Status: OK (83 files purged, 958MB)
 
 '''Dump commands''' (--dump, --dump-user, --dump-group, --dump-ost)
 
-These options can be used for listing entries with a given criteria.They can be used with filtering options on path ('''–P''') or fileclass ('''-C''').<br />
+These options can be used for listing entries with a given criteria.They can be used with filtering options on path ('''-P''') or fileclass ('''-C''').<br />
 Example: listing all entries of user 'foo' in the 'BigFiles' class:<br />
-<tt>rbh-report --dump-user foo –C BigFiles</tt>
+<tt>rbh-report --dump-user foo -C BigFiles</tt>
 <pre>
 type,      size, user,   group, purge class, path
 file,  32.00 GB,  foo, grp2191,    BigFiles, /lustre/foo/job2389/data.1123
@@ -1446,7 +1446,7 @@ Performance comparison on a 1 million entry Lustre filesystem:
 > '''20m46s''' (much longer if a criteria on size is specified)
 
 '''rbh-find'''<br />
-<tt>rbh-find -user foo -type f -size -32M -ost 1 –ls</tt><br />
+<tt>rbh-find -user foo -type f -size -32M -ost 1 -ls</tt><br />
 (criteria on both size and OST index)<br />
 > '''1.2s'''
 
@@ -1486,7 +1486,7 @@ Note: this command requires an access to the filesystem (not only a connection t
 == Performance ==
 '''du'''<br />
 <pre>
-# du –sh /lustre/grp1234/usr123
+# du -sh /lustre/grp1234/usr123
 12T /lustre/grp1234/usr123
 </pre>
 > '''3m22.108s'''
@@ -1619,7 +1619,7 @@ It is recommended to tune the following parameters for innodb:
 : <tt>connect_timeout=60</tt>  increase this parameter if you get DB connection failures
 : <tt>'''innodb_log_file_size'''=500M</tt> : This parameter appears to have a significant impact on performances: see this article to tune it appropriately: [http://www.mysqlperformanceblog.com/2008/11/21/how-to-calculate-a-good-innodb-log-file-size]
 
-To manage transactions efficiently, innodb needs a storage backend with high IOPS performances. You can monitor you disk stress by running "sar –d" on your DB storage device: if '%util' field is close to 100%, your database rate is limited by disk IOPS.<br />In this case you have the choice between these 2 solutions, depending on how critical is your robinhood DB content:
+To manage transactions efficiently, innodb needs a storage backend with high IOPS performances. You can monitor you disk stress by running "sar -d" on your DB storage device: if '%util' field is close to 100%, your database rate is limited by disk IOPS.<br />In this case you have the choice between these 2 solutions, depending on how critical is your robinhood DB content:
 * Safe (needs specific hardware): put your DB on a SSD device, or use a write-back capable storage that is protected against power-failures. In this case, no DB operation can be lost.
 * Cheap (and unsafe): add this tuning to /etc/my.cnf:innodb_flush_log_at_trx_commit=2
 

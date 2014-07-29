@@ -68,7 +68,7 @@ Finally, build the RPMs:
 <nowiki>RPMs are generated in the 'rpms/RPMS/<arch>' directory. RPM is eventually tagged with the lustre version it was built for.</nowiki>
 
 == MySQL database ==
-Robinhood needs a MySQL database for storing its data. This database can run on a different machine than the Robinhood commands.
+Robinhood needs a MySQL database for storing its data. This database can run on a different host from Robinhood node. However, a common configuration is to install robinhood on the DB host, to reduce DB request latency.
 
 == Requirements ==
 Install 'mysql' and 'mysql-server' packages on the node where you want to run the database engine.
