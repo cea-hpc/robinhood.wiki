@@ -21,7 +21,7 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 ### Resources
 * Download the last version: [robinhood 2.5.2](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.2) (2014/05/21)
 * Documentation: [pdf](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.2/doc), [[online|Documentation]]
-* [Quick tour (pdf)](http://robinhood.sourceforge.net/files/LUG13-robinhood.pdf)
+* [Quick tour (pdf slides)](http://robinhood.sourceforge.net/files/LUG13-robinhood.pdf)
 * [Browse code](http://github.com/cea-hpc/robinhood)
 * Checkout git repository: `git clone https://github.com/cea-hpc/robinhood.git`
 * [[ChangeLog]]
