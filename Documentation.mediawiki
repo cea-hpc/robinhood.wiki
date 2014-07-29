@@ -1,4 +1,7 @@
 = Online documentation =
 
-*[[tmpfs_tutorial]]: quick start guide for tmpfs mode
-*[[tmpfs_admin_guide]]: full admin guide for tmpfs mode
+*[[tmpfs_tutorial|robinhood-tmpfs tutorial]]: quick start guide for tmpfs mode
+*[[tmpfs_admin_guide|robinhood-tmpfs admin guide]]: full admin guide for tmpfs mode
+
+
+*[[backup_tutorial|robinhood-backup tutorial]]: quick start guide for backup mode
