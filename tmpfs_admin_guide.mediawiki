@@ -1,8 +1,8 @@
 = Admin Guide for Temporary Filesystem Manager mode (tmpfs) =
 
-robinhood v2.5.2
+robinhood v2.5.3
 
-May 21st, 2014
+July 29th, 2014
 
 Contact: robinhood-support@lists.sourceforge.net
 
