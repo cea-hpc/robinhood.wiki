@@ -489,23 +489,18 @@ Migration_Parameters {
 In previous migration commands we run, all files were considered.<br />
 You can apply policies only to a subset of files:
 * To apply migration policies only for files on a specific '''OST''', run (one-shot command): <pre>rbh-backup <nowiki>--migrate-ost=<ost_index></nowiki></pre>
-* To apply migration policies only for a given '''user''', run (one-shot command):
-<pre>rbh-backup <nowiki>--migrate-user=<username></nowiki></pre>
-* To apply migration policies only for a given '''group''', run (one-shot command):
-<pre>rbh-backup <nowiki>--migrate-group=<groupname></nowiki></pre>
-* To apply migration policies only for a given fileclass, run (one-shot command):
-<pre>rbh-backup <nowiki>--migrate-class=<fileclass></nowiki></pre>
-* To apply migration policies to a single file, run (one-shot command):
-<pre>rbh-backup <nowiki>--migrate-file=<filepath></nowiki></pre>
-* To force archiving all files and ignore policy time conditions, run:
-<pre>rbh-backup --sync</pre>
+* To apply migration policies only for a given '''user''', run (one-shot command): <pre>rbh-backup <nowiki>--migrate-user=<username></nowiki></pre>
+* To apply migration policies only for a given '''group''', run (one-shot command): <pre>rbh-backup <nowiki>--migrate-group=<groupname></nowiki></pre>
+* To apply migration policies only for a given fileclass, run (one-shot command): <pre>rbh-backup <nowiki>--migrate-class=<fileclass></nowiki></pre>
+* To apply migration policies to a single file, run (one-shot command): <pre>rbh-backup <nowiki>--migrate-file=<filepath></nowiki></pre>
+* To force archiving all files and ignore policy time conditions, run: <pre>rbh-backup --sync</pre>
 
 == Customized copy command and remote copy agents ==
 By default, robinhood uses a built-in function to copy data from the filesystem to the backend.<br />You may need to perform specific actions for archiving, or use your favorite copy command instead.<br />
 To customize it, you can specify a copy command in the ''Backend '' block of the configuration file, using the 'action_cmd' parameter, e.g.:
 <pre>action_cmd = "/usr/local/bin/my_copy_wrapper.sh";</pre>
 
-The copy wrapper must implement the following interface:<br />
+The copy wrapper is called by robinhood using the following syntax:<br />
 <tt>''cmd ''<nowiki>ARCHIVE <source_path> <target_path></nowiki></tt><br />
 <tt>''cmd ''<nowiki>RESTORE <source_path> <target_path></nowiki></tt>
 
@@ -542,219 +537,148 @@ hsm_remove_policy {
 </pre>
 
 == Undelete ==
-If ''hsm_remove'' is enabled, robinhood keeps track of deleted files and their original location during the specified ''deferred_remove_delay''. During this delay, you can recover a deleted file from the archive, using 'rbh-backup-undo-rm' command.
-
+If '''hsm_remove''' is enabled, robinhood keeps track of deleted files and their original location during the specified '''deferred_remove_delay'''. During this delay, you can recover a deleted file from the archive, using <tt>rbh-backup-undo-rm</tt> command.<br />
 For example, you can list all removed files from a given directory:
-
+<pre>
 rbh-backup-undo-rm -L /mnt/lustre/my/lost/dir
-
-and then recover its content:
-
+</pre>
+and then recover its contents:
+<pre>
 rbh-backup-undo-rm -R /mnt/lustre/my/lost/dir
+</pre>
 
 = Daemon mode and 'robinhood-backup' service =
-So far, we only started actions independently using options like '--readlog', '--migrate', etc.
-
+So far, we only started actions independently using options like '--readlog', '--migrate', etc.<br />
 Note that can combine actions on the command line, e.g.:
-
-rbh-backup --migrate --hsm-remove.
-
-You can also run all actions in a single instance of robinhood running as a daemon, just by executing 'rbh-backup' with no argument. 
-
+<pre> 
+rbh-backup --migrate --hsm-remove
+</pre>
+You can also run all actions in a single instance of robinhood running as a daemon, just by executing 'rbh-backup' with no argument.<br />
 This is also done by default when starting the 'robinhood-backup' service:
-
+<pre>
 service robinhood-backup start
-
-
-You can possibly change the behavior of service robinhood-backup, by editing /etc/sysconfig/robinhood-backup
-
+</pre>
+You can possibly change the behavior of service robinhood-backup, by editing <tt>/etc/sysconfig/robinhood-backup</tt></br />
 For example:
-
+<pre>
 RBH_OPT="--readlog --migrate"
-
+</pre>
 
 = Setting up web interface =
 Web interface makes it possible for an administrator to visualize top disk space consumers (per user or per group), top inode consumers with fancy charts, details for each user. It also makes it possible to search for specific entries in the filesystem.
 
+[[http://robinhood.sourceforge.net/images/webui_overview.jpg]]
 
-
-{| style="border-spacing:0;"
-| style="border:none;padding-top:0cm;padding-bottom:0cm;padding-left:0.191cm;padding-right:0.191cm;"| [[Image:]]
-| style="border:none;padding-top:0cm;padding-bottom:0cm;padding-left:0.191cm;padding-right:0.191cm;"| [[Image:]]
-
-|}
 You can install it on any machine with a web server (not necessarily the robinhood or the database node). Of course, the web server must be able to contact the Robinhood database.
 
-
-Requirements: php/mysql support must be enabled in the web server configuration.The following packages must be installed on the web server: php, php-mysql, php-xml, php-pdo, php-gd
-
+Requirements: php/mysql support must be enabled in the web server configuration.<br />
+The following packages must be installed on the web server: <tt>php</tt>, <tt>php-mysql</tt>, <tt>php-xml</tt>, <tt>php-pdo</tt>, <tt>php-gd</tt>
 
 The following parameter must be set in httpd.conf:
-
+<pre>
 AllowOverride All
-
+</pre>
 
 Install robinhood interface:
-
-* install robinhood-webgui RPM on the web server (it will install php files into /var/www/html/robinhood)
-
+* install <tt>robinhood-webgui</tt> RPM on the web server (it will install php files into /var/www/html/robinhood)<br />
 or
-
 * untar the robinhood-webgui tarball in your web server root directory(e.g. /var/www/http)
 
-[[Image:]]Configuration:
-
-In a web browser, enter the robinhood URL: [http://yourserver/robinhood http://][http://yourserver/robinhood yourserver][http://yourserver/robinhood /robinhood]The first time you connect to this address, fill-in database parameters (host, login, password, ...):
-
-
-Those parameters are saved in: /var/www/http/robinhood/app/config/database.xml
+'''Configuration:'''<br />
+In a web browser, enter the robinhood URL: <tt>http://yourserver/robinhood</tt><br />
+The first time you connect to this address, fill-in database parameters (host, login, password, ...).<br />
+Those parameters are saved in: <tt>/var/www/http/robinhood/app/config/database.xml</tt>
 
 That's done. You can enjoy statistics charts.
 
-
-# = Optimizations and compatibility =
-== [new 2.5] Performance strategy for DB operations ==
-
-
+= Optimizations and compatibility =
+== <nowiki>[new 2.5]</nowiki> Performance strategy for DB operations ==
 You have the choice between 2 strategies to maximize robinhood processing speed:
+* ''multi-threading'': perform multiple DB operations in parallel as independent transactions.
+* ''batching'': batch database operations (insert, update...) into a single transaction, which minimize the need for IOPS on the database backend. Batches are not executed in parallel.
 
-- ''multi-threading'': perform multiple DB operations in parallel as independent transactions.
+The following benchmark evaluated the DB performance for each strategy. This benchmark ran on a simple test-bed using basic SATA disk as DB storage for innodb.
 
-- ''batching'': batch database operations (insert, update...) into a single transaction, which minimize the need for IOPS on the database backend. Batches are not executed in parallel as they may results in DB deadlocks.
+''Database performance benchmark over ext3/SATA'':<br />
+[[http://robinhood.sourceforge.net/images/bench_db.gif]]<br />
+In this configuration, batching looks more efficient than multi-threading whatever the thread count, so it has been made the defaut behavior for robinhood 2.5.
 
+You can control batches size defining this parameter in the ''EntryProcessor'' configuration block (see section 3):
+* '''<nowiki>[new 2.5] max_batch_size </nowiki>'''(positive integer): by default,''' '''the''' '''entry processor tries to batch similar database operations to speed them. This can be controlled by the max_batch_size parameter. The default max batch size is 1000.<br/> 
 
-The following benchmark evaluates the DB performance for each strategy. This benchmark ran on a simple test-bed using basic SATA disk as DB storage for innodb.
-
-The results show that batching is more efficient than multi-threading whatever the thread count, so it has been made the default behavior for robinhood 2.5.
-
-
-You can control batches size defining this parameter in ''EntryProcessor'' configuration block (refer to the ''admin guide ''for more details about this block):
-
-
-* '''<nowiki>[new 2.5] max_batch_size </nowiki>'''(positive integer): by default,''' '''the''' '''entry processor tries to batch similar database operations to speed them. This can be controlled by the max_batch_size parameter. The default max batch size is 1000.
-
-If your DB storage backend is efficient enough (high IOPS) you may want to give a try to the other strategy. To switch from ''batching ''strategy to ''multi-threading, ''set '''max_batch_size = 1'''.This will automatically disable batching and enables multi-threading for DB operations. Consider increasing '''nb_threads''' parameter in this case (''EntryProcessor'' configuration block):
-
-
-* '''nb_threads''' (integer): total number of threads for performing pipeline tasks.Default is 4. Consider increasing it if you disable ''batching''.
+However, if your DB storage backend is efficient enough (high IOPS) you may want to give a try to the other strategy. To switch from ''batching ''strategy to ''multi-threading, ''set '''max_batch_size = 1'''.This will automatically disable batching and enables multi-threading for DB operations. Consider increasing '''nb_threads''' parameter in this case (in ''EntryProcessor'' configuration block):
+* '''nb_threads''' (integer): total number of threads for performing pipeline tasks. Default is 4. Consider increasing it if you disable ''batching''.
 
 == Database tunings ==
-You can modify those parameters in /etc/my.cnf to speed-up database requests:(tuning innodb_buffer_pool_size is strongly recommended)
+You can modify those parameters in /etc/my.cnf to speed-up database requests:<br />
+(tuning innodb_buffer_pool_size is strongly recommended)
 
+<pre>
 innodb_file_per_table
-
-
-<nowiki>#</nowiki> 50% to 90% of the physical memory
-
+# 50% to 90% of the physical memory
 innodb_buffer_pool_size=16G
-
-
-<nowiki>#</nowiki> 2*nbr_cpu_cores
-
+# 2*nbr_cpu_cores
 innodb_thread_concurrency=32
-
-
-<nowiki>#</nowiki> memory cache tuning
-
+# memory cache tuning
 innodb_max_dirty_pages_pct=15
-
-
-<nowiki>#</nowiki> robinhood is massively multithreaded: set enough connections
-
-<nowiki>#</nowiki> for its threads, and its multiple instances
-
+# robinhood is massively multithreaded: set enough connections for its threads, and its multiple instances
 max_connections=256
-
-
-<tt><nowiki># If you get DB connection failures, increase this parameter:</nowiki></tt>connect_timeout=60
-
-
-<nowiki># This parameter appears to have a significant impact on performances:</nowiki>
-
-<nowiki># see this article to tune it appropriately:</nowiki><nowiki>#</nowiki>[http://www.mysqlperformanceblog.com/ http://www.mysqlperformanceblog.com/][http://www.mysqlperformanceblog.com/2008/11/21/how-to-calculate-a-good-innodb-log-file-size 2008/11/21/how-to-calculate-a-good-innodb-log-file-size] 
-
+# increase this parameter if you get DB connection failures
+connect_timeout=60
+# This parameter appears to have a significant impact on performances:
+# see the following article to tune it appropriately:
+# http://www.mysqlperformanceblog.com/2008/11/21/how-to-calculate-a-good-innodb-log-file-size
 innodb_log_file_size=500M
+</pre>
 
-
-To manage transactions efficiently, innodb needs a storage backend with high IOPS performances. You can monitor you disk stress by running "sar -d" on your DB storage device: if '%util' field is close to 100%, your database rate is limited by disk IOPS.In this case you have the choice between these 2 solutions, depending on how critical is your robinhood DB content:
+To manage transactions efficiently, innodb needs a storage backend with high IOPS performances. You can monitor you disk stress by running <tt>sar -d</tt> on your DB storage device: if ''%util'' field is close to 100%, your database rate is limited by disk IOPS.In this case you have the choice between these 2 solutions, depending on how critical is your robinhood DB content:
 
 * Safe (needs specific hardware): put your DB on a SSD device, or use a write-back capable storage that is protected against power-failures. In this case, no DB operation can be lost.
-* Cheap (and unsafe): add this tuning to /etc/my.cnf:innodb_flush_log_at_trx_commit=2
+* Cheap (and unsafe): add this tuning to /etc/my.cnf: <tt>innodb_flush_log_at_trx_commit=2</tt>
 
 This results in flushing transactions to disk only every second, which dramatically reduce the required IO rate. The risk is to loose the last second of recorded information if the DB host crashes. This is affordable if you use to scan your filesystem (the missing information will be added to the database during the next scan). If you read Lustre changelogs, then you will need to scan your filesystem after a DB server failure.
 
-
-This little script is also very convenient to analyze your database performance and it often suggests relevant tunings:
-
+This little script is also very convenient to analyze your database performance and it often suggests relevant tunings:</br />
 [http://mysqltuner.pl/ http://mysqltuner.pl]
-
 
 == Optimize scanning vs reporting speed ==
 By default, robinhood is optimized for speeding up common accounting reports (by user, by
-
 group, ...), but this can slow database operations during filesystem scans. If you only need
-
-specific reports, you can disable some parameters to make scan faster.
-
+specific reports, you can disable some parameters to make scan faster.<br />
 For instance, if you only need usage reports by user, you had better disable ''group_acct''
-
-parameter; this will improve scan performance. In this case, reports on groups will still be
-
+dd parameter; this will improve scan performance. In this case, reports on groups will still be
 available, but their generation will be slower: if you request a ''group-info'' report and if
-
 ''group_acct'' is ''off'', the program will iterate through all the entries (complexity: O(n) with
-
 n=number of entries). If ''group_acct'' is ''on'', robinhood will directly access the data in its
-
 accounting table, which is quite instantaneous (complexity: O(1)).
 
 Performance example: with ''group_acct'' parameter activated, ''group-info'' report is generated in 0.01sec for 1M entries. If ''group_acct'' is disabled, the same report takes about 10sec.
 
-
 == SLES init depedencies ==
 On SLES systems, the default dependency for boot scheduling is on "mysql" service. However, in many cases, it should be too early for starting robinhood daemon, especially if the filesystem it manages is not yet mounted. In such case, you have to modify the following lines in scripts/robinhood.init.sles.in before you run ./configure:
 
+<pre>
 <nowiki>#</nowiki> Required-Start: <nowiki><required</nowiki> service>
-
+</pre>
 
 == Lustre troubles ==
-* So far, it was recommended to disable Lustre stat_ahead on the robinhood host (caused Lustre crashes). Set this if your experiment crashed on the robinhood host.
+Several bugs or bad behaviours in Lustre can make your node crash or use a lot of memory when Robinhood is scanning or massively purging entries in the FileSystem. Here are some workarounds we had to apply on our system for making it stable:
 
-lctl set_param llite.*.statahead_max=0
+* If your system ''Oops'' in statahead function, disable statahead feature:
+<pre>echo 0 > /proc/fs/lustre/llite/*/statahead_max</pre>
 
-
-* CPU overload and client performance drop when free memory is low (bug #17282):in this case, lru_size must be set at CPU_count * 100:lctl set_param ldlm.namespaces.*.lru_size=800<br/> 
-
+* CPU overload and client performance drop when free memory is low (bug #17282):<br />in this case, lru_size must be set at CPU_count * 100:
+<pre> lctl set_param ldlm.namespaces.*.lru_size=800 </pre>
 
 = Getting more information =
-'''In-line help'''
 
-'rbh-backup --help' and 'rbh-backup-report --help' provide a detailed descriptions of command-line parameters.
+[[tmpfs_admin_guide|Robinhood tmpfs admin guide]] gives more details about robinhood configuration (tmpfs mode). Most information in this guide also apply to backup mode.
 
-'rbh-backup --template' generates a documented configuration template that can help you for writing your configuration file.
+You can find several tips and answers for frequently asked questions in the wiki pages on the robinhood project website:<br />[http://robinhood.sf.net/ http://robinhood.sf.net]
 
+You can also take a look at the archive of support mailing list on ''sourceforge'':<br />
+[http://sourceforge.net/projects/robinhood http://sourceforge.net/projects/robinhood] :<br />
+Mailing Lists > robinhood-support: archive / search
 
-'''Admin guide'''
-
-For more details about robinhood configuration parameters, you can refer to the admin guide.
-
-It is available in the download section of the robinhood project on sourceforge.
-
-It is also located in the doc/admin_guides directory of the distribution tarball.
-
-
-'''Project website and wiki'''
-
-You can get extra information on the website, especially in the wiki: [http://robinhood.sf.net/ http://robinhood.sf.net]
-
-
-'''Mailing lists'''
-
-
-* You can get support by posting your issue to robinhood-support mailing list:[mailto:robinhood-support@lists.sourceforge.net robinhood-support@lists.sourceforge.net]
-
-* To keep updated about new versions of robinhood, subscribe to:[mailto:robinhood-news@lists.sourceforge.net robinhood-news@lists.sourceforge.net]
-
-* Robinhood is Open Source. To contribute to its development, join:[mailto:robinhood-devel@lists.sourceforge.net robinhood-devel@lists.sourceforge.net]
-
-
+If that didn't help, send your question to the support mailing list:<br />
+[mailto:robinhood-support@lists.sf.net robinhood-support@lists.sf.net]
