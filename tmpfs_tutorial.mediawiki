@@ -693,7 +693,7 @@ Filesets {
 </pre>
 
 == Use Lustre changelogs instead of scanning the filesystem with Lustre 2! ==
-With Lustre 2.x, file system scans are no longer required to update robinhood's database: it can collect events from Lustre using Lustre's ChangeLog mechanism. This avoids over-loading the filesystem with namespace scans!
+With Lustre 2.x, file system scans are no longer required to update robinhood database. You just need to run an '''initial scan''' to populate robinhood DB. After that, robinhood gets events from Lustre using ChangeLog mechanism to update its DB. This avoids over-loading the filesystem with regular namespace scans!
 
 If filesystem MDS and MGS are on the same host, you can simply enable this feature by using <tt>rbh-config</tt> on this host (for other cases, see [[tmpfs_admin_guide|Robinhood admin guide]]):
 <pre>
