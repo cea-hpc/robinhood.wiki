@@ -924,6 +924,8 @@ You can also control the frequency of acknowledging chengelog records to Lustre 
 E.g: clear changelog every 500 records<br />
 <tt>batch_ack_count <nowiki>=</nowiki> 500 <nowiki>;</nowiki></tt>
 
+'''<nowiki>[new 2.5.3]</nowiki>''' Robinhood can log every changelog record it gets from Lustre. This can be useful for debugging, or to analyze filesystem access patterns. To enable this, set the following parameter: <tt>dump_file = “/path/to/dump_file”;</tt>
+
 A basic "ChangeLog" block looks like this:
  ChangeLog {
     MDT {
