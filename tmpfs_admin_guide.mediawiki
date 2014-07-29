@@ -259,8 +259,6 @@ Before running Robinhood for the first time, you must create its database.
 * Start the database engine: <tt>service mysqld start</tt>
 * Use the 'rbh-config' command to check your configuration and create Robinhood database:
 
- <nowiki>#</nowiki> check database requirements:
- rbh-config precheck_db
  <nowiki>#</nowiki> create the database:
  rbh-config create_db
 
@@ -1578,9 +1576,11 @@ Available actions:
 * '''empty_db''': clear robinhood database content
 * '''test_db''': test if the database exists and test login on it
 * '''repair_db''': check tables and fix them after a mysql server crash
+* '''<nowiki>[new 2.5.3]</nowiki> reset_acct''': to rebuild accounting information in case it looks corrupted (this needs to stop/start robinhood daemon: see rbh-config inline help).
 * '''reset_classes''': reset fileclasses after a change in config file
 * '''enable_chglogs''': enable ChangeLogs (Lustre 2.x only, must be executed on MDT)
 * '''backup_db''':''' '''backup''' '''robinhood database
+* '''<nowiki>[new 2.5]</nowiki> optimize_db''': defragments the database to improve its performance and reducing its disk usage.
 
 = Performance tunings =
 == Lustre tunings and workarounds ==
