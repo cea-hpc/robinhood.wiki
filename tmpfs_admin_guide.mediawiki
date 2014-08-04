@@ -71,7 +71,7 @@ Various ways of triggering purges, to fit everyone's need:
 Pre-generated RPMs can be downloaded on sourceforge, for the following configurations:
 * x86_64 architecture , RedHat 5/6 Linux family
 * MySQL database 5.x
-* Posix filesystems, Lustre 1.8, 2.1, 2.2, 2.3, 2.4, 2.5
+* Posix filesystems, Lustre 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6
 
 Purpose specific RPM: <tt>robinhood-tmpfs</tt>. It must be installed on a filesystem client.
 
@@ -99,8 +99,8 @@ First, make sure the following packages are installed on your machine:
 Retrieve Robinhood tarball from sourceforge: [http://sourceforge.net/projects/robinhood/files]
 
 Unzip and untar the sources:
-<pre>tar zxvf robinhood-2.5.2.tar.gz
-cd robinhood-2.5.2</pre>
+<pre>tar zxvf robinhood-2.5.3.tar.gz
+cd robinhood-2.5.3</pre>
 
 Then, use the "configure" script to generate Makefiles:
 * use the --with-purpose=TMPFS option for using it as a temporary filesystem manager;
@@ -922,7 +922,7 @@ You can also control the frequency of acknowledging chengelog records to Lustre 
 E.g: clear changelog every 500 records<br />
 <tt>batch_ack_count <nowiki>=</nowiki> 500 <nowiki>;</nowiki></tt>
 
-'''<nowiki>[new 2.5.3]</nowiki>''' Robinhood can log every changelog record it gets from Lustre. This can be useful for debugging, or to analyze filesystem access patterns. To enable this, set the following parameter: <tt>dump_file = “/path/to/dump_file”;</tt>
+'''<nowiki>[new 2.5.3]</nowiki>''' Robinhood can log every changelog record it gets from Lustre. This can be useful for debugging, or to analyze filesystem access patterns. To enable this, set the following parameter: <tt>dump_file = "/path/to/dump_file";</tt>
 
 A basic "ChangeLog" block looks like this:
  ChangeLog {

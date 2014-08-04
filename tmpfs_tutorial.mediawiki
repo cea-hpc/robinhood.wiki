@@ -16,7 +16,7 @@ Pre-generated RPMs can be downloaded on sourceforge, for the following configura
 
 * x86_64 architecture , RedHat 5/6 Linux families
 * MySQL database 5.x
-* Posix filesystems, Lustre 1.8, 2.1, 2.2, 2.3, 2.4, 2.5
+* Posix filesystems, Lustre 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6
 
 Purpose specific RPM: <tt>robinhood-tmpfs</tt>
 
@@ -51,8 +51,8 @@ Before building Robinhood, make sure the following packages are installed on you
 Retrieve Robinhood tarball from sourceforge: [http://sourceforge.net/projects/robinhood/files/robinhood http://sourceforge.net/projects/robinhood/files/robinhood]
 
 Unzip and untar the sources:
-<pre>tar zxvf robinhood-2.5.2.tar.gz
-cd robinhood-2.5.2</pre>
+<pre>tar zxvf robinhood-2.5.3.tar.gz
+cd robinhood-2.5.3</pre>
 
 Then, use <tt>configure</tt> to generate Makefiles:
 * use the --with-purpose=TMPFS option for using it as a temporary filesystem manager;
