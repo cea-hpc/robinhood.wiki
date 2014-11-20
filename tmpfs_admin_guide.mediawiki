@@ -972,18 +972,25 @@ The behavior of this module is controlled by the ''''EntryProcessor'''' block.<b
 * ''multi-threading'': perform multiple DB operations in parallel as independent transactions.
 * ''batching'': batch database operations (insert, update...) into a single transaction, which minimize the need for IOPS on the database backend. Batches are not executed in parallel.
 
-The following benchmark evaluated the DB performance for each strategy. This benchmark ran on a simple test-bed using basic SATA disk as DB storage for innodb.
+The following benchmarks evaluated the DB performance for each strategy.
+
+=== Slow DB backend ===
+The following benchmark ran on a simple test-bed using a basic SATA disk as DB storage for innodb.
 
 ''Database performance benchmark over ext3/SATA'':<br />
 [[http://robinhood.sourceforge.net/images/bench_db.gif]]<br />
 In this configuration, batching looks more efficient than multi-threading whatever the thread count, so it has been made the defaut behavior for robinhood 2.5.
 
-You can control batch size using this parameter:
+You can control batches size defining this parameter in the ''EntryProcessor'' configuration block (see section 3):
 * '''<nowiki>[new 2.5] max_batch_size </nowiki>'''(positive integer): by default,''' '''the''' '''entry processor tries to batch similar database operations to speed them. This can be controlled by the max_batch_size parameter. The default max batch size is 1000.<br/> 
 
-However, if your DB storage backend is efficient enough (high IOPS) you may want to give a try to the other strategy. To switch from ''batching ''strategy to ''multi-threading, ''set '''max_batch_size = 1'''.This will automatically disable batching and enables multi-threading for DB operations. Consider increasing '''nb_threads''' parameter in this case (see below).
+=== Fast DB backend ===
+The following benchmark ran on a fast device as DB storage for innodb (e.g. SSD drive).
+''Database performance benchmark over SSD'':<br />
+[[http://robinhood.sourceforge.net/images/mt_vs_batch.png]]<br />
+In this configuration, multi-threading gives a better throughput with an optimal value of 24 pipeline threads in this case.
 
-You can control the number of worker thread for the pipeline using the following parameter:
+If your DB storage backend is efficient enough (high IOPS) it may be better to use the multi-threading strategy. To switch from ''batching ''strategy to ''multi-threading, ''set '''max_batch_size = 1'''.This will automatically disable batching and enables multi-threading for DB operations. Consider increasing '''nb_threads''' parameter in this case (in ''EntryProcessor'' configuration block):
 * '''nb_threads''' (integer): total number of threads for performing pipeline tasks. Default is 4. Consider increasing it if you disable ''batching''.
 
 You can also precisely control the max number of threads that work for each pipeline step, using those parameters:
