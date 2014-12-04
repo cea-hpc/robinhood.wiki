@@ -1625,6 +1625,7 @@ It is recommended to tune the following parameters for innodb:
 : <tt>max_connections=256</tt> : robinhood is massively multithreaded: set enough connections for its threads, and its multiple instances
 : <tt>connect_timeout=60</tt>  increase this parameter if you get DB connection failures
 : <tt>'''innodb_log_file_size'''=500M</tt> : This parameter appears to have a significant impact on performances: see this article to tune it appropriately: [http://www.mysqlperformanceblog.com/2008/11/21/how-to-calculate-a-good-innodb-log-file-size]
+: <tt>innodb_log_buffer_size=8M</tt>
 
 To manage transactions efficiently, innodb needs a storage backend with high IOPS performances. You can monitor you disk stress by running "sar -d" on your DB storage device: if '%util' field is close to 100%, your database rate is limited by disk IOPS.<br />In this case you have the choice between these 2 solutions, depending on how critical is your robinhood DB content:
 * Safe (needs specific hardware): put your DB on a SSD device, or use a write-back capable storage that is protected against power-failures. In this case, no DB operation can be lost.
