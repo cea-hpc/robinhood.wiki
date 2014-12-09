@@ -1,5 +1,25 @@
 == Version history ==
 
+=== robinhood 2.5.4 ===
+
+Release date: December 9th, 2014
+
+* [lustre] Lustre 2.4+: detect all stripe changes and update the DB accordingly.
+* [scan] Prevent from dropping entries from DB when opendir or stat fail.
+* [DB] Optimization to batch more DB requests.
+* [DB] Allow using any MySQL engine (new config parameter listmanager::mysql::engine replaces listmanager::mysql::innodb).
+* [rbh-config] Avoid backup_db to lock the whole tables with innodb.
+* [bugfix] Improve robustness to corrupted mtimes.
+* [bugfix] Fix possible crash in db_exec_sql.
+* [bugfix] Fix possible overflow when executing a custom archive command.
+* [backup mode] Clean all non-printable characters in backend path.
+* [pkg] libattr-devel is now mandatory to build robinhood.
+
+RELEASE NOTES:
+* "innodb = enabled/disabled": this parameter will be deprecated. It must be replaced by "engine = innodb".
+* (Lustre only) one of the field types changed in the DB. It will be automatically converted the first time robinhood 2.5.4 starts. The conversion takes about 5s per million entries.
+* Admin guides are now available online (http://robinhood.sf.net > "Online documentation") "odt" and "pdf" versions are no longer maintained.
+
 === robinhood 2.5.3 ===
 
 Release date: August 4th, 2014
