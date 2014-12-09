@@ -1,5 +1,5 @@
 * **Download latest version:**  
-**[robinhood 2.5.3](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.3)**  (2014/08/04)
+**[robinhood 2.5.4](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.4)**  (2014/12/09)
 
 * **[Quick tour](http://robinhood.sourceforge.net/files/LUG13-robinhood.pdf)**
 
