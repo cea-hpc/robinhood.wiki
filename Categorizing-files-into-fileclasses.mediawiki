@@ -19,7 +19,7 @@ File class stats can be retrieved using '--class-info' option of rbh-report:
     Class_Y  ,     10139,     378007123968,     3728667
 
 This makes it possible to build nice charts like this (this example uses rrdtools):
-[[File:fileclasses.jpg]]
+[[http://robinhood.sourceforge.net/images/fileclasses.jpg]]
 
 == Step 1 - Defining FileClasses ==
 
