@@ -37,8 +37,8 @@ Define all your file classes in the "Filesets" section of the config file:
 == Step 2 - Make them match ==
 
 '''FileClasses are only matched if they are referenced in a policy''', basically because you may want
-to have different file classification for the purge policy, the file migration policy, etc...
-We agree this can be quite confusing. This bahavior will change in next versions of Robinhood.
+to have a different file classification for purge policies, migration policies, etc...
+We agree this can be quite confusing, so this behavior will be changed in next versions of Robinhood.
 
 So, you need to reference them in a purge policy, even if you don't perform purges on your filesystem:
 
