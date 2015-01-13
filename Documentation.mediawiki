@@ -5,3 +5,7 @@
 
 
 *[[backup_tutorial|robinhood-backup tutorial]]: quick start guide for backup mode
+
+= Hints and Tips =
+
+*[[Categorizing files into fileclasses]]
