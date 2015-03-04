@@ -15,7 +15,7 @@ For example:
 
 * Run robinhood commands accordingly:
 
-> client1: `robinhood --scan=/fs/dir1 --no-gc ;<br>robinhood --scan=/fs/dir2 --no-gc`<br>
+> client1: `robinhood --scan=/fs/dir1 --no-gc ;`<br>`robinhood --scan=/fs/dir2 --no-gc`<br>
 > client2: `robinhood --scan=/fs/dir3/A --no-gc`<br>
 > client3: `robinhood --scan=/fs/dir3/B --no-gc`<br>
 
