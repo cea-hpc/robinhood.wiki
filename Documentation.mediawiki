@@ -8,5 +8,5 @@
 
 = Hints and Tips =
 
-*[[Distribute scans|Distributing filesystem scans accross multiple clients]]
+*[[Distributing scans|Distributing filesystem scans accross multiple clients]]
 *[[Categorizing files into fileclasses]]
