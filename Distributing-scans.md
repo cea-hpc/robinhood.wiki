@@ -7,7 +7,7 @@ This can be useful if the limiting factor of scanning speed is the client filesy
 
 > `rbh-config test_db <db_name> <password>`
 
-* Determine a balanced partitioning of filesystem top-level directories to be distributed to the robinhood scanning commands.
+* Determine a balanced partitioning (in terms of entry count) of filesystem top-level directories to be distributed to the robinhood scanning commands.
 For example:
 
 > client1: `/fs/dir1` and `/fs/dir2`<br>
