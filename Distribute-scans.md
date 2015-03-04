@@ -1,8 +1,8 @@
-Robinhood allows an optional path as --scan argument, which allows scanning only a part of the namespace.
+Robinhood allows an optional path as `--scan` argument, which allows scanning only a part of the namespace.
 This feature can be used to parallelize the namespace scan accross multiple filesystem clients.
 
 * Make your usual robinhood config available to all nodes that will run the scan. Make sure the database host is designed by its hostname (i.e. not "localhost").
-* Make sure the database is accessible from all those nodes. You can use "rbh-config" helper:
+* Make sure the database is accessible from all those nodes. You can use `rbh-config` helper:
    rbh-config test_db <db_name> <password>
 * Determine a balanced partitioning of filesystem top-level directories to be distributed to the robinhood scanning commands.
 For example:
@@ -14,4 +14,4 @@ For example:
   client2: robinhood --scan=/fs/dir3/A --no-gc
   client3: robinhood --scan=/fs/dir3/B --no-gc
 
-Note: Specifying --no-gc in very important in this use-case.
+Note: Specifying `--no-gc` in very important for performance in this use-case. If it is not specified, robinhood tries to clean entries that were previously located in this part of the namespace and than have not been encountered during the scan. This cleaning is VERY expensive for partial scanning as it requires to build and match the path of all entries in the DB. This cleaning is much more efficient for whole filesystem scan, so it is only recommended to keep it enabled for whole scans.
