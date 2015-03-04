@@ -1,6 +1,6 @@
 Robinhood allows scanning only a part of the namespace, by specifying an argument to `--scan`.
 This feature can be used to parallelize the namespace scan accross multiple filesystem clients.
-This can be useful if the limiting factor of your scanning speed is the client filesystem call throughput.
+This can be useful if the limiting factor of scanning speed is the client filesystem call throughput.
 
 * Make your usual robinhood config available to all nodes that will run the scan. Make sure the database host is designated by its hostname (i.e. not "localhost").
 * Make sure the database is accessible from all those nodes. You can use `rbh-config` helper:
