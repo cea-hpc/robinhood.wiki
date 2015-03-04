@@ -8,3 +8,5 @@
 * **[Subscribe robinhood-news](http://lists.sourceforge.net/lists/listinfo/robinhood-news)**
 
 * **[Mail robinhood-support](mailto:robinhood-support@lists.sf.net)**
+
+* **[[Home|Wiki home]]
