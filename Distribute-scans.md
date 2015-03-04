@@ -20,4 +20,4 @@ For example:
 > client2: `robinhood --scan=/fs/dir3/A --no-gc`<br>
 > client3: `robinhood --scan=/fs/dir3/B --no-gc`<br>
 
-Note: Specifying `--no-gc` is very important for performance in this use-case. If it is not specified, robinhood tries to clean entries that were previously located in this part of the namespace and than have not been encountered during the scan. This cleaning is VERY expensive for partial scanning as it requires to build and match the path of all entries in the DB. This cleaning is much more efficient for whole filesystem scans, so it is recommended to keep it enabled only for such whole scans.
+Note: Specifying `--no-gc` is very important for performance in this use-case. If it is not specified, robinhood tries to clean entries that were previously located in this part of the namespace and than have not been seen during the scan. This cleaning is VERY expensive for partial scanning as it requires to build and match the path of all entries in the DB. This cleaning is much more efficient for whole filesystem scans, so it is recommended to keep it enabled only for such whole scans.
