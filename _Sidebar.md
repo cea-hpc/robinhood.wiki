@@ -9,4 +9,4 @@
 
 * **[Mail robinhood-support](mailto:robinhood-support@lists.sf.net)**
 
-* **[[Home|Wiki home]]
+* **[[Wiki home|Home]]
