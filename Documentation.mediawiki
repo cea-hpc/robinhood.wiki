@@ -9,4 +9,4 @@
 = Hints and Tips =
 
 *[[Categorizing files into fileclasses]]
-*[[Distribute scans|Distributing filesystem scans accross multiple nodes]]
+*[[Distribute scans|Distributing filesystem scans accross multiple clients]]
