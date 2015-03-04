@@ -13,7 +13,7 @@ For example:
 > client2: `/fs/dir3/A`<br>
 > client3: `/fs/dir3/B`
 
-* Run robinhood commands:
+* Run robinhood commands accordingly:
 
 > client1: `robinhood --scan=/fs/dir1 --no-gc ; robinhood --scan=/fs/dir2 --no-gc`<br>
 > client2: `robinhood --scan=/fs/dir3/A --no-gc`<br>
