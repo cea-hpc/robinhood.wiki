@@ -19,7 +19,7 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 * Filesystem disaster recovery
 
 ### Resources
-* Download the last version: [robinhood 2.5.4](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.4) (2014/12/09)
+* Download the latest version: [robinhood 2.5.4](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.4) (2014/12/09)
 * [[Online documentation|Documentation]]
 * [Quick tour (pdf slides)](http://robinhood.sourceforge.net/files/LUG13-robinhood.pdf)
 * [Browse code](http://github.com/cea-hpc/robinhood)
