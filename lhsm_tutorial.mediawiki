@@ -573,10 +573,11 @@ purge_trigger {
 
 Once a purge policy and a trigger have been defined, we can:
 * Run a trigger check once and trigger purge operations if necessary:
-    <tt>rbh-lhsm --purge --once</tt>
+    rbh-lhsm --purge --once
 * Check triggers continuously and purge data when needed (daemon mode):
-    <tt>rbh-lhsm --purge --detach</tt>
-* Check trigger thresholds without executing 'hsm_release' operations, run: <tt>rbh-lhsm --check-thresholds -L stderr</tt>
+    rbh-lhsm --purge --detach
+* Check trigger thresholds without executing 'hsm_release' operations, run: 
+    rbh-lhsm --check-thresholds -L stderr
 
 Note: the list of executed 'hsm_release' action is logged in the report file.
 
