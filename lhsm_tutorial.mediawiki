@@ -474,16 +474,16 @@ migration_policies {
         target_fileclass <nowiki>=</nowiki>foo1<nowiki>;</nowiki>
         target_fileclass <nowiki>=</nowiki>foo2<nowiki>;</nowiki>
         condition {last_mod > 1h}
-        '''archive_id = 1;'''
+        archive_id = 1;
     }
     policy save_to_arch2 {
         target_fileclass <nowiki>=</nowiki>foo3<nowiki>;</nowiki>
         condition {last_mod > 1h}
-        '''archive_id = 2;'''
+        archive_id = 2;
     }
     policy default {
         condition {last_mod > 1h}
-        '''archive_id = 3;'''
+        archive_id = 3;
     }
 }
 </pre>
