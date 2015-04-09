@@ -471,13 +471,13 @@ Target 'archive_id' can also be specified in each policy rule:
 <pre>
 migration_policies {
     policy save_to_arch1 {
-        target_fileclass <nowiki>=</nowiki>foo1<nowiki>;</nowiki>
-        target_fileclass <nowiki>=</nowiki>foo2<nowiki>;</nowiki>
+        target_fileclass <nowiki>=</nowiki> foo1<nowiki>;</nowiki>
+        target_fileclass <nowiki>=</nowiki> foo2<nowiki>;</nowiki>
         condition {last_mod > 1h}
         archive_id = 1;
     }
     policy save_to_arch2 {
-        target_fileclass <nowiki>=</nowiki>foo3<nowiki>;</nowiki>
+        target_fileclass <nowiki>=</nowiki> foo3<nowiki>;</nowiki>
         condition {last_mod > 1h}
         archive_id = 2;
     }
