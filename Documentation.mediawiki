@@ -3,6 +3,7 @@
 *[[tmpfs_tutorial|robinhood-tmpfs tutorial]]: quick start guide for tmpfs mode
 *[[tmpfs_admin_guide|robinhood-tmpfs admin guide]]: full admin guide for tmpfs mode
 
+*[[lhsm_tutorial|robinhood-lhsm tutorial]]: quick start guide for Lustre/HSM policy engine
 
 *[[backup_tutorial|robinhood-backup tutorial]]: quick start guide for backup mode
 
