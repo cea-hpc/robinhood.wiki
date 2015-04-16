@@ -223,10 +223,10 @@ You should get something like this:
 
 For large filesystems, it is recommended to disable accounting feature to run the initial scan faster.
 To do so:
-    * Set <tt>user_acct = no</tt> and <tt>group_acct = no</tt> in ListManager configuration.
-    * If you already started robinhood before, stop it and clean the current acct info: <tt>rbh-config reset_acct ''db_name''</tt>
-    * Perform the scan.
-    * Once the scan is finished, you can reactivate accounting. Robinhood will rebuild accounting information the next time it is started.
+* Set <tt>user_acct = no</tt> and <tt>group_acct = no</tt> in ListManager configuration.
+* If you already started robinhood before, stop it and clean the current acct info: <tt>rbh-config reset_acct ''db_name''</tt>
+* Perform the scan.
+* Once the scan is finished, you can reactivate accounting. Robinhood will rebuild accounting information the next time it is started.
 
 More more details about accounting, see refer to section "Optimize scanning vs reporting speed".
 
