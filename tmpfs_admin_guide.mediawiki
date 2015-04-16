@@ -667,10 +667,10 @@ The type of condition is specified by "'''trigger_on'''" parameter.Possible valu
 * '''global_usage: '''purge start/stop condition is based on the spaced used in the whole filesystem (based on ''df ''return). All entries in filesystem are considered for such a purge.
 * '''OST_usage: '''purge start/stop condition is based on the space used on each OST (based on ''lfs df''). Only files stored in an OST are considered for such a purge.
 * '''<nowiki>user_usage[(user1, user2…)]: </nowiki>'''purge start/stop condition is based on the space used by a user (kind of quota). Only files that are owned by a user over the limit are considered for such a purge. If it is used with no arguments, all users will be affected by this policy.<br />
-A<nowiki> list of users can also be specified for restricting the policy to a given set of users (comma-separated list of users between parenthesis). [Fully implemented since Robinhood&nbsp;2.2].</nowiki>
+A<nowiki> list of users can also be specified for restricting the policy to a given set of users (comma-separated list of users between parenthesis). [Fully implemented since Robinhood 2.2].</nowiki>
 
 * '''<nowiki>group_usage[(grp1, grp2…)]: </nowiki>'''purge start/stop condition is based on the space used by a group (kind of quota). Only files that are owned by a group over the limit are considered for purge. If it is used with no arguments, all groups will be affected by this policy.<br />
-A<nowiki> list of groups can also be specified for restricting the policy to a given set of groups (comma-separated list of groups between parenthesis). [Fully implemented since Robinhood&nbsp;2.2].</nowiki>
+A<nowiki> list of groups can also be specified for restricting the policy to a given set of groups (comma-separated list of groups between parenthesis). [Fully implemented since Robinhood 2.2].</nowiki>
 
 * '''periodic: '''purge runs at scheduled interval, with no condition on filesystem usage.
 
