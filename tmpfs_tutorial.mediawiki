@@ -425,7 +425,7 @@ Purge_Trigger {
 }
 </pre>
 
-A list of users (separated by coma) can also be specified for quotas (wildcards are allowed), e.g:
+A list of users (separated by comma) can also be specified for quotas (wildcards are allowed), e.g:
 <pre>
 Purge_Trigger {
     trigger_on <nowiki>=</nowiki> user_usage(foo,charlie,project*) <nowiki>;</nowiki>
