@@ -18,6 +18,7 @@ Example:
 This will result in checking triggers without purging, and send a notification when a user quota is exceeded.
 
 Example:
+
 * for a daily/weekly one-shot command, execute:
 <code>robinhood --scan --check-watermarks --once</code>
     
