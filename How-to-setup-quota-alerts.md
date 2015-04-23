@@ -19,9 +19,9 @@ This will result in checking triggers without purging, and send a notification w
 
 Examples:
 
-* for a daily/weekly one-shot command, execute:
+* for a daily/weekly one-shot command, execute:<br>
 <code>robinhood --scan --check-watermarks --once</code>
 * for an ever-running daemon:
- * in /etc/sysconfig/robinhood, set:
+ * in /etc/sysconfig/robinhood, set:<br>
 <code>RBH_OPT="--scan --check-watermarks --detach"</code>
  * then start the daemon: <code>service robinhood start</code>
