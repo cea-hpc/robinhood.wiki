@@ -21,7 +21,6 @@ Example:
 
 * for a daily/weekly one-shot command, execute:
 <code>robinhood --scan --check-watermarks --once</code>
-    
 * for an ever-running daemon:
  * in /etc/sysconfig/robinhood, set:
 <code>RBH_OPT="--scan --check-watermarks --detach"</code>
