@@ -24,4 +24,4 @@ Examples:
 * for an ever-running daemon:
  * in /etc/sysconfig/robinhood, set:<br>
 <code>RBH_OPT="--scan --check-watermarks --detach"</code>
- * then start the daemon: <code>service robinhood start</code>
+ * then start the daemon:<br> <code>service robinhood start</code>
