@@ -17,7 +17,7 @@ Example:
 * 2) Then, you can run robinhood with the "--check-thresholds" option after you scanned.
 This will result in checking triggers without purging, and send a notification when a user quota is exceeded.
 
-Example:
+Examples:
 
 * for a daily/weekly one-shot command, execute:
 <code>robinhood --scan --check-watermarks --once</code>
