@@ -1,4 +1,4 @@
-# RUG15
+# RUG 2015
 Robinhood User Group 2015 - September 21st, 2015 - Paris, France
 
 ### About this event
