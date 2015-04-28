@@ -17,11 +17,13 @@ This event is collocated with LAD'15 at Marriott Hotel, Champs-Elysees, Paris.
 
 ### Registration
 
+Registration is free.
+
 Registration is not opened yet.
 
 ### Call for presentations
 
-Topics of interest include, but are not limited  to:
+Topics of interest include, but are not limited to:
 * Specific usages and implementations
 * Site experiences, tunings
 * Dashboards, site integration
