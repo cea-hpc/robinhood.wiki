@@ -26,3 +26,7 @@ Topics of interest include, but are not limited  to:
 * Site experiences, tunings
 * Dashboards, site integration
 * Contributions, annex tools
+
+### Contact
+For topic submission or more information, contact: 
+robinhood-user-group@lists.sf.net
