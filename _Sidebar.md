@@ -1,3 +1,5 @@
+* **Event: [[Robinhood User Group 2015|RUG2015]]**
+
 * **Download latest version:**  
 **[robinhood 2.5.4](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.4)**  (2014/12/09)
 
