@@ -18,6 +18,9 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 * Deferred removal (soft-rm) policy
 * Filesystem disaster recovery
 
+### Event
+The first [[RUG2015|Robinhood User Group] will take place on September 21st, 2015, Paris, France.
+
 ### Resources
 * Download the latest version: [robinhood 2.5.4](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.4) (2014/12/09)
 * [[Online documentation|Documentation]]
