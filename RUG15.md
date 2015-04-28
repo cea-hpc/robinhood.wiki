@@ -2,7 +2,7 @@
 Robinhood User Group 2015 - September 21st, 2015 - Paris, France
 
 ### About this event
-The purpose of this first Robinhood User Group is to gather the robinhood community -- user sites, contributors, involved storage vendors -- to discuss specific usages and implementations, experiences, tunings, and future directions.
+The purpose of this first Robinhood User Group is to gather the robinhood community (user sites, contributors, involved storage vendors) to discuss specific usages and implementations, experiences, tunings, and future directions.
 
 I will take place half a day before the [LAD'15](http://www.eofs.eu/?id=lad15) on **the Afternoon of September 21st, 2015**, in **Paris, France**.
 
