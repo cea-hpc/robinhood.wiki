@@ -376,7 +376,7 @@ Example:
 = Archiving =
 Now we know how to setup and query robinhood, let's archive the filesystem data.
 
-Robinhood archives data incrementally. In other words, it only copies new or modified files but do not copy unchanged files multiple times.<br />It can perform multiple copies in parallel (possibly using several client nodes).<br />Admin can set the priority criteria that determines the copy order: it can be last modification time, last archive time, creation time, last access time... By default, copy priority is based on last modification time (oldest first).
+Robinhood archives data incrementally. In other words, it only copies new or modified files but do not copy unchanged files multiple times.<br />It can perform multiple copies in parallel (possibly using several client nodes).<br />Admin can set the priority criteria that determines the copy order: it can be last modification time, last archive time, creation time, last access time, or none... By default, robinhood doesn't order entries for policy application, to speed-up migration scheduling.
 
 == Using a single default policy ==
 Robinhood makes it possible to define different migration policies for several file classes.<br />
@@ -477,7 +477,7 @@ Migration_Parameters {
     <nowiki>#</nowiki> simultaneous copies
     nb_threads_migration <nowiki>=</nowiki> 4 <nowiki>;</nowiki>
     <nowiki>#</nowiki> sort order for applying migration policy
-    <nowiki>#</nowiki> can be one of: last_mod, last_access, creation, last_archive
+    <nowiki>#</nowiki> can be one of: none, last_mod, last_access, creation, last_archive
     lru_sort_attr <nowiki>=</nowiki> last_mod <nowiki>;</nowiki>
     <nowiki>#</nowiki> interval for running migrations
     runtime_interval <nowiki>=</nowiki> 15min <nowiki>;</nowiki>
@@ -604,7 +604,12 @@ That's done. You can enjoy statistics charts.
 == <nowiki>[new 2.5]</nowiki> Performance strategy for DB operations ==
 You have the choice between 2 strategies to maximize robinhood processing speed:
 * ''multi-threading'': perform multiple DB operations in parallel as independent transactions.
-* ''batching'': batch database operations (insert, update...) into a single transaction, which minimize the need for IOPS on the database backend. Batches are not executed in parallel.
+* ''batching'': batch database operations (insert, update...) into a single transaction, which minimize the need for IOPS on the database backend.
+
+<nowiki>[new 2.5.5]</nowiki> If accounting is disabled (<tt>user_acct = no</tt>, and <tt>group_acct = no</tt>), the 2 strategies can be used together, thus resulting in higher DB ingest rates (x3-x4).
+
+If accounting features are enabled (<tt>user_acct = yes</tt>, or <tt>group_acct = yes</tt>), batches can't be executed in parallel.<br />
+So it is recommended to disable accounting for large ingest operations (initial filesystem scan, dequeuing accumulated changelogs...).
 
 The following benchmarks evaluated the DB performance for each strategy.
 
@@ -624,8 +629,8 @@ The following benchmark ran on a fast device as DB storage for innodb (e.g. SSD 
 [[http://robinhood.sourceforge.net/images/mt_vs_batch.png]]<br />
 In this configuration, multi-threading gives a better throughput with an optimal value of 24 pipeline threads in this case.
 
-If your DB storage backend is efficient enough (high IOPS) it may be better to use the multi-threading strategy. To switch from ''batching ''strategy to ''multi-threading, ''set '''max_batch_size = 1'''.This will automatically disable batching and enables multi-threading for DB operations. Consider increasing '''nb_threads''' parameter in this case (in ''EntryProcessor'' configuration block):
-* '''nb_threads''' (integer): total number of threads for performing pipeline tasks. Default is 4. Consider increasing it if you disable ''batching''.
+If your DB storage backend is efficient enough (high IOPS) it may be better to use the multi-threading strategy. To switch from ''batching ''strategy to ''multi-threading, ''set '''max_batch_size = 1'''. This will automatically disable batching and enables multi-threading for DB operations. Then you can tune the '''nb_threads''' parameter (in ''EntryProcessor'' configuration block) to get the optimal performance for your system:
+* '''nb_threads''' (integer): total number of threads for performing pipeline tasks. Default is 16.
 
 == Database tunings ==
 You can modify those parameters in /etc/my.cnf to speed-up database requests:<br />

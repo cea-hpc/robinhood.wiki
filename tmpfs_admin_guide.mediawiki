@@ -17,7 +17,7 @@ Temporary filesystem management mainly consists of the following aspects:
 
 '''With Lustre v2, scanning is no longer needed '''thanks to Lustre MDT Changelog mechanism. '''An initial scan is still required to populate robinhood DB, then Robinhood's database is updated in soft real-time and you can use 'rbh-find' and 'rbh-du' commands to query your file system faster than ever!'''
 
-* Monitor filesystem and Lustre OST usage, in order to maintain them below a given threshold. If a storage unit exceeds the threshold, it then takes the most recent list of files and purges them in the order of their last access/modification time. It can also only purge the files of a given OST. Purge operations are also performed in parallel so it can quickly free disk space;
+* Monitor filesystem and Lustre OST usage, in order to maintain them below a given threshold. If a storage unit exceeds the threshold, it then takes the most recent list of files and purges them in the order of their last access time. It can also only purge the files of a given OST. Purge operations are also performed in parallel so it can quickly free disk space;
 
 * Remove empty directories that have not be used for a long time, if the administrator wants so;
 
@@ -770,7 +770,8 @@ The following options can be set:
 * '''post_purge_df_latency''' (duration): immediately after purging data, ''df ''and ''ost df'' may return a wrong value, especially if freeing disk space is asynchronous. So, it is necessary to wait for a while before issuing a new ''df ''or ''ost df'' command after a purge. This duration is set by this parameter. E.g.:<br /> <tt>post_purge_df_latency <nowiki>=</nowiki> 1min <nowiki>;</nowiki></tt>
 * '''purge_queue_size '''(integer): this advanced parameter is for leveraging purge thread load.
 * '''db_result_size_max '''(integer): this impacts memory usage of MySQL server and Robinhood daemon. The higher it is, the more memory they will use, but less DB requests will be needed.
-* '''recheck_ignored_classes '''(Boolean): this results in checking previously ignored entries when applying purge policies (default behavior). Disable it to speed-up policy application.
+* '''recheck_ignored_classes '''(Boolean): by default, robinhood doesn't rematch entries that matched an '''ignored''' class once for a policy (by default, <pre>recheck_ignored_classes = no</pre>). If you change policy rules or fileclass definitions, it is recommended to enable this parameter (<pre>recheck_ignored_classes = yes</pre>) to check if previously ignored entries are now eligible for the policy.
+* '''sort''' (Boolean): by default, entries are purged by last access time (oldest first). This can make the purge scheduling slower as it requires to sort candidate entries by last access. This behavior can be disabled by setting <tt>sort = no</tt> in ''purge_parameters''.
 
 == Specifying 'rmdir' policy ==
 Directory removal is driven by the 'rmdir_policy' section in the configuration file:
@@ -991,8 +992,8 @@ The following benchmark ran on a fast device as DB storage for innodb (e.g. SSD 
 [[http://robinhood.sourceforge.net/images/mt_vs_batch.png]]<br />
 In this configuration, multi-threading gives a better throughput with an optimal value of 24 pipeline threads in this case.
 
-If your DB storage backend is efficient enough (high IOPS) it may be better to use the multi-threading strategy. To switch from ''batching ''strategy to ''multi-threading, ''set '''max_batch_size = 1'''.This will automatically disable batching and enables multi-threading for DB operations. Consider increasing '''nb_threads''' parameter in this case (in ''EntryProcessor'' configuration block):
-* '''nb_threads''' (integer): total number of threads for performing pipeline tasks. Default is 4. Consider increasing it if you disable ''batching''.
+If your DB storage backend is efficient enough (high IOPS) it may be better to use the multi-threading strategy. To switch from ''batching ''strategy to ''multi-threading, ''set '''max_batch_size = 1'''. This will automatically disable batching and enables multi-threading for DB operations. Then you can tune the '''nb_threads''' parameter (in ''EntryProcessor'' configuration block) to get the optimal performance for your system:
+* '''nb_threads''' (integer): total number of threads for performing pipeline tasks. Default is 16.
 
 You can also precisely control the max number of threads that work for each pipeline step, using those parameters:
 * '''STAGE_GET_FID_threads_max&nbsp;'''(integer): when scanning a filesystem, this indicates the maximum number of threads that can perform a llapi_path2fid operation simultaneously.

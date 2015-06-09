@@ -4,7 +4,7 @@ Here are a few tips about robinhood benchmarking, indiscriminately:
  - to benchmark scans without being impacted by the DB, run `./configure` with `--enable-bench-scan` option.
 The main tuning factor in this case is the `fs_scan::nb_threads_scan` parameter.
  - to benchmark DB ingestion,  run `configure` with `--enable-bench-db` option. Run the benchmark as a scan. Robinhood will get template entries in the scan directory you provide to generate millions of randomized records to feed the DB.
-In this case, the main tunings are in the EntryProcessor block (threads per stage, DB performance strategy: batching or parallelizing...) and of course mysql tunings.
+In this case, the main tunings are in the EntryProcessor block (threads per stage, DB performance strategies: batching, parallelizing...) and of course mysql tunings.
 
 - to easily script your benchmarks, you can refer to environment variables in rbh config file, eg.
 
