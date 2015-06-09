@@ -506,7 +506,7 @@ Purge_Parameters {
 
 * Purge actions are performed in parallel. You can specify the number of purge threads by setting the '''nb_threads_purge''' parameter.
 * On filesystems where releasing data is asynchronous, the ''df'' command may take a few minutes before returning an up-to-date value after purging a lot of files. Thus, Robinhood must wait before checking disk usage again after a purge. This is driven by the '''post_purge_df_latency''' parameter.
-* By default, robinhood doesn't rematch entries that matched an '''ignored''' class once for a policy (by default, <tt>recheck_ignored_classes = no</tt>).
+* By default, robinhood doesn't rematch entries that matched an '''ignored''' class once for a policy (by default, <tt>recheck_ignored_classes = no</tt>).<br />
 If you change policy rules or fileclass definitions, it is recommended to enable this parameter (<tt>recheck_ignored_classes = yes</tt>) to check if previously ignored entries are now eligible for the policy.
 
 == Using file classes ==
