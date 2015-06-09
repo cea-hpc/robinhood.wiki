@@ -682,7 +682,7 @@ Those parameters are saved in: <tt>/var/www/http/robinhood/app/config/database.x
 That's done. You can enjoy statistics charts.
 
 = Optimizations and compatibility =
-== <nowiki>[new 2.5]</nowiki> Performance strategy for DB operations ==
+== <nowiki>[new 2.5]</nowiki> Performance strategies for DB operations ==
 You have the choice between 2 strategies to maximize robinhood processing speed:
 * ''multi-threading'': perform multiple DB operations in parallel as independent transactions.
 * ''batching'': batch database operations (insert, update...) into a single transaction, which minimize the need for IOPS on the database backend.

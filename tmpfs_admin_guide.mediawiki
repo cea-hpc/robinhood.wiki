@@ -970,9 +970,16 @@ If you don't know, don't specify those parameters. Robinhood will guess them by 
 == Entry processor pipeline options ==
 When scanning a filesystem or reading changelogs, robinhood process incoming information using a pool of worker threads. The processing is based on a pipeline model, with 1 stage for each kind of operation (FS operation, DB operation ...).<br />
 The behavior of this module is controlled by the ''''EntryProcessor'''' block.<br />
+
+
 '''<nowiki>[new 2.5]</nowiki>''' You have the choice between 2 strategies to maximize robinhood processing speed:
 * ''multi-threading'': perform multiple DB operations in parallel as independent transactions.
 * ''batching'': batch database operations (insert, update...) into a single transaction, which minimize the need for IOPS on the database backend. Batches are not executed in parallel.
+
+<nowiki>[new 2.5.5]</nowiki> If accounting is disabled (<tt>user_acct = no</tt>, and <tt>group_acct = no</tt>), the 2 strategies can be used together, thus resulting in higher DB ingest rates (x3-x4).
+
+If accounting features are enabled (<tt>user_acct = yes</tt>, or <tt>group_acct = yes</tt>), batches can't be executed in parallel.<br />
+So it is recommended to disable accounting for large ingest operations (initial filesystem scan, dequeuing accumulated changelogs...).
 
 The following benchmarks evaluated the DB performance for each strategy.
 
