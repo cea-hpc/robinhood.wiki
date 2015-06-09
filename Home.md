@@ -21,6 +21,8 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 ### Event
 The first **[[Robinhood User Group|RUG2015]]** will take place on **September 21st, 2015**, Paris, France.
 
+Registration is now open!
+
 [[More details|RUG2015]]
 
 ### Resources
