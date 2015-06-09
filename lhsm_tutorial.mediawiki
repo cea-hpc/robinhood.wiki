@@ -619,8 +619,8 @@ purge_parameters {
 
 * Purge actions are performed in parallel. You can specify the number of purge threads by setting the '''nb_threads_purge''' parameter.
 * Filesystem may report OST usage asynchronously, so the ''lfs df'' command may take a few minutes before returning an up-to-date value after purging a lot of files. Thus, Robinhood must wait before checking disk usage again after a purge. This is driven by the '''post_purge_df_latency''' parameter.
-* By default, robinhood doesn't rematch entries that matched an '''ignored''' class once for a policy (by default, <pre>recheck_ignored_classes = no</pre>).
-If you change policy rules or fileclass definitions, it is recommended to enable this parameter (<pre>recheck_ignored_classes = yes</pre>) to check if previously ignored entries are now eligible for the policy.
+* By default, robinhood doesn't rematch entries that matched an '''ignored''' class once for a policy (by default, <tt>recheck_ignored_classes = no</tt>).
+If you change policy rules or fileclass definitions, it is recommended to enable this parameter (<tt>recheck_ignored_classes = yes</tt>) to check if previously ignored entries are now eligible for the policy.
 
 = Orphan cleaning =
 == Orphan cleaning in HSM backend ==
