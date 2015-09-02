@@ -37,7 +37,7 @@ in [mysqld] section:
  # 1 is the safest for changelog processing
  # but we can afford 2 for initial scanning
  innodb_flush_log_at_trx_commit = 1
-
+ 
  performance_schema
  table_open_cache=2028
  max_connections=1024
@@ -51,7 +51,7 @@ in [mysqld] section:
  read_rnd_buffer_size=1G
  tmp_table_size=1G
  max_heap_table_size=1G
-
+ 
  # innodb_buffer_pool_size: recommended value is 80% of physical memory
  innodb_buffer_pool_size = 100G
  innodb_additional_mem_pool_size = 16M
