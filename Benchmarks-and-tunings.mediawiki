@@ -82,3 +82,11 @@ in [mysqld_safe] section:
 == Lustre Client Tuning ==
 * On your lustre client, check mdc parameters: ''max_rpcs_in_flight'', ''lru_size'' & ''lru_max_age''
 FYI, its common to tune the lustre osc parameters but robinhood is more sensitive to mdc parameters
+
+ # example of tunings:
+ lctl set_param llite.*.statahead_max=4
+ lctl set_param ldlm.namespaces.*.lru_size=100
+ lctl set_param ldlm.namespaces.*.lru_max_age=1200
+ lctl set_param mdc.*.max_rpcs_in_flight=64
+ sysctl -w lnet.debug=0
+
