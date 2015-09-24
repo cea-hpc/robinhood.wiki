@@ -21,7 +21,7 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 ### Event
 Thanks to all Robinhood User Group participants!
 
-Slide decks are available on the event page: [[RUG2015|RUG2015#agenda]]
+Slide decks are available on the event page, in [[RUG 2015 agenda|RUG2015#agenda]]
 
 ### Resources
 * Download the latest version: [robinhood 2.5.5](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.5) (2015/06/09)
