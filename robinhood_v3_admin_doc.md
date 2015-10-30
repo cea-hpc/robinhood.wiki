@@ -22,3 +22,7 @@
 #### Policy declaration
 ### Policy parameters
 ### Policy rules
+
+## Plugins
+### Status managers
+### Actions
