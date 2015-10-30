@@ -23,6 +23,7 @@
 ### Policy parameters
 ### Policy rules
 
-## Plugins
-### Status managers
-### Actions
+## Plugins documentation
+### common
+### lhsm
+### backup
