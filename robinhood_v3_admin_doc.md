@@ -17,6 +17,6 @@
 #### Actions parameters
 ### Policy declaration
 #### Templates and Legacy policies
-#### Policy declaration parameters
+#### Policy declaration
 ### Policy parameters
 ### Policy rules
