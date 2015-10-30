@@ -7,11 +7,13 @@ Currently, it can use MySQL as database, or MariaDB (community version of MySQL)
 These databases can be used with several engines like InnoDB, MyISAM, TokuDB, ...
 
 Running the database mainly determine the hardware requirements for a robinhood installation
-in terms of disk space, memory and CPU:
+in terms of disk, memory and CPU:
 * It is recommended to store the database on a dedicated disk, different from the system.
 You can mount this disk as the default MySQL data path `/var/lib/mysql` or specify an alternative path in `/etc/my.cnf` (`datadir` parameter).
 * Required disk space is around 1KB per entry (e.g. 100GB for 100 million entries, 1TB for 1 billion entries...). This sizing is influenced by filesystems contents profile like entry name and path length, stripe width...
-* The more memory, the better. Of course, the ideal configuration is to have all the DB cached in memory, which is currently possible with a few hundreds millions of entries. Else the DB has to read from disk in some cases, which results in lower performance.
+* A writeback cache protected from power loss greatly improves robinhood ingest rate without compromising database consistency.
+* SSDs are better for databases than classic spinning disks. Even if using a writeback cache, SSD will spead up random reads on the database, which is solicited for reporting and policy scheduling - especially when the memory cannot hold the whole DB.
+* The more memory, the better. Of course, the ideal configuration is to have all the DB cached in memory, which is currently possible with a few hundreds millions of entries. Else the DB has to read from disk in some cases, which results in lower performance. Don't forget to tune database memory pool size whose default is ridiculously low, else all your memory will be useless.
 * Benchmarks show it is better to have a higher CPU frequency vs. more CPU cores. E.g. prefer 3GHz 6 cores, than 2.5GHz 8 cores.
 
 ### Software installation
