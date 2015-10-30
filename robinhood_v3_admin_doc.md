@@ -6,7 +6,7 @@ Robinhood relies on a database backend to store a filesystem metadata replicate.
 Currently, it can use MySQL as database, or MariaDB (community version of MySQL).
 These databases can be used with several engines like InnoDB, MyISAM, TokuDB, ...
 
-Running this database mainly determine the hardware requirements for a robinhood installation
+Running the database mainly determine the hardware requirements for a robinhood installation
 in terms of disk space, memory and CPU:
 * It is recommended to store the database on a dedicated disk, different from the system.
 You can mount this disk as the default MySQL data path `/var/lib/mysql` or specify an alternative path in `/etc/my.cnf` (`datadir` parameter).
