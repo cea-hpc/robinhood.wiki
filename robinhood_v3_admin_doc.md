@@ -5,10 +5,12 @@
 ### Software installation
 #### From RPM
 #### From Sources
+
 ## Feeding the beast
 ### Initial scan
 ### Regular scan
 ### Reading Lustre changelogs
+### Optimizing database ingest rate
 
 ## Policies
 ### From v2 to v3
