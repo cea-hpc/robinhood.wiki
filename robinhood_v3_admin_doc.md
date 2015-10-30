@@ -2,7 +2,6 @@
 
 ## Installation
 ### Hardware considerations
-#### Database
 Robinhood relies on a database backend to store a filesystem metadata replicate.
 Currently, it can use MySQL as database, or MariaDB (community version of MySQL).
 These databases can be used with several engines like InnoDB, MyISAM, TokuDB, ...
