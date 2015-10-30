@@ -16,9 +16,9 @@
 ### From v2 to v3
 ### Policy concepts
 #### Actions
-#### Actions parameters
-### Policy declaration
-#### Templates and Legacy policies
+#### Action parameters
+### Policy declarations
+#### Templates and legacy policies
 #### Policy declaration
 ### Policy parameters
 ### Policy rules
