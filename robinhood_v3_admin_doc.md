@@ -4,7 +4,7 @@
 ### Hardware considerations
 Robinhood relies on a database backend to store a filesystem metadata replicate.
 Currently, it can use MySQL as database, or MariaDB (community version of MySQL).
-MySQL/MariaDB offer a choice of engines like InnoDB, MyISAM, TokuDB, ...
+MySQL/MariaDB offer a choice of DB engines like InnoDB, MyISAM, TokuDB, ...
 
 Running the database mainly determine the hardware requirements for a robinhood installation
 in terms of disk, memory and CPU:
