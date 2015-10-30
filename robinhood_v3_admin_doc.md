@@ -1,4 +1,4 @@
-# Robinhood v3 documentation
+# Robinhood v3 administrator guide
 
 ## Installation
 ### Hardware considerations
