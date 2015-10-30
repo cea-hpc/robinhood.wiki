@@ -10,7 +10,7 @@ Running the database mainly determine the hardware requirements for a robinhood 
 in terms of disk space, memory and CPU:
 * It is recommended to store the database on a dedicated disk, different from the system.
 You can mount this disk as the default MySQL data path `/var/lib/mysql` or specify an alternative path in `/etc/my.cnf` (`datadir` parameter).
-* Required disk space is around 1KB per entry (100GB for 100 million entries, 1TB for 1 billion entries, etc.). This sizing is influenced by filesystems contents like entry name and path length, stripe width...
+* Required disk space is around 1KB per entry (e.g. 100GB for 100 million entries, 1TB for 1 billion entries...). This sizing is influenced by filesystems contents like entry name and path length, stripe width...
 * The more memory, the better. Of course, the ideal configuration is to have all the DB cached in memory, which is possible with a few hundred millions of entries. Else the DB has to read from disk in some cases, which results in lower performance.
 * Benchmarks show it is better to have a higher CPU frequency than more CPU cores.
 
