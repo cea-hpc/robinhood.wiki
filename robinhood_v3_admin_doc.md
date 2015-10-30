@@ -13,7 +13,7 @@ You can mount this disk as the default MySQL data path `/var/lib/mysql` or speci
 * Required disk space is around 1KB per entry (e.g. 100GB for 100 million entries, 1TB for 1 billion entries...). This sizing is influenced by filesystems contents profile like entry name and path length, stripe width...
 * A writeback cache protected from power loss greatly improves robinhood ingest rate without compromising database consistency.
 * SSDs are better for databases than classic spinning disks. Even if using a writeback cache, SSD will spead up random reads on the database, which is solicited for reporting and policy scheduling, and if the memory cannot hold the whole DB. SSDs also offer much more IOPS if you don't have a write-back cache.
-* The more memory, the better. Of course, the ideal configuration is to have all the DB cached in memory, which is currently possible with a few hundreds millions of entries. Else the DB has to read from disk in some cases, which results in lower performance. Don't forget to tune database memory pool size whose default is ridiculously low, else all your memory will be useless.
+* The more memory, the better. Of course, the ideal configuration is to have all the DB cached in memory, which is currently possible with a few hundreds millions of entries. Else the DB engine has to read from disk in some cases, which results in lower performance. Don't forget to tune database memory pool size whose default is ridiculously low, else all your memory will be useless.
 * Benchmarks show it is better to have a higher CPU frequency vs. more CPU cores. E.g. prefer 3GHz 6 cores, than 2.5GHz 8 cores.
 
 ### Software installation
