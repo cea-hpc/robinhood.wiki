@@ -10,7 +10,7 @@
 ### Initial scan
 ### Regular scan
 ### Reading Lustre changelogs
-### Optimizing database ingest rate
+### Optimizing ingest rate
 
 ## Policies
 ### From v2 to v3
