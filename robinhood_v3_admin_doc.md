@@ -17,6 +17,7 @@ You can mount this disk as the default MySQL data path `/var/lib/mysql` or speci
 * Benchmarks show it is better to have a higher CPU frequency vs. more CPU cores. E.g. prefer 3GHz 6 cores than 2.5GHz 8 cores.
 
 ### Software installation
+#### Prerequisites
 #### From RPMs
 #### From Sources
 ### Tunings
