@@ -18,8 +18,8 @@ You can mount this disk as the default MySQL data path `/var/lib/mysql` or speci
 
 ### Software installation
 #### Prerequisites
-#### From RPMs
-#### From Sources
+#### Installation from RPMs
+#### Installation from sources
 ### Database setup and tunings
 ### Lustre setup and tunings
 
