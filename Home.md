@@ -27,6 +27,7 @@ Slide decks are available on the event page, in [[RUG 2015 agenda|RUG2015#agenda
 * Download the latest version: [robinhood 2.5.5](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.5) (2015/06/09)
 * [[Online documentation|Documentation]]
 * [Quick tour (pdf slides)](http://robinhood.sourceforge.net/files/LUG13-robinhood.pdf)
+* [[Contributing]]
 * [Browse code](http://github.com/cea-hpc/robinhood)
 * Checkout git repository: `git clone https://github.com/cea-hpc/robinhood.git`
 * [[ChangeLog]]
