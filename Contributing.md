@@ -15,7 +15,9 @@ There are currently (Nov. 2015) two active branches:
 It is not expected that master (i.e. 2.5.x branch) receives any major change now, only bug fixes. Significant developments should happen on b_3.0.
 
 # Coding conventions
-There are no strictly enforced coding conventions (except for indentation, code must use 4-spaces indent). Try to be homogeneous with the lines around.
+* Code must use 4-spaces indent
+* No space after '(' or before ')'
+* Vertically align opening and closing braces of code blocks: functions, if/else blocks, while, for, switch...
 
 # Testing your patch
 Before you submit a patch, make sure you don't break the build for both Lustre and Posix modes. On a machine with Lustre installed, you can check this by running:
