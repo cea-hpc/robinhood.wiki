@@ -19,6 +19,8 @@ It is not expected that master (i.e. 2.5.x branch) receives any major change now
 * No space after '(' or before ')'
 * Vertically align opening and closing braces of code blocks: functions, if/else blocks, while, for, switch...
 
+If you edit a part of code that do not follow these conventions, you are welcome to modify it to match these style rules.
+
 # Testing your patch
 Before you submit a patch, make sure you don't break the build for both Lustre and Posix modes. On a machine with Lustre installed, you can check this by running:
 
