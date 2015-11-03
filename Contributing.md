@@ -1,5 +1,4 @@
-# Contributing
-## Communication channels
+# Communication channels
 The robinhood community exchanges on three mailing lists:
 * robinhood-devel@lists.sf.net for design/development related discussions
 * robinhood-news@lists.sf.net to be informed about new releases
@@ -7,7 +6,7 @@ The robinhood community exchanges on three mailing lists:
 
 Subscribing to any of them can be done from here: http://sourceforge.net/p/robinhood/mailman/?source=navbar
 
-## Source code
+# Source code
 The source is available on https://github.com/cea-hpc/robinhood.git
 There are currently (Nov. 2015) two active branches:
 * master: which corresponds to the current stable release branch (2.5.x)
@@ -15,10 +14,10 @@ There are currently (Nov. 2015) two active branches:
 
 It is not expected that master (i.e. 2.5.x branch) receives any major change now, only bug fixes. Significant developments should happen on b_3.0.
 
-## Coding conventions
+# Coding conventions
 There are no strictly enforced coding conventions (except for indentation, code must use 4-spaces indent). Try to be homogeneous with the lines around.
 
-## Testing your patch
+# Testing your patch
 Before you submit a patch, make sure you don't break the build for both Lustre and Posix modes. On a machine with Lustre installed, you can check this by running:
 
     ./configure && make rpm
@@ -46,7 +45,7 @@ Then run the test suite (procedure for testing robinhood 2.5.x with Lustre):
     # or run only a subset
     ./2-run-tests.sh 100a,226,601
 
-## Submitting a patch
+# Submitting a patch
 Contributions can be pushed for review on gerrithub: https://review.gerrithub.io/#/q/project:cea-hpc/robinhood
 Once subscribed to github and gerrithub, do this to set up gerrit hub in a git repository:
 
