@@ -273,6 +273,18 @@ For more details about these parameters and other possible options, refer to [[r
 
 = Feeding the beast =
 == Initial scan ==
+To populate the DB, we have to run an initial scan. Unlike scanning in daemon mode, we just want to scan once and exit. So we run:
+ robinhood --scan --once
+
+If you want to override configuration values for log file, use the '-L' option. For example, let's specify '-L stderr'
+ rbh-lhsm -L stderr --scan --once
+
+You get something like this:
+
+ 2015/11/13 14:08:02 FS_Scan | Starting scan of /mnt/lustre
+ 2015/11/13 14:30:03 FS_Scan | Full scan of /mnt/lustre completed, 7130542 entries found (0 errors). Duration = 22.01min
+ 2015/11/13 14:30:04 Main | FS Scan finished
+
 == Regular scan ==
 == Reading Lustre changelogs ==
 
