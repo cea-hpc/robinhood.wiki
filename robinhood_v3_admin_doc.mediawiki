@@ -1,7 +1,7 @@
-# Robinhood v3 admin documentation (work in progress)
+= Robinhood v3 admin documentation (work in progress) =
 
-## Installation
-### Hardware considerations
+= Installation =
+== Hardware considerations ==
 Robinhood relies on a database backend to store a filesystem metadata replicate.
 Currently, it can use MySQL as database, or MariaDB (community version of MySQL).
 MySQL/MariaDB offer a choice of DB engines like InnoDB, MyISAM, TokuDB, ...
@@ -16,15 +16,15 @@ You can mount this disk as the default MySQL data path `/var/lib/mysql` or speci
 * The more memory, the better. Of course, the ideal configuration is to have all the DB cached in memory, which is currently possible with a few hundreds millions of entries. Else the DB engine has to read from disk in some cases, which results in lower performance. Don't forget to tune database memory pool size whose default is ridiculously low, else all your gigabytes of memory will be useless.
 * Benchmarks show it is better to have a higher CPU frequency vs. more CPU cores. E.g. prefer 3GHz 8 cores than 2.5GHz 12 cores.
 
-### Software installation
-#### Components and location
+== Software installation ==
+=== Components and location ===
 Robinhood requires:
 * Access to the filesystem to manage: it must run on a filesystem client.
 * Access to a MySQL or MariaDB database.
- * It is recommended to run Robinhood on the same machine as the database server to avoid network latency for accessing the database.
- * If it is not possible, the Robinhood machine must at least be configured as a database client.
+** It is recommended to run Robinhood on the same machine as the database server to avoid network latency for accessing the database.
+** If it is not possible, the Robinhood machine must at least be configured as a database client.
 
-#### Software prerequisites
+=== Software prerequisites ===
 The following software is required on robinhood machine:
 * MySQL or MariaDB client >= 5.1.6
 * glib2 >= 2.16
@@ -32,12 +32,12 @@ The following software is required on robinhood machine:
 * Robinhood supports all POSIX filesystems, and provides exclusive features for all Lustre versions since 1.8.
 
 * Specific requirements for Lustre/HSM feature (robinhood "lhsm" status manager):
-  * Lustre >= 2.5 (both client and servers)
+** Lustre >= 2.5 (both client and servers)
 
 * Specific requirements for backup feature (robinhood "backup" status manager):
-  * Lustre >= 2.0 (both client and servers)
+** Lustre >= 2.0 (both client and servers)
 
-#### Installation from RPMs
+=== Installation from RPMs ===
 
 Pre-generated RPMs are available on sourceforge download center, for the following configurations:
 * x86_64 architectures, RHEL 5/6/7 families.
@@ -52,28 +52,30 @@ Pre-generated RPMs are available on sourceforge download center, for the followi
 
 Note that `robinhood-*-posix` and `robinhood-*-lustre` packages are not compatible. They can't be installed together on the same system, except in an alternative path (see _Installation from sources_ below for details about building robinhood to run in non-standard paths).
 
-#### Installation from sources
-### Database setup and tunings
-### Lustre setup and tunings
+=== Installation from sources
+=== Database setup and tuning
+=== Lustre setup and tunings
 
-## Feeding the beast
-### Initial scan
-### Regular scan
-### Reading Lustre changelogs
-### Optimizing ingest rate
+= Feeding the beast
+== Initial scan
+== Regular scan
+== Reading Lustre changelogs
+== Optimizing ingest rate
 
-## Policies
-### From v2 to v3
-### Policy concepts
-#### Actions
-#### Action parameters
-### Policy declarations
-#### Templates and legacy policies
-#### Policy declaration
-### Policy parameters
-### Policy rules
+= Policies
+== From v2 to v3
+== Policy concepts
+=== Actions
+=== Action parameters
+=== Policy declarations
+=== Templates and legacy policies
+== Policy declaration
+== Policy parameters
+== Policy rules
 
-## Plugins documentation
-### common
-### lhsm
-### backup
+= Plugins documentation
+== common
+== lhsm
+== backup
+== basic status manager
+== alerter
