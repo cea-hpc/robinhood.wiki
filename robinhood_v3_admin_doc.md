@@ -45,7 +45,7 @@ Pre-generated RPMs are available on sourceforge download center, for the followi
 * Filesystems: POSIX, Lustre 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7
 
 `robinhood-adm` package provides:
-* Administration helpers for database and filesystem management (`rbh-config` command). It is to be installed on robinhood host (and on MDS in the case of Lustre 2.x).
+* Administration helpers for database and filesystem management (`rbh-config` command). It is to be installed on robinhood host. It can also be helpful on Lustre MDS with Lustre 2.x.
 
 `robinhood-3.X-X-posix` package provides:
 * Robinhood for POSIX filesystems (include binaries, `/etc/init.d/robinhood` service, man pages, configuration templates, policy-specific plugins...).
