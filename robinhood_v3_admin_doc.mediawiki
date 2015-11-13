@@ -159,6 +159,23 @@ This little script is very convenient to analyze your database performance and i
 
 === Lustre setup and tunings ===
 
+==== Tunings ====
+Robinhood access to Lustre is somehow particular as it mainly performs metadata queries to the filesystem, unlike most clients that perform I/Os. So tuning the Lustre client where robinhood runs may be different from the usual client tunings. In particular, robinhood is more sensitive to mdc parameters than osc parameters.
+
+ # example of tunings:
+ lctl set_param llite.*.statahead_max=4
+ lctl set_param ldlm.namespaces.*.lru_size=100
+ lctl set_param ldlm.namespaces.*.lru_max_age=1200
+ lctl set_param mdc.*.max_rpcs_in_flight=64
+ sysctl -w lnet.debug=0
+
+Make sure <tt>ko2iblnd peer_credits</tt> is enough to handle the specified <tt>max_rpcs_in_flight</tt>, and that the same parameter on MDS is set accordingly.
+
+==== Enabling Lustre v2 Changelogs ====
+
+==== Setting up Lustre/HSM ====
+
+
 = Feeding the beast =
 == Initial scan ==
 == Regular scan ==
