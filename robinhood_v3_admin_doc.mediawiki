@@ -237,30 +237,31 @@ Robinhood RPM installs templates of configuration in <tt>/etc/robinhood.d/templa
 
 The following example is the minimal configuration file to run robinhood:
 
-General {
+ General {
     fs_path = "/path/to/fs";
     fs_type = fstype; # eg. lustre, ext4, xfs...
-}
-Log {
+ }
+ Log {
     log_file = "/var/log/robinhood/myfs.log";
     report_file = "/var/log/robinhood/myfs_actions.log";
     alert_file = "/var/log/robinhood/myfs_alerts.log";
-}
-ListManager {
+ }
+ ListManager {
     MySQL {
         server = db_host;
         db = robinhood_test;
         user = robinhood;
         password_file = /etc/robinhood.d/.dbpassword;
     }
-}
-# Lustre 2.x only
-ChangeLog {
+ }
+ # Lustre 2.x only
+ ChangeLog {
     MDT {
         mdt_name = "MDT0000";
         reader_id = "cl1";
     }
-}
+ }
+
 For more details about these parameters and other possible options, refer to [[robinhood_v3_config_reference | Configuration Reference]].
 
 = Feeding the beast =
