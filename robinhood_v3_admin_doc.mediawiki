@@ -168,7 +168,7 @@ To manage transactions efficiently, innodb needs a storage backend with high IOP
 * Safe (needs specific hardware): put your DB on a SSD device, or use a write-back capable storage that is protected against power-failures. In this case, no DB operation can be lost.
 * Cheap (and unsafe): add this tuning to <tt>/etc/my.cnf</tt>: <tt>innodb_flush_log_at_trx_commit=2</tt>. This results in flushing transactions to disk only every second, which dramatically reduce the required IO rate. The risk is to loose the last second of recorded information if the DB host crashes. This is affordable if you use to scan your filesystem (the missing information will be added to the database during the next scan). If you read Lustre changelogs, then you will need to scan your filesystem after a DB server failure.
 
-'''Analysis'''
+'''Load analysis'''
 
 This little script is very convenient to analyze your database performance and it often suggests relevant tunings: [http://mysqltuner.pl]
 
@@ -206,6 +206,13 @@ To enable this feature, you need to register a changelog reader on Lustre MDS:
 
 ==== Setting up Lustre/HSM ====
 
+Lustre/HSM feature allows migrating data from a Lustre tier0 level to an external storage backend (tier1).
+
+To use this feature, you need:
+* Lustre >= 2.5 on both Lustre servers and clients running robinhood or copy agents.
+* To enable hsm coordinator on MDS (see [https://build.hpdd.intel.com/job/lustre-manual/lastSuccessfulBuild/artifact/lustre_manual.xhtml#lustrehsm Lustre manual])
+* Run a specific copytool for your backend (lhsmtool_posix, lhsmd_hpss, lhsmtool_dmf, ...) on some lustre clients.
+* Enable Lustre MDT changelogs to allow robinhood receiving HSM events (see [[robinhood_v3_admin_doc#enabling-lustre-v2-changelogs | Enabling Lustre v2 changelogs]]
 
 = Feeding the beast =
 == Initial scan ==
