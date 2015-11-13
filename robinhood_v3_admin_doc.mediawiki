@@ -69,7 +69,7 @@ Then, build robinhood RPMs by running:
 Specific <tt>configure</tt> options:
 * <tt>--disable-lustre</tt>: force building robinhood for POSIX only, even if Lustre is installed on the machine.
 * <tt>--prefix=''path''</tt>: generate RPMs to install robinhood in an alternative location (default is <tt>/usr</tt>).
-
+* For other options run: <tt>./configure --help</tt>
 
 === Database setup and tuning ===
 === Lustre setup and tunings ===
