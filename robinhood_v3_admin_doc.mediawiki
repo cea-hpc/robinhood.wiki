@@ -81,7 +81,7 @@ Install 'mysql' and 'mysql-server' packages on the node where you want to run th
 Start the database engine:
  service mysqld start
 
-==== Create robinhood database ====
+==== Creating robinhood database ====
 Robinhood needs 1 database per managed filesystem.
 
 '''Common configuration''': you can cimply create the database using the helper command:
@@ -213,6 +213,55 @@ Requirements:
 * Enable hsm coordinator on MDS (see [https://build.hpdd.intel.com/job/lustre-manual/lastSuccessfulBuild/artifact/lustre_manual.xhtml#lustrehsm Lustre manual])
 * Run a specific copytool for your backend (lhsmtool_posix, lhsmd_hpss, lhsmtool_dmf, ...) on some lustre clients.
 * Enable Lustre MDT changelogs to allow robinhood receiving HSM events (see [[robinhood_v3_admin_doc#enabling-lustre-v2-changelogs | Enabling Lustre v2 changelogs]]).
+
+=== Robinhood configuration ===
+
+By default, robinhood consider configuration files <tt>/etc/robinhood.d/*.conf</tt>
+
+For a single filesystem, you can write a configuration file like <tt>/etc/robinhood.d/''myfs''.conf</tt>. In this case, you don't have to specify a configuration file in robinhood command line. You can simply run commands like:
+ robinhod --scan
+ rbh-find -name foo
+ rbh-report -i
+
+If you want to manage several filesystem on the same host, you must write 1 configuration file per filesystem, for example: <tt>/etc/robinhood.d/''myfs1''.conf</tt>, <tt>/etc/robinhood.d/''myfs2''.conf</tt>. In this case, you have to specify a configuration name in robinhood command line:
+ robinhod -f myfs1 --scan
+ rbh-find -f myfs2 -name foo
+ rbh-report -f myfs1 -i
+
+If your configuration is is a different directory, you need to specify the full path on command line, e.g.:
+  robinhod -f /home/foo/test.conf --scan
+
+Robinhood RPM installs templates of configuration in <tt>/etc/robinhood.d/templates</tt> directory. They provide examples of various policy applications.
+
+==== Minimal configuration ====
+
+The following example is the minimal configuration file to run robinhood:
+
+General {
+    fs_path = "/path/to/fs";
+    fs_type = fstype; # eg. lustre, ext4, xfs...
+}
+Log {
+    log_file = "/var/log/robinhood/myfs.log";
+    report_file = "/var/log/robinhood/myfs_actions.log";
+    alert_file = "/var/log/robinhood/myfs_alerts.log";
+}
+ListManager {
+    MySQL {
+        server = db_host;
+        db = robinhood_test;
+        user = robinhood;
+        password_file = /etc/robinhood.d/.dbpassword;
+    }
+}
+# Lustre 2.x only
+ChangeLog {
+    MDT {
+        mdt_name = "MDT0000";
+        reader_id = "cl1";
+    }
+}
+For more details about these parameters and other possible options, refer to [[robinhood_v3_config_reference | Configuration Reference]].
 
 = Feeding the beast =
 == Initial scan ==
