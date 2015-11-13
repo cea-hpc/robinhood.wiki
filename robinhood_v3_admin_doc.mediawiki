@@ -352,7 +352,14 @@ The deamon will continuously read changelog records from the filesystem and upda
 == Running policies ==
 === from command line ===
 === using triggers ===
-
+= Reporting commands =
+== rbh-report ==
+== rbh-find ==
+== rbh-du ==
+= Other commands =
+== rbh-undelete ==
+== rbh-recov ==
+== rbh-import ==
 = Plugins documentation =
 == common ==
 == lhsm ==
