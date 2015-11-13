@@ -276,7 +276,10 @@ For more details about these parameters and other possible options, refer to [[r
 To populate the DB, we have to run an initial scan. Unlike scanning in daemon mode, we just want to scan once and exit. So we run:
  robinhood --scan --once
 
-If you want to override configuration values for log file, use the '-L' option. For example, you can specify '-L stderr'
+* If your filesystem contains millions of entries, the scan may take a while... In this case you cab detach the scan from your terminal by specifying '--detach':
+ robinhood --scan --once --detach
+
+* If you want to override configuration values for log file, use the '-L' option. For example, you can specify '-L stderr'
  robinhood -L stderr --scan --once
 
 You get something like this:
