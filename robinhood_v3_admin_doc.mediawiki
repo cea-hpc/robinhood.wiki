@@ -218,18 +218,20 @@ Requirements:
 
 By default, robinhood consider configuration files <tt>/etc/robinhood.d/*.conf</tt>
 
-For a single filesystem, you can write a configuration file like <tt>/etc/robinhood.d/''myfs''.conf</tt>. In this case, you don't have to specify a configuration file in robinhood command line. You can simply run commands like:
+* For a single filesystem, you can write a configuration file like <tt>/etc/robinhood.d/''myfs''.conf</tt>. In this case, you don't have to specify a configuration file in robinhood command line. You can simply run commands like:
  robinhod --scan
  rbh-find -name foo
  rbh-report -i
 
-If you want to manage several filesystem on the same host, you must write 1 configuration file per filesystem, for example: <tt>/etc/robinhood.d/''myfs1''.conf</tt>, <tt>/etc/robinhood.d/''myfs2''.conf</tt>. In this case, you have to specify a configuration name in robinhood command line:
+* If you want to manage several filesystem on the same host, you must write 1 configuration file per filesystem, for example: <tt>/etc/robinhood.d/''myfs1''.conf</tt>, <tt>/etc/robinhood.d/''myfs2''.conf</tt>. In this case, you have to specify a configuration name in robinhood command line:
  robinhod -f myfs1 --scan
  rbh-find -f myfs2 -name foo
  rbh-report -f myfs1 -i
 
-If your configuration is is a different directory, you need to specify the full path on command line, e.g.:
+* If your configuration is is a different directory, you need to specify the full path on command line, e.g.:
   robinhod -f /home/foo/test.conf --scan
+
+==== Configuration templates ====
 
 Robinhood RPM installs templates of configuration in <tt>/etc/robinhood.d/templates</tt> directory. They provide examples of various policy applications.
 
