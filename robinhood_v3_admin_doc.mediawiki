@@ -84,7 +84,9 @@ Start the database engine:
 ==== Create a robinhood database ====
 Robinhood needs 1 database per managed filesystem.
 
-'''Common configuration''': you can cimply create the database using the helper command: <tt>rbh-config create_db [options]</tt>.
+'''Common configuration''': you can cimply create the database using the helper command:
+ rbh-config create_db [options]
+
 '''Advanced configuration''' : The helper is for most common configurations. If you have specific needs in terms of access control, database ownership, etc. you should create and setup the database using mysql commands directly, for example:
  mysqladmin create ''robinhood_db''
  mysql ''robinhood_db''
@@ -97,6 +99,8 @@ Checking access rights:
  mysql> SHOW GRANTS FOR robinhood;
 Checking DB connexion:
  mysql --user=robinhood --password=''password'' --host=''db_host'' ''robinhood_db''
+
+Initially, the database schema is empty. Robinhood will create it the first time it starts.
 
 === Lustre setup and tunings ===
 
