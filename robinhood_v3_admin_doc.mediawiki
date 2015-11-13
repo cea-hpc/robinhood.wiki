@@ -55,9 +55,9 @@ Note that <tt>robinhood-*-posix</tt> and <tt>robinhood-*-lustre</tt> packages ar
 === Build and installation from sources ===
 
 *retrieve Robinhood tarball from [http://sourceforge.net/projects/robinhood/files/robinhood sourceforge download center] and untar it:
- tar xf robinhood-3.0.tar.gz
+ tar zxf robinhood-3.0.tar.gz
  cd robinhood-3.0
-*or: clone robinhood git repository and initialize the code tree (requires the following packages: <tt>automake</tt>, <tt>autoconf</tt>, <tt>libtool</tt>):
+*or: clone robinhood git repository and initialize the code tree (requires packages <tt>automake</tt>, <tt>autoconf</tt>, <tt>libtool</tt>):
  git clone https://github.com/cea-hpc/robinhood.git
  cd robinhood.git
  . autogen.sh
@@ -67,9 +67,9 @@ Then, build robinhood RPMs by running:
  make rpm
 
 Specific <tt>configure</tt> options:
-* <tt>--disable-lustre</tt>: force building robinhood for POSIX only, even if Lustre is installed on the machine.
 * <tt>--prefix=''path''</tt>: generate RPMs to install robinhood in an alternative location (default is <tt>/usr</tt>).
-* For other options run: <tt>./configure --help</tt>
+* <tt>--disable-lustre</tt>: force building robinhood for POSIX only, even if Lustre is installed on the machine.
+* Other options are available. To list them all, run: <tt>./configure --help</tt>
 
 === Database setup and tuning ===
 === Lustre setup and tunings ===
