@@ -87,7 +87,7 @@ Robinhood needs 1 database per managed filesystem.
 '''Common configuration''': you can cimply create the database using the helper command:
  rbh-config create_db [options]
 
-'''Advanced configuration''' : The helper is for most common configurations. If you have specific needs in terms of access control, database ownership, etc. you should create and setup the database using mysql commands directly, for example:
+'''Advanced configuration''' : The helper above is for most common configurations. If you have specific needs in terms of access control, database ownership, etc. you should create and setup the database using mysql commands directly, for example:
  mysqladmin create robinhood_db
  mysql robinhood_db
  mysql> create user robinhood identified by password;
