@@ -157,7 +157,7 @@ To manage transactions efficiently, innodb needs a storage backend with high IOP
 
 This little script is very convenient to analyze your database performance and it often suggests relevant tunings: [http://mysqltuner.pl]
 
-=== Lustre setup and tunings ===
+=== Lustre tunings and setup ===
 
 ==== Tunings ====
 Robinhood access to Lustre is somehow particular as it mainly performs metadata calls to the filesystem unlike most clients that perform I/Os. So tuning the Lustre client where robinhood runs may be different from the usual client tunings. In particular, robinhood is more sensitive to mdc parameters than osc parameters.
@@ -173,6 +173,8 @@ Make sure <tt>ko2iblnd peer_credits</tt> is enough to handle the specified <tt>m
 
 ==== Enabling Lustre v2 Changelogs ====
 
+
+
 ==== Setting up Lustre/HSM ====
 
 
@@ -180,6 +182,22 @@ Make sure <tt>ko2iblnd peer_credits</tt> is enough to handle the specified <tt>m
 == Initial scan ==
 == Regular scan ==
 == Reading Lustre changelogs ==
+Changelogs feature of Lustre (>=2.0) allows robinhood receiving notifications of changes in a Lustre filesystem. Once you have initially populated robinhood database by running an initial scan, you don't need to run other scans to update the database contents. You just need to make robinhood listen to the changelog, so its database is updated near real-time.
+
+To enable this feature, you need to register a changelog reader on Lustre MDS:
+* Run <tt>rbh-config enable_chglogs ''fsname''</tt> on the MDS before the initial filesystem scan (you can also use 'lctl changelog_register' command instead).
+* If you have multiple MDT (DNE), you need to register 1 changelog reader per MDT.
+* Remember the returned reader id (e.g. ''cl1'') for each MDT. You will need to set it in robinhood configuration.
+* In Robinhood configuration, set changelog parameters in a ''changelog'' block:
+ ChangeLog {
+    # if you have multiple MDT (DNE)
+    # define one MDT block per MDT
+    MDT {
+        mdt_name = "MDT0000";
+        reader_id = "cl1";
+    }
+ }
+
 == Optimizing ingest rate ==
 
 = Policies =
