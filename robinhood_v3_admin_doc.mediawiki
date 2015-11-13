@@ -160,7 +160,7 @@ This little script is very convenient to analyze your database performance and i
 === Lustre setup and tunings ===
 
 ==== Tunings ====
-Robinhood access to Lustre is somehow particular as it mainly performs metadata queries to the filesystem, unlike most clients that perform I/Os. So tuning the Lustre client where robinhood runs may be different from the usual client tunings. In particular, robinhood is more sensitive to mdc parameters than osc parameters.
+Robinhood access to Lustre is somehow particular as it mainly performs metadata calls to the filesystem unlike most clients that perform I/Os. So tuning the Lustre client where robinhood runs may be different from the usual client tunings. In particular, robinhood is more sensitive to mdc parameters than osc parameters.
 
  # example of tunings:
  lctl set_param llite.*.statahead_max=4
