@@ -319,7 +319,7 @@ To set up regular scan:
 
 The deamon will run a full filesystem scan. Once finished, it will wait during the given ''scan_interval'' before it starts a new scan.
 
-For the detail of fs_scan parameters, see [[robinhood_v3_config_reference#fs_scan | configuration reference: fs_scan]].
+For the detail of fs_scan parameters, see [[robinhood_v3_config_reference#fs_scan | Configuration Reference: fs_scan]].
 
 == Reading Lustre changelogs ==
 
