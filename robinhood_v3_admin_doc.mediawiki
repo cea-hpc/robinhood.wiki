@@ -233,7 +233,7 @@ By default, robinhood consider configuration files <tt>/etc/robinhood.d/*.conf</
  rbh-find -f myfs2 -name foo
  rbh-report -f myfs1 -i
 
-* If your configuration is is a different directory, you need to specify the full path on command line, e.g.:
+* If your configuration is located in a different directory, you need to specify the full path on command line, e.g.:
   robinhod -f /home/foo/test.conf --scan
 
 ==== Configuration templates ====
