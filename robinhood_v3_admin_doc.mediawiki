@@ -102,6 +102,21 @@ Checking DB connexion:
 
 Initially, the database schema is empty. Robinhood will create it the first time it starts.
 
+==== Robinhood DB configuration ====
+
+In robinhood configuration, access to the database is configured in a ''ListManager'' block:
+
+ ListManager {
+    MySQL {
+        server = db_host;
+        db = robinhood_db;
+        user = robinhood;
+        password_file = /etc/robinhood.d/.dbpassword;
+    }
+ }
+
+In the example above, <tt>/etc/robinhood.d/.dbpassword</tt> is a file with restricted access (root/600) that contains the password to access the database.
+
 ==== Database tunings ====
 
 '''/etc/my.cnf example'''
@@ -173,15 +188,6 @@ Make sure <tt>ko2iblnd peer_credits</tt> is enough to handle the specified <tt>m
 
 ==== Enabling Lustre v2 Changelogs ====
 
-
-
-==== Setting up Lustre/HSM ====
-
-
-= Feeding the beast =
-== Initial scan ==
-== Regular scan ==
-== Reading Lustre changelogs ==
 Changelogs feature of Lustre (>=2.0) allows robinhood receiving notifications of changes in a Lustre filesystem. Once you have initially populated robinhood database by running an initial scan, you don't need to run other scans to update the database contents. You just need to make robinhood listen to the changelog, so its database is updated near real-time.
 
 To enable this feature, you need to register a changelog reader on Lustre MDS:
@@ -197,6 +203,14 @@ To enable this feature, you need to register a changelog reader on Lustre MDS:
         reader_id = "cl1";
     }
  }
+
+==== Setting up Lustre/HSM ====
+
+
+= Feeding the beast =
+== Initial scan ==
+== Regular scan ==
+== Reading Lustre changelogs ==
 
 == Optimizing ingest rate ==
 
