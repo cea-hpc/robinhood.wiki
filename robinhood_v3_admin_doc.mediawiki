@@ -273,10 +273,20 @@ For more details about these parameters and other possible options, refer to [[r
 
 = Feeding the beast =
 == Initial scan ==
+=== Before you start ===
+If scanning your filesystem is expected to be a long operation (e.g. millions of entries), you have to think about several things before you run the initial scan. Else, you may need to scan again to take later changes into account.
+
+So before you run the first scan, it is recommended to:
+* Define the fileclasses you want to be reported (see [ref]).
+* Include the policy declarations you need to manage the filesystem (see [ref]).
+
+Finally
+
+=== Running the scan ===
 To populate the DB, we have to run an initial scan. Unlike scanning in daemon mode, we just want to scan once and exit. So we run:
  robinhood --scan --once
 
-* If your filesystem contains millions of entries, the scan may take a while... In this case you cab detach the scan from your terminal by specifying '--detach':
+* If your filesystem contains millions of entries, the scan may take a while... In this case you can detach the scan from your terminal by specifying '--detach':
  robinhood --scan --once --detach
 
 * If you want to override configuration values for log file, use the '-L' option. For example, you can specify '-L stderr'
@@ -294,6 +304,10 @@ You get something like this:
 To enable changelog feature on a Lustre filesystem, see above section: [[robinhood_v3_admin_doc#enabling-lustre-v2-changelogs | Enabling Lustre v2 changelogs]]
 
 == Optimizing ingest rate ==
+=== Interpreting pipeline statistics ===
+=== Improving database access ===
+
+
 
 = Policies =
 == From v2 to v3 ==
