@@ -208,9 +208,9 @@ To enable this feature, you need to register a changelog reader on Lustre MDS:
 
 Lustre/HSM feature allows migrating data from a Lustre tier0 level to an external storage backend (tier1).
 
-To use this feature, you need:
+Requirements:
 * Lustre >= 2.5 on both Lustre servers and clients running robinhood or copy agents.
-* To enable hsm coordinator on MDS (see [https://build.hpdd.intel.com/job/lustre-manual/lastSuccessfulBuild/artifact/lustre_manual.xhtml#lustrehsm Lustre manual])
+* Enable hsm coordinator on MDS (see [https://build.hpdd.intel.com/job/lustre-manual/lastSuccessfulBuild/artifact/lustre_manual.xhtml#lustrehsm Lustre manual])
 * Run a specific copytool for your backend (lhsmtool_posix, lhsmd_hpss, lhsmtool_dmf, ...) on some lustre clients.
 * Enable Lustre MDT changelogs to allow robinhood receiving HSM events (see [[robinhood_v3_admin_doc#enabling-lustre-v2-changelogs | Enabling Lustre v2 changelogs]]
 
