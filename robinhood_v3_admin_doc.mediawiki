@@ -162,7 +162,7 @@ It is a least recommended to tune the value of <tt>innodb_buffer_pool_size</tt> 
  [mysqld_safe]
  open-files-limit=2048
 
-'''IOPS'''
+'''Need more IOPS?'''
 
 To manage transactions efficiently, innodb needs a storage backend with high IOPS performances. You can monitor you disk stress by running <tt>sar -d</tt> on your DB storage device: if <tt>%util</tt> field is close to 100%, your database rate is limited by disk IOPS. In this case you have the choice between these 2 solutions, depending on how critical is your robinhood DB content:
 * Safe (needs specific hardware): put your DB on a SSD device, or use a write-back capable storage that is protected against power-failures. In this case, no DB operation can be lost.
