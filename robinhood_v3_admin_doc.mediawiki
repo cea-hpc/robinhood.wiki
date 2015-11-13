@@ -81,7 +81,7 @@ Install 'mysql' and 'mysql-server' packages on the node where you want to run th
 Start the database engine:
  service mysqld start
 
-==== Create a robinhood database ====
+==== Create robinhood database ====
 Robinhood needs 1 database per managed filesystem.
 
 '''Common configuration''': you can cimply create the database using the helper command:
@@ -101,6 +101,55 @@ Checking DB connexion:
  mysql --user=robinhood --password=password --host=db_host robinhood_db
 
 Initially, the database schema is empty. Robinhood will create it the first time it starts.
+
+==== Database tunings ====
+
+Here is an example of tunings in <tt>/etc/my.cnf</tt> to improve database performances.
+It is a least recommended to tune the value of <tt>innodb_buffer_pool_size</tt> and <tt> innodb_log_file_size</tt>, else you would get poor performance.
+
+ [mysqld]
+ performance_schema
+ table_open_cache=2028
+ max_connections=1024
+ thread_cache_size=512
+ table_cache=2048
+ connect_timeout=60
+ key_buffer_size=512M
+ query_cache_size=512M
+ query_cache_limit=512M
+ sort_buffer_size=512M
+ read_rnd_buffer_size=1G
+ tmp_table_size=1G
+ max_heap_table_size=1G
+ 
+ # innodb_buffer_pool_size: recommended value is 80% of physical memory
+ innodb_buffer_pool_size = 100G
+ innodb_additional_mem_pool_size = 16M
+ innodb_max_dirty_pages_pct = 20
+ innodb_file_per_table = 1
+ innodb_data_file_path = ibdata1:100M:autoextend
+ innodb_write_io_threads = 32
+ innodb_read_io_threads = 32
+ innodb_flush_method=O_DIRECT
+ innodb_io_capacity=100000
+ innodb_autoinc_lock_mode=2
+ innodb_thread_concurrency=0
+ innodb_log_buffer_size=256M
+ # This parameter appears to have a significant impact on performances:
+ # see the following article to tune it appropriately:
+ # http://www.mysqlperformanceblog.com/2008/11/21/how-to-calculate-a-good-innodb-log-file-size
+ innodb_log_file_size=500M
+ innodb_log_files_in_group=4
+ innodb_lock_wait_timeout=120
+ 
+ [mysqld_safe]
+ open-files-limit=2048
+
+To manage transactions efficiently, innodb needs a storage backend with high IOPS performances. You can monitor you disk stress by running <tt>sar -d</tt> on your DB storage device: if <tt>%util</tt> field is close to 100%, your database rate is limited by disk IOPS. In this case you have the choice between these 2 solutions, depending on how critical is your robinhood DB content:
+* Safe (needs specific hardware): put your DB on a SSD device, or use a write-back capable storage that is protected against power-failures. In this case, no DB operation can be lost.
+* Cheap (and unsafe): add this tuning to <tt>/etc/my.cnf</tt>: <tt>innodb_flush_log_at_trx_commit=2</tt>. This results in flushing transactions to disk only every second, which dramatically reduce the required IO rate. The risk is to loose the last second of recorded information if the DB host crashes. This is affordable if you use to scan your filesystem (the missing information will be added to the database during the next scan). If you read Lustre changelogs, then you will need to scan your filesystem after a DB server failure.
+
+This little script is also very convenient to analyze your database performance and it often suggests relevant tunings: [http://mysqltuner.pl]
 
 === Lustre setup and tunings ===
 
