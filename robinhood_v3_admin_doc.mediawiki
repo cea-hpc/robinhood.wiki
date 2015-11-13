@@ -155,7 +155,7 @@ To manage transactions efficiently, innodb needs a storage backend with high IOP
 
 '''Analysis'''
 
-This little script is also very convenient to analyze your database performance and it often suggests relevant tunings: [http://mysqltuner.pl]
+This little script is very convenient to analyze your database performance and it often suggests relevant tunings: [http://mysqltuner.pl]
 
 === Lustre setup and tunings ===
 
