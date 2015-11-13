@@ -192,6 +192,11 @@ Changelogs feature of Lustre (>=2.0) allows robinhood receiving notifications of
 
 To enable this feature, you need to register a changelog reader on Lustre MDS:
 * Run <tt>rbh-config enable_chglogs ''fsname''</tt> on the MDS before the initial filesystem scan (you can also use 'lctl changelog_register' command instead).
+
+This registers a changelog reader (e.g. 'cl1') and sets the changelog event mask (see <tt>/proc/fs/lustre/mdd/fsname-*/changelog_mask</tt>).
+
+The reader is registered persistently. However, the changelog mask must be set when restarting the MDS (prior to any filesystem operation). 
+
 * If you have multiple MDT (DNE), you need to register 1 changelog reader per MDT.
 * Remember the returned reader id (e.g. ''cl1'') for each MDT. You will need to set it in robinhood configuration.
 * In Robinhood configuration, set changelog parameters in a ''changelog'' block:
