@@ -212,6 +212,8 @@ To enable this feature, you need to register a changelog reader on Lustre MDS:
 == Regular scan ==
 == Reading Lustre changelogs ==
 
+To enable changelog feature on a Lustre filesystem, see above section: [[robinhood_v3_admin_doc#enabling-lustre-v2-changelogs | Enabling Lustre v2 changelogs]]
+
 == Optimizing ingest rate ==
 
 = Policies =
