@@ -1,4 +1,4 @@
-= Robinhood v3 admin documentation (work in progress) =
+'''Robinhood v3 admin documentation (work in progress)'''
 
 = Installation =
 == Hardware considerations ==
@@ -52,30 +52,33 @@ Pre-generated RPMs are available on sourceforge download center, for the followi
 
 Note that `robinhood-*-posix` and `robinhood-*-lustre` packages are not compatible. They can't be installed together on the same system, except in an alternative path (see _Installation from sources_ below for details about building robinhood to run in non-standard paths).
 
-=== Installation from sources
-=== Database setup and tuning
-=== Lustre setup and tunings
+=== Installation from sources ===
+=== Database setup and tuning ===
+=== Lustre setup and tunings ===
 
-= Feeding the beast
-== Initial scan
-== Regular scan
-== Reading Lustre changelogs
-== Optimizing ingest rate
+= Feeding the beast =
+== Initial scan ==
+== Regular scan ==
+== Reading Lustre changelogs ==
+== Optimizing ingest rate ==
 
-= Policies
-== From v2 to v3
-== Policy concepts
-=== Actions
-=== Action parameters
-=== Policy declarations
-=== Templates and legacy policies
-== Policy declaration
-== Policy parameters
-== Policy rules
+= Policies =
+== From v2 to v3 ==
+== Policy concepts ==
+=== Actions ===
+=== Action parameters ===
+=== Policy declarations ===
+==== Templates and legacy policies ====
+== Policy declaration ==
+== Policy parameters ==
+== Policy rules ==
+== Running policies ==
+=== Run from command line ===
+=== Triggers ===
 
-= Plugins documentation
-== common
-== lhsm
-== backup
-== basic status manager
-== alerter
+= Plugins documentation =
+== common ==
+== lhsm ==
+== backup ==
+== basic (status manager) ==
+== alerter ==
