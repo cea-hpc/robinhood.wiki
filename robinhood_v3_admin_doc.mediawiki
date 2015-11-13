@@ -313,16 +313,15 @@ To set up regular scan:
  }
 * Run robinhood daemon:
  RHEL 5/6:
- service robinhood start
+     service robinhood start
  RHEL 7:
- systemctl start robinhood.service
+     systemctl start robinhood.service
 
 The deamon will run a full filesystem scan. Once finished, it will wait during the given ''scan_interval'' before it starts a new scan.
 
-For the detail of fs_scan parameters, see [robinhood_v3_config_reference#fs_scan].
+For the detail of fs_scan parameters, see [[robinhood_v3_config_reference#fs_scan | configuration reference: fs_scan]].
 
 == Reading Lustre changelogs ==
-
 
 To start a robinhood daemon to run changelog continuously:
 * Make sure you enabled changelog feature of Lustre, and written a 'Changelog' block in robinhood configuration. In not, refer to this section: [[robinhood_v3_admin_doc#enabling-lustre-v2-changelogs | Enabling Lustre v2 changelogs]].
@@ -330,15 +329,15 @@ To start a robinhood daemon to run changelog continuously:
  RBH_OPT="--readlog"
 * Run robinhood daemon:
  RHEL 5/6:
- service robinhood start
+     service robinhood start
  RHEL 7:
- systemctl start robinhood.service
+     systemctl start robinhood.service
+
+The deamon will continuously read changelog records from the filesystem and update its database accordingly.
 
 == Optimizing ingest rate ==
 === Interpreting pipeline statistics ===
-=== Improving database access ===
-
-
+=== Improving database ingest rate ===
 
 = Policies =
 == From v2 to v3 ==
