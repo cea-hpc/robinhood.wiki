@@ -73,8 +73,8 @@ Note that `robinhood-*-posix` and `robinhood-*-lustre` packages are not compatib
 == Policy parameters ==
 == Policy rules ==
 == Running policies ==
-=== Run from command line ===
-=== Triggers ===
+=== from command line ===
+=== using triggers ===
 
 = Plugins documentation =
 == common ==
