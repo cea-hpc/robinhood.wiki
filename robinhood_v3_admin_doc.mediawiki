@@ -84,7 +84,7 @@ Start the database engine:
 ==== Creating robinhood database ====
 Robinhood needs 1 database per managed filesystem.
 
-'''Common configuration''': you can cimply create the database using the helper command:
+'''Common configuration''': you can simply create the database using the helper command:
  rbh-config create_db [options]
 
 '''Advanced configuration''' : The helper above is for most common configurations. If you have specific needs in terms of access control, database ownership, etc. you should create and setup the database using mysql commands directly, for example:
@@ -301,6 +301,27 @@ You get something like this:
  2015/11/13 14:30:04 Main | FS Scan finished
 
 == Regular scan ==
+
+If you filesystem don't have the changelog feature (non-Lustre filesystem, or Lustre 1.x) you will need to scan it regularly to update robinhood database.
+
+To set up regular scan:
+* Make sure '--scan' option is specified in <tt>/etc/sysconfig/robinhood</tt>:
+ RBH_OPT="--scan"
+* Specify a scan interval in robinhood configuration (e.g. <tt>/etc/robinhood.d/myfs.conf</tt>):
+ fs_scan {
+     scan_interval = 1d;
+ }
+* Run the robinhood daemon:
+ [RHEL 5/6]
+ service robinhood start
+ 
+ [RHEL 7]
+ systemctl start robinhood.service
+
+The deamon will run a first full filesystem scan. Once finished, it will wait during the given ''scan_interval'' before it starts a new scan.
+
+For the detail of fs_scan parameters, see [robinhood_v3_config_reference#fs_scan].
+
 == Reading Lustre changelogs ==
 
 To enable changelog feature on a Lustre filesystem, see above section: [[robinhood_v3_admin_doc#enabling-lustre-v2-changelogs | Enabling Lustre v2 changelogs]]
