@@ -39,7 +39,7 @@ The following software is required on robinhood machine:
 
 === Installation from RPMs ===
 
-Pre-generated RPMs are available on sourceforge download center, for the following configurations:
+Pre-generated RPMs are available on [http://sourceforge.net/projects/robinhood/files/robinhood sourceforge download center] for the following configurations:
 * x86_64 architectures, RHEL 5/6/7 families.
 * Built with the default MySQL or MariaDB version for the given RHEL release.
 * Filesystems: POSIX, Lustre 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7
@@ -52,7 +52,25 @@ Pre-generated RPMs are available on sourceforge download center, for the followi
 
 Note that <tt>robinhood-*-posix</tt> and <tt>robinhood-*-lustre</tt> packages are not compatible. They can't be installed together on the same system, except in an alternative path (see ''"Installation from sources"'' below for details about building robinhood to run in non-standard paths).
 
-=== Installation from sources ===
+=== Build and installation from sources ===
+
+*retrieve Robinhood tarball from [http://sourceforge.net/projects/robinhood/files/robinhood sourceforge download center] and untar it:
+ tar xf robinhood-3.0.tar.gz
+ cd robinhood-3.0
+*or: clone robinhood git repository and initialize the code tree (requires the following packages: <tt>automake</tt>, <tt>autoconf</tt>, <tt>libtool</tt>):
+ git clone https://github.com/cea-hpc/robinhood.git
+ cd robinhood.git
+ . autogen.sh
+
+Then, build robinhood RPMs by running:
+ ./configure
+ make rpm
+
+Specific <tt>configure</tt> options:
+* <tt>--disable-lustre</tt>: force building robinhood for POSIX only, even if Lustre is installed on the machine.
+* <tt>--prefix=<path></tt>: generate RPMs to install robinhood in an alternative location.
+
+
 === Database setup and tuning ===
 === Lustre setup and tunings ===
 
