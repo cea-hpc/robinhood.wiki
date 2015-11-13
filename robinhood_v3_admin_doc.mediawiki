@@ -282,7 +282,7 @@ So before you run the first scan it is recommended to:
 * If you plan to use Lustre changelog, activate them before the scan. Else you could miss some filesystem changes.
 
 Also, think about tuning your system before the first scan to make it faster:
-[https://github.com/cea-hpc/robinhood/wiki/robinhood_v3_admin_doc#Database_tunings | database tunings], [ | filesystem tunings ], kernel tunings, robinhood tunings...
+[https://github.com/cea-hpc/robinhood/wiki/robinhood_v3_admin_doc#Database_tunings Database tunings], [ filesystem tunings ], kernel tunings, robinhood tunings...
 
 === Running the scan ===
 To populate the DB, we have to run an initial scan. Unlike scanning in daemon mode, we just want to scan once and exit. So we run:
