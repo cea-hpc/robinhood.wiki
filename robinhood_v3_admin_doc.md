@@ -44,13 +44,13 @@ Pre-generated RPMs are available on sourceforge download center, for the followi
 * Built with the default MySQL or MariaDB version for the given RHEL release.
 * Filesystems: POSIX, Lustre 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7
 
-`robinhood-adm` RPM includes:
+`robinhood-adm` package provides:
 * Administration helpers for database and filesystem management (`rbh-config` command). It is to be installed on robinhood host (and on MDS in the case of Lustre 2.x).
 
-`robinhood-3.X-X-posix`
+`robinhood-3.X-X-posix` package provides:
 * Robinhood for POSIX filesystems (include binaries, `/etc/init.d/robinhood` service, man pages, configuration templates, policy-specific plugins...).
 
-`robinhood-3.X-X-lustreX.X`
+`robinhood-3.X-X-lustreX.X` package provides:
 * Robinhood with exclusive features for Lustre filesystems (include binaries, `/etc/init.d/robinhood` service, man pages, configuration templates, policy-specific plugins...).
 
 Note that `robinhood-*-posix` and `robinhood-*-lustre` packages are not compatible. They can't be installed together on the same system, except in an alternative path (see _Installation from sources_ below for details about building robinhood to run in non-standard paths).
