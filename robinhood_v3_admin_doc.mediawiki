@@ -72,6 +72,32 @@ Specific <tt>configure</tt> options:
 * Other options are available. To list them all, run: <tt>./configure --help</tt>
 
 === Database setup and tuning ===
+
+==== Install and start the DB engine ====
+Robinhood needs a MySQL or MariaDB database for storing its data. This database can run on a different host from Robinhood node. However, a common configuration is to install robinhood on the DB host, to reduce DB request latency. 
+
+Install 'mysql' and 'mysql-server' packages on the node where you want to run the database engine.
+
+Start the database engine:
+ service mysqld start
+
+==== Create a robinhood database ====
+Robinhood needs 1 database per managed filesystem.
+
+'''Common configuration''': you can cimply create the database using the helper command: <tt>rbh-config create_db [options]</tt>.
+'''Advanced configuration''' : The helper is for most common configurations. If you have specific needs in terms of access control, database ownership, etc. you should create and setup the database using mysql commands directly, for example:
+ mysqladmin create ''robinhood_db''
+ mysql ''robinhood_db''
+ mysql> create user robinhood identified by ''password'';
+ mysql> GRANT USAGE ON ''robinhood_db''.* TO 'robinhood'@'localhost' ;
+ mysql> GRANT ALL PRIVILEGES ON ''robinhood_db''.* TO 'robinhood'@'localhost;
+ mysql> GRANT SUPER ON *.* TO 'robinhood'@'localhost' IDENTIFIED BY ''password'' ;
+ mysql> FLUSH PRIVILEGES ;
+Checking access rights:
+ mysql> SHOW GRANTS FOR robinhood;
+Checking DB connexion:
+ mysql --user=robinhood --password=''password'' --host=''db_host'' ''robinhood_db''
+
 === Lustre setup and tunings ===
 
 = Feeding the beast =
