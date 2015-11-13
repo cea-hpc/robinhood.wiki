@@ -9,7 +9,7 @@ MySQL/MariaDB offer a choice of DB engines like InnoDB, MyISAM, TokuDB, ...
 Running the database mainly determine the hardware requirements for a robinhood installation
 in terms of disk, memory and CPU:
 * It is recommended to store the database on a dedicated disk, different from the system.
-You can mount this disk as the default MySQL data path `/var/lib/mysql` or specify an alternative path in `/etc/my.cnf` (`datadir` parameter).
+You can mount this disk as the default MySQL data path <tt>/var/lib/mysql</tt> or specify an alternative path in <tt>/etc/my.cnf</tt> (<tt>datadir</tt> parameter).
 * Required disk space is around 1KB per entry (e.g. 100GB for 100 million entries, 1TB for 1 billion entries...). This sizing is influenced by filesystems contents profile like entry name and path length, stripe width...
 * A writeback cache protected from power loss greatly improves robinhood ingest rate without compromising database consistency.
 * SSDs are better for databases than classic spinning disks. Even if using a writeback cache, SSD will speed up random reads on the database, which are involved for reporting and policy scheduling, and if the memory cannot hold the whole DB. SSDs also offer much more IOPS if you don't have a write-back cache.
@@ -44,13 +44,13 @@ Pre-generated RPMs are available on sourceforge download center, for the followi
 * Built with the default MySQL or MariaDB version for the given RHEL release.
 * Filesystems: POSIX, Lustre 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7
 
-* `robinhood-adm` package provides administration helpers for database and filesystem management (`rbh-config` command). It is to be installed on robinhood host. It can also be helpful on Lustre MDS with Lustre 2.x.
+* <tt>robinhood-adm</tt> package provides administration helpers for database and filesystem management (<tt>rbh-config</tt> command). It is to be installed on robinhood host. It can also be helpful on Lustre MDS with Lustre 2.x.
 
-* `robinhood-3.X-X.posix` package provides Robinhood for POSIX filesystems (include binaries, `/etc/init.d/robinhood` service, man pages, configuration templates, policy-specific plugins...).
+* <tt>robinhood-3.X-X.posix</tt> package provides Robinhood for POSIX filesystems (include binaries, <tt>/etc/init.d/robinhood</tt> service, man pages, configuration templates, policy-specific plugins...).
 
-* `robinhood-3.X-X.lustreX.X` package provides Robinhood with specific features for Lustre filesystems (include binaries, `/etc/init.d/robinhood` service, man pages, configuration templates, policy-specific plugins...).
+* <tt>robinhood-3.X-X.lustreX.X</tt> package provides Robinhood with specific features for Lustre filesystems (include binaries, <tt>/etc/init.d/robinhood</tt> service, man pages, configuration templates, policy-specific plugins...).
 
-Note that `robinhood-*-posix` and `robinhood-*-lustre` packages are not compatible. They can't be installed together on the same system, except in an alternative path (see _Installation from sources_ below for details about building robinhood to run in non-standard paths).
+Note that <tt>robinhood-*-posix</tt> and <tt>robinhood-*-lustre</tt> packages are not compatible. They can't be installed together on the same system, except in an alternative path (see ''"Installation from sources"'' below for details about building robinhood to run in non-standard paths).
 
 === Installation from sources ===
 === Database setup and tuning ===
