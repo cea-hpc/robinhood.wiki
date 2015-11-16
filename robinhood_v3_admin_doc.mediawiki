@@ -360,9 +360,9 @@ Each action can implement specific parameters. Refer to section [[robinhood_v3_a
 For more details about action arguments and placeholders, refer to section [[robinhood_v3_admin_doc#action-parameters | Action Parameters]].
 
 Actions can be specified at several levels:
-* in policy declaration (as <tt>default_action</tt> parameter)
-* in policy parameters (as <tt>action</tt> parameter): action specified in policy parameters overrides default_action specified in policy_declaration.
-* in a policy rule: action specified in a policy rule overrides actions specified in policy declaration or policy parameters.
+* In policy declaration (<tt>default_action</tt> parameter)
+* In policy parameters (<tt>action</tt> parameter): action specified in policy parameters overrides default_action specified in policy_declaration.
+* In a policy rule (<tt>action</tt> parameter): action specified in a policy rule overrides actions specified in policy declaration or policy parameters.
 
 === Action parameters ===
 === Policy declarations ===
