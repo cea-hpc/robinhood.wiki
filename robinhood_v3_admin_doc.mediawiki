@@ -357,7 +357,7 @@ Each action can implement specific parameters. Refer to section [[robinhood_v3_a
 * An action can also be specified as a '''command line''', possibly using placeholders for its arguments. In this case it is specicied as <tt>cmd("command_line")</tt>, e.g.:
  action = cmd("rm -rf {fullpath}");
  action = cmd("lfs migrate -c {new_stripe_count} {fsroot}/.lustre/fid/{fid}");
-For more details about specifying action arguments, refer to section [[robinhood_v3_admin_doc#action-parameters | Action Parameters]].
+For more details about action arguments and placeholders, refer to section [[robinhood_v3_admin_doc#action-parameters | Action Parameters]].
 
 Actions can be specified at several levels:
 * in policy declaration (as <tt>default_action</tt> parameter)
