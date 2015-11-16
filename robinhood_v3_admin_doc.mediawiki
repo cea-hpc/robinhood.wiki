@@ -345,6 +345,8 @@ The deamon will continuously read changelog records from the filesystem and upda
 
 === Overview ===
 
+=== Policy declarations ===
+==== Templates and legacy policies ====
 
 === Actions ===
 Policy actions are fully configurable in robinhood v3.
@@ -359,14 +361,12 @@ Each action can implement specific parameters. Refer to section [[robinhood_v3_a
  action = cmd("lfs migrate -c {new_stripe_count} {fsroot}/.lustre/fid/{fid}");
 For more details about action arguments and placeholders, refer to section [[robinhood_v3_admin_doc#action-parameters | Action Parameters]].
 
-Actions can be specified at several levels:
+Actions can be specified at several levels, thus allowing to execute different actions for the different rules of a policy:
 * In policy declaration (<tt>default_action</tt> parameter)
 * In policy parameters (<tt>action</tt> parameter): action specified in policy parameters overrides default_action specified in policy_declaration.
 * In a policy rule (<tt>action</tt> parameter): action specified in a policy rule overrides actions specified in policy declaration or policy parameters.
 
 === Action parameters ===
-=== Policy declarations ===
-==== Templates and legacy policies ====
 == Policy declaration ==
 == Policy parameters ==
 == Policy rules ==
