@@ -347,19 +347,19 @@ The main change in robinhood v3 is about policies. Policies have been made even 
 
 A policy is defined by the following elements:
 
-* '''Triggers''' that specify:
+* Triggers that specify:
 ** Conditions to start policy runs (e.g. at regular interval, if filesystem usage is over a high threshold, ...), and an optional set of resources to be checked (users, groups, OST pools...). Triggers are specified in the configuration file.
 ** A subset of target entries (e.g. entries on a full-filled OST). This is determined at run-time.
 ** An amount of entries to be processed (count, volume, ...). E.g. the number of blocks to be purged in order to bring FS usage under a given threshold. This is determined at run-time.
 ** A maximum number of actions (or volume) per policy run, or a rate limitation. This is specified in the configuration.
-
+** Triggers are specified in '''''policy''_trigger''' blocks in the configuration file (see [[robinhood_v3_admin_doc#triggers | Triggers]] section).
 
 * Policy run behavior is specified by:
 ** A default policy action (individual policy rules can override it).
 ** Default action parameters (individual policy rules can override or complete them).
 ** A sort order to apply the policy (e.g. least recently accessed first, ...).
 ** A maximum number of actions (or volume) per policy run, or a rate limitation.
-
+** Policy behaviors are specified in a '''''policy''_parameters''' block in the configuration file (see [[robinhood_v3_admin_doc#policy-paramaters | Policy Paramaters]] section).
 
 * Policy rules:
 ** They indicate what entries must be ignored for the policy.
@@ -367,17 +367,16 @@ A policy is defined by the following elements:
 ** They can override the default policy action.
 ** They can override and/or complete default action parameters.
 ** A default rule can be specified to indicate what must be done for entries not matched by other policy rules.
-
+** Policy rules are specified in a '''''policy''_rules''' block in the configuration file (see [[robinhood_v3_admin_doc#policy-rules | Policy Rules]] section).
 
 * Policy scope:
-** It statically defines the set of entries that must be considered for a given policy (type,
-status...). E.g. scope { type == file and status == new } . Unlike policy rules
-that can be changed at will, the policy scope definition must not be modified.
-
+** It statically defines the set of entries that must be considered for a given policy (type, status...). E.g. scope { type == file and status == new } . Unlike policy rules that can be changed at will, the policy scope definition must not be modified.
+** Policy scope is part of a policy declaration (see [[robinhood_v3_admin_doc#policy-declaration | Policy Declaration]] section).
 
 * Status manager:
 ** This component manages a specific state machine per entry.
-** I can be related to a single policy, or a set of policies.
+** It can be related to a single policy, or a set of policies.
+** Status manager is specified in a policy declaration (see [[robinhood_v3_admin_doc#policy-declaration | Policy Declaration]] section). See [[robinhood_v3_admin_doc#plugins | Plugins documentation]] for the list of available status managers.
 
 === Policy declarations ===
 ==== Templates and legacy policies ====
