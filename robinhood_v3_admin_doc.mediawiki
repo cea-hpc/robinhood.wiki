@@ -343,7 +343,39 @@ The deamon will continuously read changelog records from the filesystem and upda
 == From v2 to v3 ==
 == Policy concepts ==
 
-=== Overview ===
+The main change in robinhood v3 is about policies. Policies have been made even more flexible to allow scheduling any kind of actions on filesystem entries, with highly configurable policy actions.
+
+A policy is defined by the following elements:
+
+* '''Triggers''' that specify:
+** Conditions to start policy runs (e.g. at regular interval, if filesystem usage is over a high threshold, ...), and an optional set of resources to be checked (users, groups, OST pools...). Triggers are specified in the configuration file.
+** A subset of target entries (e.g. entries on a full-filled OST). This is determined at run-time.
+** An amount of entries to be processed (count, volume, ...). E.g. the number of blocks to be purged in order to bring FS usage under a given threshold. This is determined at run-time.
+** A maximum number of actions (or volume) per policy run, or a rate limitation. This is specified in the configuration.
+
+* Policy run behavior is specified by:
+** A default policy action (individual policy rules can override it).
+** Default action parameters (individual policy rules can override or complete them).
+** A sort order to apply the policy (e.g. least recently accessed first, ...).
+** A maximum number of actions (or volume) per policy run, or a rate limitation.
+These are specified in a ''<policy>_parameters'' block.
+
+* Policy rules:
+** They indicate what entries must be ignored for the policy.
+** For each fileclass, they define a condition to apply the policy.
+** They can override the default policy action.
+** They can override and/or complete default action parameters.
+** A default rule can be specified to indicate what must be done for entries not matched
+by other policy rules.
+
+* Policy scope:
+** It statically defines the set of entries that must be considered for a given policy (type,
+status...). E.g. scope { type == file and status == new } . Unlike policy rules
+that can be changed at will, the policy scope definition must not be modified.
+
+* Status manager:
+** This component manages a specific state machine per entry.
+** I can be related to a single policy, or a set of policies.
 
 === Policy declarations ===
 ==== Templates and legacy policies ====
@@ -367,9 +399,9 @@ Actions can be specified at several levels, thus allowing to execute different a
 * In a policy rule (<tt>action</tt> parameter): action specified in a policy rule overrides actions specified in policy declaration or policy parameters.
 
 === Action parameters ===
-== Policy declaration ==
-== Policy parameters ==
-== Policy rules ==
+=== Policy declaration ===
+=== Policy parameters ===
+=== Policy rules ===
 == Running policies ==
 === from command line ===
 === using triggers ===
