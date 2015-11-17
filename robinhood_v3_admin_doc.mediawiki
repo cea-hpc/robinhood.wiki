@@ -355,13 +355,13 @@ Note: Since robinhood v3, fileclass matching is not linked to policies: a filecl
 In the following example, we defined 5 fileclasses A, B, small_files, std_file, big_files. The report indicates the amount of entries in the fileclasses and their intersections:
 
  > rbh-report --class-info
- fileclass                     ,      count,   spc_used,     volume,   min_size,   max_size, avg_size
-                    A+big_files,         16,  411.91 GB,  411.91 GB,    1.06 GB,  232.89 GB,   25.74 GB
-                  A+small_files,     488410,   48.69 GB,   47.61 GB,          1,   15.98 MB,  102.22 KB
-                    A+std_files,       1144,  102.60 GB,  102.60 GB,   16.01 MB, 1000.00 MB,   91.84 MB
-                    B+big_files,          8,   33.46 GB,   33.47 GB,    2.16 GB,    6.60 GB,    4.18 GB
-                  B+small_files,      64078,   11.90 GB,   11.63 GB,          2,   15.98 MB,  190.29 KB
-                    B+std_files,        629,   82.93 GB,   82.93 GB,   16.06 MB,  848.40 MB,  135.02 MB
+ fileclass           ,      count,   spc_used,     volume,   min_size,   max_size, avg_size
+          A+big_files,         16,  411.91 GB,  411.91 GB,    1.06 GB,  232.89 GB,   25.74 GB
+        A+small_files,     488410,   48.69 GB,   47.61 GB,          1,   15.98 MB,  102.22 KB
+          A+std_files,       1144,  102.60 GB,  102.60 GB,   16.01 MB, 1000.00 MB,   91.84 MB
+          B+big_files,          8,   33.46 GB,   33.47 GB,    2.16 GB,    6.60 GB,    4.18 GB
+        B+small_files,      64078,   11.90 GB,   11.63 GB,          2,   15.98 MB,  190.29 KB
+          B+std_files,        629,   82.93 GB,   82.93 GB,   16.06 MB,  848.40 MB,  135.02 MB
 
 
 * Fileclasses can be used to define policy targets in policy rules, e.g.
@@ -380,6 +380,7 @@ Example:
 *  [[robinhood_v3_admin_doc#action-parameters | Policy action parameters]] can be specified per fileclass. They are defined as a ''policy''_action_params sub-block (where policy is the name of a policy). e.g.
  fileclass system_logs {
      definition { owner == root and ( name == "*.log" or name == "*.log.gz" }
+     # action parameters for policy 'mypolicy' and 'system_logs' fileclass
      mypolicy_action_params {
          priority = low;
          qos = 31;
