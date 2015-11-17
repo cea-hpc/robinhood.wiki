@@ -357,7 +357,7 @@ A policy is defined by the following elements. These elements are described in m
 ** Policy specific behaviors including:
 *** '''Default action''' for the policy.
 *** Default '''sort order''' to apply the policy.
-** [[robinhood_v3_admin_doc#Templates and legacy policies | Templates]] of policy declarations are provided with robinhood package, so you can include them in your config file to implement legacy policies.
+** [[robinhood_v3_admin_doc#templates-and-legacy-policies | Templates]] of policy declarations are provided with robinhood package, so you can include them in your config file to implement legacy policies.
 
 * '''Policy parameters''' is a set of configurable behaviors for a policy:
 ** Policy '''action''' (overrides default action from policy declaration).
