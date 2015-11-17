@@ -451,6 +451,7 @@ Example:
  # define parameters for 'mypolicy'
  mypolicy_parameters {
      nb_threads = 4;
+     # override default action for 'mypolicy'
      action = cmd("/usr/bin/run_it.sh -a {myarg1} -f {fullpath}");
      # default parameters for action (can be overwritten in policy rules)
      action_params {
