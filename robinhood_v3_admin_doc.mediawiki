@@ -414,19 +414,23 @@ In this example:
 For common use cases, you don't need to define policies like in the previous section: Robinhood provides policy declaration templates for common uses cases and legacy policies (of robinhood 2.x). These templates are installed in <tt>/etc/robinhood.d/includes</tt> directory. To use them, simply include the desired template in your robinhood configuration file, e.g.:
  # this defines policies for Lustre/HSM
  %include "includes/lhsm.inc"
+
+ # this defines a 'cleanup' policy to delete old unused files (legacy tmpfs' purge)
+ %include "includes/tmpfs.inc"
+
 Note that it is not recommended to modify directly the policy templates. If you want to modify the behavior of a policy, it is better to change parameters in the related ''policy''_parameters block.
 
 The following templates are installed with robinhood:
 * <tt>includes/alerts.inc</tt>: defines 'alert' policy to raise alert about entries matching some defined criteria.
-* <tt>includes/backup.inc</tt>: defines policies for robinhood legacy mode 'backup':
-** 'backup_archive' policy stands for legacy 'migration' policy of 'backup' mode.
-** 'backup_remove' policy stands for legacy 'hsm_rm' policy of 'backup' mode.
+* <tt>includes/backup.inc</tt>: defines policies to archive a Lustre 2.x filesystem to a POSIX backend (implements robinhood legacy mode 'backup'). This does not rely on Lustre/HSM feature.
+** 'backup_archive' policy to archive files (stands for 'migration' policy of legacy 'backup' mode).
+** 'backup_remove' policy to clean deleted entries from the archive (stands for 'migration' policy of legacy 'backup' mode).
 * <tt>includes/lhsm.inc</tt>: defines policies for Lustre/HSM (robinhood legacy mode 'lhsm'):
-** 'lhsm_archive' policy stands for legacy 'migration' policy of 'lhsm' mode.
-** 'lhsm_release' policy stands for legacy 'purge' policy of 'lhsm' mode.
-** 'lhsm_remove' policy stands for legacy 'hsm_rm' policy of 'lhsm' mode.
-* <tt>includes/rmdir.inc</tt>: defines 'rmdir_empty' and 'rmdir_recurse' policies. These policies replace the legacy 'rmdir' policy of 'tmpfs' mode.
-* <tt>includes/tmpfs.inc</tt>: defines 'cleanup' policy that stands for 'purge' policy of legacy 'tmpfs' mode.
+** 'lhsm_archive' policy controls file archiving to Lustre/HSM backend ('migration' policy of legacy 'lhsm' mode).
+** 'lhsm_release' policy releases disk space in Lustre/HSM  ('purge' policy of legacy 'lhsm' mode).
+** 'lhsm_remove' policy controls the cleaning of deleted entries in the Lustre/HSM backend ('hsm_rm' policy of legacy 'lhsm' mode).
+* <tt>includes/rmdir.inc</tt>: defines 'rmdir_empty' and 'rmdir_recurse' policies (these policies replace the legacy 'rmdir' policy of 'tmpfs' mode).
+* <tt>includes/tmpfs.inc</tt>: defines 'cleanup' policy to delete old unsed entries from a filesystem ('purge' policy of legacy 'tmpfs' mode).
 
 == Policy parameters ==
 
