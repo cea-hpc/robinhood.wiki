@@ -422,8 +422,8 @@ Actions can be specified at several levels, thus allowing to execute different a
 == rbh-recov ==
 == rbh-import ==
 = Plugins documentation =
-== common ==
-== lhsm ==
-== backup ==
+== common (actions) ==
+== lhsm (status manager and actions) ==
+== backup (status manager and actions) ==
 == basic (status manager) ==
-== alerter ==
+== alerter (status manager and actions) ==
