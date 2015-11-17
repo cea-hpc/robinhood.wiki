@@ -339,10 +339,6 @@ The deamon will continuously read changelog records from the filesystem and upda
 === Interpreting pipeline statistics ===
 === Improving database ingest rate ===
 
-= Fileclasses =
-* both for reporting and policies
-* new implementation in v3
-
 = Policies =
 == Policy concepts ==
 
@@ -384,6 +380,10 @@ A policy is defined by the following elements. These elements are described in m
 ==== Templates and legacy policies ====
 
 == Policy parameters ==
+
+== Fileclasses ==
+* both for reporting and policies
+* new implementation in v3
 
 == Policy rules ==
 
