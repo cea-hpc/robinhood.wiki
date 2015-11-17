@@ -376,6 +376,8 @@ A policy is defined by the following elements. These elements are described in m
 ** A maximum number of actions (or volume) per policy run, or a rate limitation.
 
 == Policy declarations ==
+Policy declaration sets up all robinhood resources to manage a policy: loading related configuration blocks, enabling the policy in command line options, checking if entries are in the policy scope and checking entries status for the policy...
+
 ==== Declaring a custom policy ====
 ==== Templates and legacy policies ====
 
