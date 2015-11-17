@@ -378,7 +378,27 @@ A policy is defined by the following elements. These elements are described in m
 == Policy declarations ==
 Policy declaration sets up all robinhood resources to manage a policy: loading related configuration blocks, enabling the policy in command line options, checking if entries are in the policy scope and checking entries status for the policy...
 
-==== Declaring a custom policy ====
+==== Defining a custom policy ====
+
+Defining a new policy in done by writing a '''define_policy''' configuration block.
+
+The following example defines a simple "restripe" policy for Lustre:
+
+ define_policy restripe {
+     status_manager = basic;
+     scope { type == file and status != 'ok' }
+     default_action = cmd("lfs migrate -c {new_stripe} {fullpath}");
+     default_lru_sort_attr = last_access;
+ }
+
+In this example:
+* ''basic'' is a simple status manager provided by robinhood. It implements a set of 3 status: '' (unset), 'ok' (policy action successful) and 'failed' (policy action failed).
+* The given scope indicate that the policy should apply to files that have not been restriped already.
+* Default action is a external "lfs" command with variable arguments ''new_stripe'' and ''fullpath''.
+* By default, the policy applies to least recently accessed files first.
+
+
+
 ==== Templates and legacy policies ====
 
 == Policy parameters ==
