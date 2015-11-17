@@ -371,8 +371,10 @@ A policy is defined by the following elements. These elements are described in m
 ** Conditions to start policy runs (e.g. at regular interval, if filesystem usage is over a high threshold, ...), and an optional set of resources to be checked (users, groups, OST pools...). Triggers are specified in the configuration file.
 ** A maximum number of actions (or volume) per policy run, or a rate limitation.
 
-=== Policy declarations ===
+== Policy declarations ==
+==== Declaring a custom policy ====
 ==== Templates and legacy policies ====
+
 
 === Actions ===
 Policy actions are fully configurable in robinhood v3.
