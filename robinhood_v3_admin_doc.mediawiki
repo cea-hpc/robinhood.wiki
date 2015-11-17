@@ -339,12 +339,18 @@ The deamon will continuously read changelog records from the filesystem and upda
 === Interpreting pipeline statistics ===
 === Improving database ingest rate ===
 
+= Fileclasses =
+* both for reporting and policies
+* new implementation in v3
+
 = Policies =
 == Policy concepts ==
 
-Robinhood v3 allows scheduling any kind of actions on filesystem entries:
-* New policies can be defined at will, just by writing a few lines of configuration. Policy specification is very flexible and allows configuring all behaviors, executed actions and their parameters.
-* Policies can rely on plugins to implement specific needs (status management, external interaction, specific actions...).
+Robinhood v3 allows scheduling any kind of actions on filesystem entries.
+
+New policies can be defined at will, just by writing a few lines of configuration. Policy specification is very flexible and allows configuring all behaviors, executed actions and their parameters.
+
+Policies can rely on plugins to implement specific needs (status management, external interaction, specific actions...).
 
 A policy is defined by the following elements. These elements are described in more details in the next sections.
 
@@ -365,7 +371,7 @@ A policy is defined by the following elements. These elements are described in m
 
 * '''Policy rules''':
 ** They indicate what entries must be ignored for the policy.
-** For each fileclass, they define a condition to apply the policy.
+** For each '''fileclass''', they define a condition to apply the policy.
 ** They can override the default policy action.
 ** They can override and/or complete default action parameters.
 
