@@ -349,7 +349,7 @@ A policy is defined by the following elements. These elements are described in m
 * A '''policy declaration''' that specifies:
 ** A custom '''name''' for the policy. This sets up all robinhood resources to manage the policy (loading related configuration blocks, enabling the policy in command line options, ...).
 ** A '''status manager''' (optional) to manage the status of entries regarding this policy.
-** A  policy '''scope''' that statically defines the set of entries that must be considered for a given policy (type, status...). E.g. <tt>scope {type == file and status == new}</tt> . Unlike policy rules that can be changed at will, the policy scope is not supposed to change.
+** A  policy '''scope''' that statically defines the set of entries that must be considered for a given policy (type, status...). Unlike policy rules that can be changed at will, the policy scope is not supposed to change.
 ** Policy specific behaviors including:
 *** '''Default action''' for the policy.
 *** Default '''sort order''' to apply the policy.
