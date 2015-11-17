@@ -418,7 +418,7 @@ For common use cases, you don't need to define policies like in the previous sec
  # this defines a 'cleanup' policy to delete old unused files (legacy tmpfs' purge)
  %include "includes/tmpfs.inc"
 
-Note that it is not recommended to modify directly the policy templates. If you want to modify the behavior of a policy, it is better to change parameters in the related ''policy''_parameters block.
+Note that it is not recommended to modify directly the policy templates. If you want to modify the behavior of a policy, it is better to change parameters in the related ''policy''_parameters block (see [[robinhood_v3_admin_doc#policy-parameters | Policy parameters]]).
 
 The following templates are installed with robinhood:
 * <tt>includes/alerts.inc</tt>: defines 'alert' policy to raise alert about entries matching some defined criteria.
