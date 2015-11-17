@@ -392,12 +392,22 @@ The following example defines a simple "restripe" policy for Lustre:
  }
 
 In this example:
-* ''basic'' is a simple status manager provided by robinhood. It implements a set of 3 status: '' (unset), 'ok' (policy action successful) and 'failed' (policy action failed).
+* ''basic'' is a simple status manager provided by robinhood. It implements a set of 3 status: <nowiki>''</nowiki> (not set), 'ok' (policy action successful) and 'failed' (policy action failed).
 * The given scope indicate that the policy should apply to files that have not been restriped already.
 * Default action is a external "lfs" command with variable arguments ''new_stripe'' and ''fullpath''.
 * By default, the policy applies to least recently accessed files first.
 
-
+'''General 'define_policy' syntax:'''
+* Policy name is an arbitrary name without special characters.
+* '''status_manager''' is the name of a status manager plugin. See [[robinhood_v3_admin_doc#plugins-documentation | Plugins documentation]] for the list of available status managers.
+** It can be set to '''none''' if no entry status is to be managed for the policy.
+** It the status manager manages several types of actions, the implemented action must be specified as status_manager parameter (e.g. <tt>status_manager = lhsm(archive);</tt>).
+** If the policy manages deleted entries, '''removed''' or '''deleted''' must be specified as status_manager parameter (e.g. <tt>status_manager = lhsm(removed);</tt>).
+* '''scope''' can be:
+** a boolean expression matching entry attributes, policy 'status', or policy-specific criteria.
+** <tt>scope = '''all'''</tt> indicates that the policy can possibly apply to all entries in the filesystem (all entries are matched against policy rules).
+* '''default_action''': see [[robinhood_v3_admin_doc#actions | Actions]] section for details about specifying policy actions.
+* '''default_lru_sort_attr''': specifies the default sort order to apply the policy. It can be a time attributes (e.g. 'last_access'), or '''none''' for no sorting (better policy application performance).
 
 ==== Templates and legacy policies ====
 
