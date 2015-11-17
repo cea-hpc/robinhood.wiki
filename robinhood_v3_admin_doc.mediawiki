@@ -379,7 +379,7 @@ Example:
 
 *  [[robinhood_v3_admin_doc#action-parameters | Policy action parameters]] can be specified per fileclass. They can be defined in a ''policy''_action_params sub-block (where ''policy'' is the name of a policy). e.g.
  fileclass system_logs {
-     definition { owner == root and ( name == "*.log" or name == "*.log.gz" }
+     definition { owner == root and ( name == "*.log" or name == "*.log.gz" ) }
      # action parameters for policy 'mypolicy' and 'system_logs' fileclass
      mypolicy_action_params {
          priority = low;
