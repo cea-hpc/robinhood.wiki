@@ -447,6 +447,17 @@ In this block, you can:
 * Specify logging/reporting options during policy runs ('''report_interval''', '''report_actions''', ...)
 * Specify various other behaviors: see [[robinhood_v3_config_reference#policy-parameters | Configuration Reference: Policy parameters]] for the full list of policy parameters.
 
+Example:
+ # define parameters for 'mypolicy'
+ mypolicy_parameters {
+     nb_threads = 4;
+     action = cmd("/usr/bin/run_it.sh -a {myarg1} -f {fullpath}");
+     # default parameters for action (can be overwritten in policy rules)
+     action_params {
+         myarg1 = foo;
+     }
+ }
+
 == Fileclasses ==
 * both for reporting and policies
 * new implementation in v3
