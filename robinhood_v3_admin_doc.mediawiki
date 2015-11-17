@@ -340,12 +340,19 @@ The deamon will continuously read changelog records from the filesystem and upda
 === Improving database ingest rate ===
 
 = Policies =
-== From v2 to v3 ==
 == Policy concepts ==
 
-The main change in robinhood v3 is about policies. Policies have been made even more flexible to allow scheduling any kind of actions on filesystem entries, with highly configurable policy actions.
+The main change in robinhood v3 is about policies. Policies have been made even more flexible to allow scheduling any kind of actions on filesystem entries. Executed policy actions and their parameters have also been made highly configurable.
 
 A policy is defined by the following elements:
+
+* A '''policy declaration''' that specifies:
+** A custom name for the policy. This sets up all robinhood resources to manage the policy (loading related configuration blocks, enabling the policy in command line options, ...).
+** A '''status manager''' (optional) to manage the status of entries regarding this policy.
+** A  policy '''scope''' that statically defines the set of entries that must be considered for a given policy (type, status...). E.g. <tt>scope {type == file and status == new}</tt> . Unlike policy rules that can be changed at will, the policy scope is not supposed to change.
+** Policy specific behaviors:
+*** Default action for the policy.
+*** Default LRU sort order.
 
 * Triggers that specify:
 ** Conditions to start policy runs (e.g. at regular interval, if filesystem usage is over a high threshold, ...), and an optional set of resources to be checked (users, groups, OST pools...). Triggers are specified in the configuration file.
@@ -406,6 +413,7 @@ Actions can be specified at several levels, thus allowing to execute different a
 == Running policies ==
 === from command line ===
 === using triggers ===
+== From v2 to v3 ==
 = Reporting commands =
 == rbh-report ==
 == rbh-find ==
