@@ -463,12 +463,21 @@ Example:
 
 Fileclasses are arbitrary set of entries. They are defined using criteria on entry attributes.
 
-When processing changelogs or scanning the filesystem, an entry is matched against all defined fileclasses. The list of matched fileclasses for an entry is then stored in the database, for reporting purpose.
-
 Example of fileclass definition:
  fileclass big_log {
      definition { name == “*.log” and size > 100MB } 
  }
+
+Since robinhood v3, fileclass matching is not linked to policies: a fileclass is matched even if it is not referenced in policy rules. When processing changelogs or scanning the filesystem, an entry is matched against all defined fileclasses. The list of matched fileclasses for an entry is then stored in the database, for reporting purpose.
+
+However, Fileclasses can still be used to define policy targets in policy rules, e.g.
+
+ mypolicy_rule myrule {
+     target_fileclass = big_log;
+ ...
+
+
+
 
 
 == Policy rules ==
