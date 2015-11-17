@@ -470,7 +470,9 @@ Example of fileclass definition:
 
 * This feature can be used to categorize filesystem entries, thus allowing to get an overall report of filesystem logical contents.
 
-In the following example, we defined 5 fileclasses A, B, small_files, std_file, big_files. The report indicates the amount of entries in each of these fileclasses (that possibly intersect):
+Note: Since robinhood v3, fileclass matching is not linked to policies: a fileclass is matched even if it is not referenced in policy rules. When processing changelogs or scanning the filesystem, an entry is matched against all defined fileclasses. The list of matched fileclasses for an entry is then stored in the database, for reporting purpose.
+
+In the following example, we defined 5 fileclasses A, B, small_files, std_file, big_files. The report indicates the amount of entries in the fileclasses and their intersections:
 
  > rbh-report --class-info
  fileclass                     ,      count,   spc_used,     volume,   min_size,   max_size, avg_size
@@ -481,7 +483,6 @@ In the following example, we defined 5 fileclasses A, B, small_files, std_file, 
                   B+small_files,      64078,   11.90 GB,   11.63 GB,          2,   15.98 MB,  190.29 KB
                     B+std_files,        629,   82.93 GB,   82.93 GB,   16.06 MB,  848.40 MB,  135.02 MB
 
-Note: Since robinhood v3, fileclass matching is not linked to policies: a fileclass is matched even if it is not referenced in policy rules. When processing changelogs or scanning the filesystem, an entry is matched against all defined fileclasses. The list of matched fileclasses for an entry is then stored in the database, for reporting purpose.
 
 * Fileclasses can be used to define policy targets in policy rules, e.g.
 
