@@ -344,7 +344,7 @@ The deamon will continuously read changelog records from the filesystem and upda
 
 The main change in robinhood v3 is about policies. Policies have been made even more flexible to allow scheduling any kind of actions on filesystem entries. Executed policy actions and their parameters have also been made highly configurable.
 
-A policy is defined by the following elements:
+A policy is defined by the following elements. These elements are described in more details in the next sections.
 
 * A '''policy declaration''' that specifies:
 ** A custom '''name''' for the policy. This sets up all robinhood resources to manage the policy (loading related configuration blocks, enabling the policy in command line options, ...).
