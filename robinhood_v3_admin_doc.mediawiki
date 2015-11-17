@@ -437,7 +437,7 @@ The following templates are installed with robinhood:
 Policy specific behaviors can be specified in a '''''policy''_parameters''' block, where ''policy'' stands for the policy name.
 
 In this block, you can:
-* Specify the number of thread to run the policy (i.e. match entries and execute policy actions) by setting the '''nb_threads'' parameter.
+* Specify the number of thread to run the policy (i.e. match entries and execute policy actions) by setting the '''nb_threads''' parameter.
 * Limit the max number of executed actions per run (or volume of impacted entries) by setting '''max_action_count''' and/or '''max_action_volume''' parameters.
 * Override the default sort order for the policy by setting '''lru_sort_attr''' parameter.
 * Override the default action for the policy by setting '''action''' action parameter.
