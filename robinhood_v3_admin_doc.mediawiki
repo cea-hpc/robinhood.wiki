@@ -527,6 +527,7 @@ Actions can be specified at several levels, thus allowing to execute different a
 * In [[robinhood_v3_admin_doc#policy-parameters | policy parameters]] (<tt>action</tt> parameter): action specified in policy parameters overrides default_action specified in policy_declaration.
 * In a [[robinhood_v3_admin_doc#policy-rules | policy rule]] (<tt>action</tt> parameter): action specified in a policy rule overrides actions specified in policy declaration or policy parameters.
 
+ EXAMPLE OF MULTI-LEVEL ACTIONS HERE
 == Action parameters ==
 
 == Running policies ==
