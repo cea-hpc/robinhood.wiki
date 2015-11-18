@@ -692,7 +692,7 @@ Notes:
  foo = "bla bla {bar}";
  bar = "xyz {foo}";
 
-* User-defined parameters ('action_params') take priority over special parameters listed above. This means you can override the value of special parameters with your own value. This is however quite confusing so not recommended.
+* User-defined parameters ('action_params') take priority over special parameters listed above. This means you can override the value of special parameters with your own value. This is however quite confusing, so... not recommended.
 
 Example:
  action_params {
