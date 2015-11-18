@@ -511,7 +511,7 @@ Example:
 
 Policy rules specify what action is to be taken on which entries, and when.
 Policy rules are specified in a '''''policy_name''_rules''' block in robinhood configuration file.
-(Note that ''*_rules'' blacks were called ''*_policies'' in robinhood v2.x. They have been renamed to avoid any confusion with policy definitions. The same way, ''policy foo'' sub-blocks are changed to ''rule foo'').
+(Note that ''*_rules'' blocks were called ''*_policies'' in robinhood v2.x. They have been renamed to avoid any confusion with policy definitions. The same way, ''policy foo'' sub-blocks have been renamed to ''rule foo'').
 
 The following configuration block gives an example of various policy rules for a policy ''mypolicy'':
 
