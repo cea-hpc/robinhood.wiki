@@ -616,10 +616,10 @@ Action parameters are defined as list of key/values passed to policy actions, an
 === Specifying action parameters ===
 
 Action parameters are specified as a <tt>action_params</tt> sub-block. It can be defined at multiple levels, thus allowing a high flexibility in specifying actions parameters:
-* In [[robinhood_v3_admin_doc#policy-parameters | policy parameters]].
-* In [[robinhood_v3_admin_doc#using-triggers | triggers]].
-* In [[robinhood_v3_admin_doc#policy-rules | policy rules]].
-* In [[robinhood_v3_admin_doc#fileclasses | fileclasses]] (sub-block is called ''policy_name''_action_params in this case, to distinguish the parameters of different policies).
+* in [[robinhood_v3_admin_doc#policy-parameters | policy parameters]],
+* in [[robinhood_v3_admin_doc#using-triggers | triggers]],
+* in [[robinhood_v3_admin_doc#policy-rules | policy rules]],
+* in [[robinhood_v3_admin_doc#fileclasses | fileclasses]] (sub-block is called ''policy_name''_action_params in this case, to distinguish the parameters of different policies).
 
 If action parameters are specified at multiple levels, they are merged.
 In case of a parameter name conflict, the finer gain level takes priority: parameter from fileclass takes priority over parameter in policy rule. Parameter from a policy rule takes priority over a parameter from trigger. Parameter from trigger takes priority other action_params from policy parameters.
