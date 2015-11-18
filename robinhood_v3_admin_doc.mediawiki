@@ -660,7 +660,7 @@ Example:
 
 === Placeholders in action_params values ===
 
-Action parameters values can include placeholders for special values. These placeholders are replaced depending on the action context:
+Action parameters values can include placeholders for special values. These placeholders are replaced in the action context:
 * <tt>{name}</tt>: name of the entry.
 * <tt>{path}</tt> or <tt>{fullpath}</tt>: full path of the entry.
 * <tt>{fid}</tt>: filesystem identifier of the entry.
