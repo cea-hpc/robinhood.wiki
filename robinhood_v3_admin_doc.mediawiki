@@ -509,6 +509,62 @@ Example:
 
 == Policy rules ==
 
+Policy rules specify what action is to be taken on which entries, and when.
+Policy rules are specified in a '''''policy_name''_rules''' block in robinhood configuration file.
+(Note that ''*_rules'' blacks were called ''*_policies'' in robinhood v2.x. They have been renamed to avoid any confusion with policy definitions. The same way, ''policy foo'' sub-blocks are changed to ''rule foo'').
+
+The following example gives an overview of various possible policy rules for a policy ''mypolicy'':
+
+ mypolicy_rules {
+     # don't process entry of fileclass 'blacklisted' and 'waste'
+     ignore_fileclass = blacklisted;
+     ignore_fileclass = waste;
+
+     # don't process entries in the namespace tree under /fs/debug:
+     ignore { tree == "/fs/debug" }
+
+     # simple policy rule
+     rule myrule1 {
+         target_fileclass = oneclass;
+         target_fileclass = anotherclass;
+
+         # time condition to run policy actions on entries
+         # of these classes
+         condition { last_access > 1d }
+     }
+
+     # policy rule overriding default action of mypolicy
+     rule myrulename2 {
+         target_fileclass = classX;
+         target_fileclass = classY;
+
+         action = cmd("/usr/local/bin/do_something.sh -a {arg} -c {fileclass} {fullpath}");
+
+         condition { last_access > 1d }
+     }
+
+     # policy rule overriding default action parameters of mypolicy
+     rule myrule3 {
+         target_fileclass = classZ;
+         target_fileclass = classAB;
+
+         action_params {
+            arg = 42;
+         }
+
+         condition { last_access > 1w }
+     }
+
+     # default policy rule (optional): applies to entries that don't
+     # match previous target fileclasses:
+     rule default {
+         action = cmd("/usr/local/bin/do_otherthing.sh -a {arg} {fullpath}");
+         condition { last_access > 4d }
+     }
+ }
+
+
+
 == Actions ==
 Policy actions are fully configurable in robinhood v3.
 
