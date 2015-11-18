@@ -564,7 +564,16 @@ The following configuration block gives an example of various policy rules for a
      }
  }
 
+'''Formally:'''
 
+'''''policy''_rules''' block (where ''policy'' stands for the policy name) consists of:
+* '''ignore_fileclass''' statements that indicates fileclasses to ignore for this policy
+* '''ignore''' blocks with arbitrary criteria on entries to ignore for this policy
+* '''rule''' ''rulename'' sub-blocks. Each of them consists of:
+** one or several '''target_fileclass'''.
+** optional '''action''' to override policy default (see [[robinhood_v3_admin_doc#actions | Actions]] below for details about specifying policy actions).
+** optional '''action_params''' sub-block to complete or override default actions parameters (see [[robinhood_v3_admin_doc#action-parameters | Action Parameters]] below for more details).
+* optional '''rule default''' sub-block: fallback rule for entries that don't match targets of previous rules.
 
 == Actions ==
 Policy actions are fully configurable in robinhood v3.
