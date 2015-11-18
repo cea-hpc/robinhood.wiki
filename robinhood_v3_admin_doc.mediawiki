@@ -611,6 +611,18 @@ Actions can be specified at several levels, thus allowing to execute different a
 
  EXAMPLE OF MULTI-LEVEL ACTIONS HERE
 == Action parameters ==
+Action parameters are defined as a list of key/values that are passed to the policy action, and can be used to build command line arguments.
+
+Action parameters are specified as a <tt>action_params</tt> sub-block. It can be defined at multiple levels, thus allowing a high flexibility in specifying actions parameters:
+* In [[robinhood_v3_admin_doc#policy-parameters | policy parameters]].
+* In [[robinhood_v3_admin_doc#using-triggers | triggers]].
+* In [[robinhood_v3_admin_doc#policy-rules | policy rules]].
+* In [[robinhood_v3_admin_doc#fileclasses | fileclasses]] (sub-block is called ''policy_name''_action_params in this case, to distinguish the parameters of different policies).
+
+If sets of action parameters are specified in multiple levels, they are merged.
+If the name
+  XXX
+
 
 == Running policies ==
 === from command line ===
