@@ -515,6 +515,7 @@ Policy rules are specified in a '''''policy_name''_rules''' block in robinhood c
 
 The following configuration block gives an example of various policy rules for a policy ''mypolicy'':
 
+ 
  mypolicy_rules {
      # don't process entry of fileclass 'blacklisted' and 'waste'
      ignore_fileclass = blacklisted;
