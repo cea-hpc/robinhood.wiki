@@ -613,7 +613,7 @@ Actions can be specified at several levels, thus allowing to execute different a
 == Action parameters ==
 Action parameters are defined as list of key/values passed to policy actions, and can be used to build command line arguments.
 
-=== Specifying action params ===
+=== Specifying action parameters ===
 
 Action parameters are specified as a <tt>action_params</tt> sub-block. It can be defined at multiple levels, thus allowing a high flexibility in specifying actions parameters:
 * In [[robinhood_v3_admin_doc#policy-parameters | policy parameters]].
