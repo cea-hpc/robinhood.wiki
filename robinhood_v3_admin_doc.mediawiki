@@ -620,7 +620,7 @@ They kind of replace "hints" parameters of robinhood v2, and make them more flex
 
 Action parameters are specified in <tt>action_params</tt> sub-blocks. They can be defined at multiple levels, thus allowing a high flexibility in specifying actions parameters:
 * in [[robinhood_v3_admin_doc#policy-parameters | policy parameters]],
-* in [[robinhood_v3_admin_doc#using-triggers | triggers]],
+* in [[robinhood_v3_admin_doc#triggers | triggers]],
 * in [[robinhood_v3_admin_doc#policy-rules | policy rules]],
 * in [[robinhood_v3_admin_doc#fileclasses | fileclasses]] (in this case, sub-block is called ''policy_name''_action_params to distinguish the parameters of different policies).
 
@@ -679,7 +679,10 @@ Example:
      src_pool = "{ost_pool}";
  }
 
-Notes:
+'''Notes:'''
+* It is possible to build JSON in parameter values. For example, such a string is properly processed by robinhood params engine:
+ json = '{"id":"{fid}","src_pool":"{ost_pool}"}';
+
 * It is possible to reference an action param in another action param, but only if it does not contain a placeholder itself.
  # This is allowed:
  bar = "xyz";
@@ -726,8 +729,23 @@ Example:
 In the example above, <tt>{new_stripe}</tt> is replaced by the specified value for action parameter ''new_stripe'', i.e. "2". And <tt>{fullpath}</tt> is replaced by the full path of the entry that is being processed by the policy. So the executed command for an entry '/fs/foo/bar' is: <tt>lfs migrate -c '2' '/fs/foo/bar'</tt>.
 
 == Running policies ==
-=== from command line ===
-=== using triggers ===
+Once a policy has been defined in configuration, let's see how to run it.
+
+=== Triggers ===
+
+Triggers define conditions to automatically start a policy run when a particular condition is met while robinhood runs as a daemon. Triggers can determine an amount of entries to process, and target a subset of filesystem entries.
+
+In v3.0, the following trigger types are implemented:
+* '''periodic'''/'''scheduled''': policy is run at regular interval (no particular condition).
+* '''global_usage''': policy run is started when the overall filesystem usage (df) exceeds the configured threshold.
+* '''user_usage''': policy run is started when the usage of a given user exceeds the configured usage threshold (count or volume). Policy then applies only to this user's files.
+* '''group_usage''': policy run is started when the usage of a given group exceeds the configured usage threshold (count or volume). Policy then applies only to this group's files.
+* '''ost_usage''': policy run is started when an OST usage (lfs df) exceeds the configured threshold. Policy then applies only to files stored on this OST.
+* '''pool_usage''': policy run is started when the pool usage exceeds the configured threshold. Policy then applies only to files of this pool.
+
+It is planned to implement new types of triggers in next versions.
+
+=== From command line ===
 
 == From v2 to v3 ==
 
