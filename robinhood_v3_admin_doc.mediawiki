@@ -575,6 +575,22 @@ The following configuration block gives an example of various policy rules for a
 ** optional '''action_params''' sub-block to complete or override default actions parameters (see [[robinhood_v3_admin_doc#action-parameters | Action Parameters]] below for more details).
 * optional '''rule default''' sub-block: fallback rule for entries that don't match targets of previous rules.
 
+Note: policy rules are matched in the order they appear in the ''policy''_rules block. So if an entry matches both fileclasses A and fileclass B in the example below, it will be processed by the first rule (rule1):
+
+ 
+ mypolicy_rules {
+     rule rule1 {
+         target_fileclass = A;
+         ...
+     }
+     rule rule2 {
+         target_fileclass = B;
+         ...
+     }
+ }
+
+However, 'ignore' and 'ignore_fileclass' statements are always priority over policy rules, wherever they are defined in the ''policy''_rules block. 
+
 == Actions ==
 Policy actions are fully configurable in robinhood v3.
 
