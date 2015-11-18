@@ -611,7 +611,7 @@ Actions can be specified at several levels, thus allowing to execute different a
 
  EXAMPLE OF MULTI-LEVEL ACTIONS HERE
 == Action parameters ==
-Action parameters are defined as a list of key/values that are passed to the policy action, and can be used to build command line arguments.
+Action parameters are defined as list of key/values passed to policy actions, and can be used to build command line arguments.
 
 Action parameters are specified as a <tt>action_params</tt> sub-block. It can be defined at multiple levels, thus allowing a high flexibility in specifying actions parameters:
 * In [[robinhood_v3_admin_doc#policy-parameters | policy parameters]].
@@ -619,10 +619,39 @@ Action parameters are specified as a <tt>action_params</tt> sub-block. It can be
 * In [[robinhood_v3_admin_doc#policy-rules | policy rules]].
 * In [[robinhood_v3_admin_doc#fileclasses | fileclasses]] (sub-block is called ''policy_name''_action_params in this case, to distinguish the parameters of different policies).
 
-If sets of action parameters are specified in multiple levels, they are merged.
-If the name
-  XXX
+If action parameters are specified at multiple levels, they are merged.
+In case of a parameter name conflict, the finer gain level takes priority: parameter from fileclass takes priority over parameter in policy rule. Parameter from a policy rule takes priority over a parameter from trigger. Parameter from trigger takes priority other action_params from policy parameters.
 
+Example:
+
+ 
+ lmigr_parameters {
+     # default parameters
+     action_params {
+         pool = pool1;
+         stripe_count = 4;
+     }
+ }
+ 
+ lmigr_rules {
+     # this rule use default action_params from lmigr_parameters
+     rule migr_foo {
+         target_fileclass = foo;
+         condition {last_mod > 1d}
+     }
+ 
+     # this rule overrides "pool" parameter,
+     # keep the default for stripe_count (4),
+     # and define an additional "stripe_size" parameter
+     rule migr_bar {
+         target_fileclass = bar;
+         action_params {
+             pool = pool2;
+             stripe_size = 4MB;
+         }
+         condition { last_mod > 1d }
+     }
+ }
 
 == Running policies ==
 === from command line ===
