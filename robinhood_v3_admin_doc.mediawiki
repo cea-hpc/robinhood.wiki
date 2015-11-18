@@ -599,7 +599,7 @@ Policy actions are fully configurable in robinhood v3.
  action = lhsm.archive;
 Each action can implement specific parameters. Refer to section [[robinhood_v3_admin_doc#action-parameters | Action Parameters]] to see how to specify action arguments. See the specific documentation of [[robinhood_v3_admin_doc#plugins-documentation | plugins]] for details about supported parameters.
 
-* An action can also be specified as a '''command line''', possibly using placeholders for its arguments. In this case it is specicied as <tt>cmd("command_line")</tt>, e.g.:
+* An action can also be specified as a '''command line''', possibly using placeholders for its arguments. In this case it is specified as <tt>cmd("command_line")</tt>, e.g.:
  action = cmd("rm -rf {fullpath}");
  action = cmd("lfs migrate -c {new_stripe_count} {fsroot}/.lustre/fid/{fid}");
 For more details about action arguments and placeholders, refer to section [[robinhood_v3_admin_doc#action-parameters | Action Parameters]].
