@@ -594,16 +594,12 @@ However, 'ignore' and 'ignore_fileclass' statements are always priority over pol
 == Actions ==
 Policy actions are fully configurable in robinhood v3.
 
-=== "Embedded" actions ===
-
-An action can refer to a '''function''' implemented by a plugin (we will call them "embedded"  actions). In this case, it is specified as <tt>plugin_name.action_name</tt>, e.g.:
+* An action can refer to a '''function''' implemented by a plugin (we will call them "embedded"  actions). In this case, it is specified as <tt>plugin_name.action_name</tt>, e.g.:
  action = common.unlink;
  action = lhsm.archive;
 Each action can implement specific parameters. Refer to section [[robinhood_v3_admin_doc#action-parameters | Action Parameters]] to see how to specify action arguments. See the specific documentation of [[robinhood_v3_admin_doc#plugins-documentation | plugins]] for details about supported parameters.
 
-=== External commands ===
-
-An action can also be specified as a '''command line''', possibly using placeholders for its arguments. In this case it is specified as <tt>cmd("command_line")</tt>, e.g.:
+* An action can also be specified as a '''command line''', possibly using placeholders for its arguments. In this case it is specified as <tt>cmd("command_line")</tt>, e.g.:
  action = cmd("rm -rf {fullpath}");
  action = cmd("lfs migrate -c {new_stripe_count} {fsroot}/.lustre/fid/{fid}");
 For more details about action arguments and placeholders, refer to section [[robinhood_v3_admin_doc#action-parameters | Action Parameters]].
@@ -683,17 +679,30 @@ Example:
      src_pool = "{ost_pool}";
  }
 
-=== Usage of action_params ===
+=== Usage of action parameters ===
 
-==== In "embedded" policy actions ====
+'''For "embedded" actions:'''
 
-Embedded policy actions (functions defined in plugins) each support a given set of specific parameters which can be different from one function to another. Refer to the documention of these functions (in [[robinhood_v3_admin_doc#plugins | plugins doc]]) to know what parameters they expect.
+Embedded policy actions (functions defined in plugins) each support a given set of parameters that can be different from one function to another. Refer to the documention of these functions (in [[robinhood_v3_admin_doc#plugins | plugins doc]]) to know what parameters they expect.
+
+Examples:
+* Action <tt>lhsm.archive</tt> allows specifying an ''archive_id'' parameter to indicate the target archive system.
+* Action <tt>common.copy</tt> expects as ''targetpath'' parameter to indicate the target copy path.
+
+'''For commande line actions:'''
+
+* You can refer to any parameter name between braces in an action command line. This placeholder is replaced by the parameter value when the command is executed.
+
+* You can also use any of the [[#placeholders-in-action_params-values special placeholders | above]] listed above .
 
 Example:
-* Action <tt>lhsm.archive</tt> allows specifying an 'archive_id' parameter.
 
-==== In command line actions ====
+ action = cmd("lfs migrate -c {new_stripe} {fullpath}");
+ action_params {
+   new_stripe = 2;
+ }
 
+In the example above, <tt>{new_stripe}</tt> is replaced by the specified value for action parameter ''new_stripe'', i.e. "2". And <tt>{fullpath}</tt> is replaced by the full path of the entry that is being processed by the policy. So the executed command for an entry '/fs/foo/bar' is: <tt>lfs migrate -c '2' '/fs/foo/bar'</tt>.
 
 == Running policies ==
 === from command line ===
