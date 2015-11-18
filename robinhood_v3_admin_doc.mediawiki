@@ -594,12 +594,16 @@ However, 'ignore' and 'ignore_fileclass' statements are always priority over pol
 == Actions ==
 Policy actions are fully configurable in robinhood v3.
 
-* An action can refer to a '''function''' implemented by a plugin (we will call them "embedded"  actions). In this case, it is specified as <tt>plugin_name.action_name</tt>, e.g.:
+=== "Embedded" actions ===
+
+An action can refer to a '''function''' implemented by a plugin (we will call them "embedded"  actions). In this case, it is specified as <tt>plugin_name.action_name</tt>, e.g.:
  action = common.unlink;
  action = lhsm.archive;
 Each action can implement specific parameters. Refer to section [[robinhood_v3_admin_doc#action-parameters | Action Parameters]] to see how to specify action arguments. See the specific documentation of [[robinhood_v3_admin_doc#plugins-documentation | plugins]] for details about supported parameters.
 
-* An action can also be specified as a '''command line''', possibly using placeholders for its arguments. In this case it is specified as <tt>cmd("command_line")</tt>, e.g.:
+=== External commands ===
+
+An action can also be specified as a '''command line''', possibly using placeholders for its arguments. In this case it is specified as <tt>cmd("command_line")</tt>, e.g.:
  action = cmd("rm -rf {fullpath}");
  action = cmd("lfs migrate -c {new_stripe_count} {fsroot}/.lustre/fid/{fid}");
 For more details about action arguments and placeholders, refer to section [[robinhood_v3_admin_doc#action-parameters | Action Parameters]].
