@@ -594,7 +594,7 @@ However, 'ignore' and 'ignore_fileclass' statements are always priority over pol
 == Actions ==
 Policy actions are fully configurable in robinhood v3.
 
-* An action can refer to a '''function''' implemented by a plugin. In this case, it is specified as <tt>plugin_name.action_name</tt>, e.g.:
+* An action can refer to a '''function''' implemented by a plugin (we will call them "embedded"  actions). In this case, it is specified as <tt>plugin_name.action_name</tt>, e.g.:
  action = common.unlink;
  action = lhsm.archive;
 Each action can implement specific parameters. Refer to section [[robinhood_v3_admin_doc#action-parameters | Action Parameters]] to see how to specify action arguments. See the specific documentation of [[robinhood_v3_admin_doc#plugins-documentation | plugins]] for details about supported parameters.
@@ -610,8 +610,11 @@ Actions can be specified at several levels, thus allowing to execute different a
 * In a [[robinhood_v3_admin_doc#policy-rules | policy rule]] (<tt>action</tt> parameter): action specified in a policy rule overrides actions specified in policy declaration or policy parameters.
 
  EXAMPLE OF MULTI-LEVEL ACTIONS HERE
+
 == Action parameters ==
 Action parameters are defined as list of key/values passed to policy actions, and can be used to build command line arguments.
+
+They kind of replace "hints" parameters of robinhood v2, and make them more flexible.
 
 === Specifying action parameters ===
 
@@ -619,7 +622,7 @@ Action parameters are specified in <tt>action_params</tt> sub-blocks. They can b
 * in [[robinhood_v3_admin_doc#policy-parameters | policy parameters]],
 * in [[robinhood_v3_admin_doc#using-triggers | triggers]],
 * in [[robinhood_v3_admin_doc#policy-rules | policy rules]],
-* in [[robinhood_v3_admin_doc#fileclasses | fileclasses]] (sub-block is called ''policy_name''_action_params in this case, to distinguish the parameters of different policies).
+* in [[robinhood_v3_admin_doc#fileclasses | fileclasses]] (in this case, sub-block is called ''policy_name''_action_params to distinguish the parameters of different policies).
 
 If action parameters are specified at multiple levels, they are merged.
 In case of a parameter name conflict, the finer gain level takes priority: parameter from fileclass takes priority over parameter in policy rule. Parameter from a policy rule takes priority over a parameter from trigger. Parameter from trigger takes priority other action_params from policy parameters.
@@ -675,6 +678,18 @@ Example:
      why = "rule={rule},class={fileclass},rbh_cfg={cfg}";
      src_pool = "{ost_pool}";
  }
+
+=== Usage of action_params ===
+
+==== In "embedded" policy actions ====
+
+Embedded policy actions (functions defined in plugins) each support a given set of specific parameters which can be different from one function to another. Refer to the documention of these functions (in [[robinhood_v3_admin_doc#plugins | plugins doc]]) to know what parameters they expect.
+
+Example:
+* Action <tt>lhsm.archive</tt> allows specifying an 'archive_id' parameter.
+
+==== In command line actions ====
+
 
 == Running policies ==
 === from command line ===
