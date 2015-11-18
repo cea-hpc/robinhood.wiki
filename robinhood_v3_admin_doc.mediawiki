@@ -693,7 +693,7 @@ Examples:
 
 * You can refer to any parameter name between braces in an action command line. This placeholder is replaced by the parameter value when the command is executed.
 
-* You can also use any of the [[#placeholders-in-action_params-values special placeholders | above]] listed above .
+* You can also use any of the [[robinhood_v3_admin_doc#placeholders-in-action_params-values | special placeholders]] listed above.
 
 Example:
 
