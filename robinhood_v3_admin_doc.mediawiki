@@ -698,7 +698,7 @@ Example:
  action_params {
     path = "foo";
  }
-In this case, <tt>action = cmd("/usr/bin/doit.sh {path}");</tt> will get 'foo' as argument instead of entry path...
+In this case, <tt>action = cmd("/usr/bin/doit.sh {path}");</tt> will get 'foo' as argument instead of actual entry path...(!)
 
 === Usage of action parameters ===
 
