@@ -615,7 +615,7 @@ Action parameters are defined as list of key/values passed to policy actions, an
 
 === Specifying action parameters ===
 
-Action parameters are specified as a <tt>action_params</tt> sub-block. It can be defined at multiple levels, thus allowing a high flexibility in specifying actions parameters:
+Action parameters are specified in <tt>action_params</tt> sub-blocks. They can be defined at multiple levels, thus allowing a high flexibility in specifying actions parameters:
 * in [[robinhood_v3_admin_doc#policy-parameters | policy parameters]],
 * in [[robinhood_v3_admin_doc#using-triggers | triggers]],
 * in [[robinhood_v3_admin_doc#policy-rules | policy rules]],
