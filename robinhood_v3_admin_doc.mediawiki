@@ -613,6 +613,8 @@ Actions can be specified at several levels, thus allowing to execute different a
 == Action parameters ==
 Action parameters are defined as list of key/values passed to policy actions, and can be used to build command line arguments.
 
+=== Specifying action params ===
+
 Action parameters are specified as a <tt>action_params</tt> sub-block. It can be defined at multiple levels, thus allowing a high flexibility in specifying actions parameters:
 * In [[robinhood_v3_admin_doc#policy-parameters | policy parameters]].
 * In [[robinhood_v3_admin_doc#using-triggers | triggers]].
@@ -626,7 +628,7 @@ Example:
 
  
  lmigr_parameters {
-     # default parameters
+     # default parameters for 'lmigr' policy actions
      action_params {
          pool = pool1;
          stripe_count = 4;
@@ -637,10 +639,10 @@ Example:
      # this rule use default action_params from lmigr_parameters
      rule migr_foo {
          target_fileclass = foo;
-         condition {last_mod > 1d}
+         condition { last_mod > 1d }
      }
  
-     # this rule overrides "pool" parameter,
+     # This rule overrides "pool" parameter,
      # keep the default for stripe_count (4),
      # and define an additional "stripe_size" parameter
      rule migr_bar {
@@ -651,6 +653,27 @@ Example:
          }
          condition { last_mod > 1d }
      }
+ }
+
+=== Placeholders in action_params values ===
+
+Action parameters values can include placeholders for special values. These placeholders are replaced depending on the action context:
+* <tt>{name}</tt>: name of the entry.
+* <tt>{path}</tt> or <tt>{fullpath}</tt>: full path of the entry.
+* <tt>{fid}</tt>: filesystem identifier of the entry.
+* <tt>{ost_pool}</tt>: OST pool where the entry is stored (Lustre only).
+* <tt>{fsname}</tt>: filesystem name (from /etc/mtab).
+* <tt>{fsroot}</tt> or <tt>{fspath}</tt>: path of the filesystem managed by robinhood ('general::fs_path' config parameter).
+* <tt>{cfg}</tt>: path of robinhood configuration file.
+* <tt>{rule}</tt>: name of the matching policy rule.
+* <tt>{fileclass}</tt>: matched fileclass in the policy rule.
+
+Example:
+ 
+ action_params {
+     handler = "/hpc-fs/.lustre/fid/{fid}";
+     why = "rule={rule},class={fileclass},rbh_cfg={cfg}";
+     src_pool = "{ost_pool}";
  }
 
 == Running policies ==
