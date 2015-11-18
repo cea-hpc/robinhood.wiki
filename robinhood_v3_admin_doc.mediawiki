@@ -679,6 +679,27 @@ Example:
      src_pool = "{ost_pool}";
  }
 
+Notes:
+* It is possible to reference an action param in another action param, but only if it does not contain a placeholder itself.
+ # This is allowed:
+ bar = "xyz";
+ foo = "bla bla {bar}";
+
+ # This NOT recommended (undetermined result):
+ bar = "bla {name}";
+ foo = "bla bla {bar}";
+ # Even worse (cross reference):
+ foo = "bla bla {bar}";
+ bar = "xyz {foo}";
+
+* User-defined parameters ('action_params') take priority over special parameters listed above. This means you can override the value of special parameters with your own value. This is however quite confusing so not recommended.
+
+Example:
+ action_params {
+    path = "foo";
+ }
+In this case, <tt>action = cmd("/usr/bin/doit.sh {path}");</tt> will get 'foo' as argument instead of entry path...
+
 === Usage of action parameters ===
 
 '''For "embedded" actions:'''
