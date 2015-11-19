@@ -745,6 +745,21 @@ In v3.0, the following trigger types are implemented:
 
 It is planned to implement new types of triggers in next versions.
 
+Triggers are defined by '''''policyname''_tigger''' blocks. You can have several trigger blocks for a policy. Trigger blocks can specify the following parameters:
+* <tt>'''trigger_on''' = trigger_type[(args)] ;</tt> with trigger type is one of the types listed above (global_usage, user_usage...). Some trigger types allow optional arguments:
+** <tt>user_usage(user_pattern1,user_pattern2,...)</tt> (for example: <tt>user_usage(user*,foo,bar)</tt>): check usage only for the given user login patterns.
+** <tt>group_usage(group_pattern1,group_pattern2,...)</tt> (for example: <tt>user_usage(group*,project1,foogrp)</tt>): check usage only for the given group name patterns.
+** <tt>pool_usage(pool1,pool2,...)</tt>: check usage only for the given pool names (no pattern allowed).
+* <tt>'''check_interval'''</tt>: interval for checking trigger condition (or running the policy in the case of ''scheduled'' trigger).
+* <tt>'''high_threshold_{cnt|pct|vol}'''</tt>: threshold to trigger the policy run ('cnt' for entry count, 'pct' for disk usage percentage, 'vol' for used volume).
+* <tt>'''alert_high'''= {yes|no}</tt>: raise an alert (like sending a mail) when the high threshold is reached.
+* <tt>'''low_threshold_{cnt|pct|vol}'''</tt>: threshold to stop the policy run ('cnt' for entry count, 'pct' for disk usage percentage, 'vol' for used volume).
+* <tt>'''alert_low'''= {yes|no}</tt>: raise an alert (like sending a mail) when the low threshold could not be reached by applying the policy.
+* <tt>max_action_{count|volume}</tt>: 
+* <tt>action_params</tt>:
+* For the detailed list of possible trigger parameters, see: [[robinhood_v3_config_reference#triggers | Configuration Reference: triggers]].
+
+
 === From command line ===
 
 == From v2 to v3 ==
