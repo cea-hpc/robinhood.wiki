@@ -746,15 +746,15 @@ In v3.0, the following trigger types are implemented:
 It is planned to implement new types of triggers in next versions.
 
 Triggers are defined by '''''policyname''_tigger''' blocks. You can have several trigger blocks for a policy. Trigger blocks can specify the following parameters:
-* <tt>'''trigger_on''' = <trigger_type>[(args)]</tt> with trigger type is one of the types listed above (global_usage, user_usage...). Some trigger types allow optional arguments:
+* <tt>'''trigger_on''' = ''trigger_type''[(args)]</tt> with trigger type is one of the types listed above (global_usage, user_usage...). Some trigger types allow optional arguments:
 ** <tt>user_usage(user_pattern1,user_pattern2,...)</tt> (for example: <tt>user_usage(user*,foo,bar)</tt>): check usage only for the given user login patterns.
 ** <tt>group_usage(group_pattern1,group_pattern2,...)</tt> (for example: <tt>user_usage(group*,project1,foogrp)</tt>): check usage only for the given group name patterns.
 ** <tt>pool_usage(pool1,pool2,...)</tt>: check usage only for the given pool names (no pattern allowed).
 * <tt>'''check_interval'''</tt>: interval for checking trigger condition (or running the policy in the case of ''scheduled'' trigger).
 * <tt>'''high_threshold_{cnt|pct|vol}'''</tt>: threshold to trigger the policy run ('cnt' for entry count, 'pct' for disk usage percentage, 'vol' for used volume).
-* <tt>'''alert_high'''= {yes|no}</tt>: raise an alert (like sending a mail) when the high threshold is reached.
+* <tt>'''alert_high'''={yes|no}</tt>: raise an alert (like sending a mail) when the high threshold is reached.
 * <tt>'''low_threshold_{cnt|pct|vol}'''</tt>: threshold to stop the policy run ('cnt' for entry count, 'pct' for disk usage percentage, 'vol' for used volume).
-* <tt>'''alert_low'''= {yes|no}</tt>: raise an alert (like sending a mail) when the low threshold could not be reached by applying the policy.
+* <tt>'''alert_low'''={yes|no}</tt>: raise an alert (like sending a mail) when the low threshold could not be reached by applying the policy.
 * <tt>max_action_{count|volume}</tt>: maximum number of actions to be executed per policy run started by this trigger (or the maximum volume of impacted files).
 * <tt>action_params</tt>: define specific action parameters when the policy run is started by this trigger (See [[robinhood_v3_admin_doc#action-parameters | action parameters]] for more details).
 * For the detailed list of possible trigger parameters, see: [[robinhood_v3_config_reference#triggers | Configuration Reference: triggers]].
@@ -776,10 +776,58 @@ Examples:
      low_threshold_pct = 80%;
  }
 
+=== Command lines to run policies ===
 
-=== From command line ===
+'''Checking triggers:'''
 
-== From v2 to v3 ==
+* Continuously check triggers for a policy and apply the policy if necessary (daemon mode):
+<tt>robinhood --run=''policyname'' --detach</tt>
+* Check triggers once, apply the policy if necessary, then exit:
+<tt>robinhood --run=''policyname'' --once</tt>
+* Check triggers conditions once, but do not apply the policy (just report if thresholds are exceeded):
+<tt>robinhood --check-thresholds=''policyname'' --once</tt>
+
+
+'''Manual policy runs:'''
+
+The following commands allow triggering policy runs manually. These commands do not rely on triggers and do not require triggers to be defined.
+
+General syntax is: <tt>robinhood --run="''policyname''(''args'')"</tt> where ''args'' is a comma-separated list of parameters.
+
+The following parameters are supported:
+* <tt>'''target'''=''tgt''</tt>: specifies a target subset of entries to run the policy on<br>where ''tgt'' can be:
+** <tt>all</tt> : run on all filesystem entries (matching the policy scope).
+** <tt>user:''username''</tt> : run on entries of the given user.
+** <tt>group:''groupname''</tt>  : run on entries of the given group.
+** <tt>file:''path''</tt>  : run on the given entry.
+** <tt>class:''fileclass''</tt> : run on entries in the given fileclass.
+** <tt>ost:''ost_idx''</tt> : run on entries stored on the given OST index.
+** <tt>pool:''poolname''</tt> : run on entries in the given OST pool.
+* <tt>'''max-count'''=''nbr''</tt> Max number of actions to execute for a policy run.
+* <tt>'''max-vol'''=''size''</tt> Max volume of entries impacted by a policy run.
+* <tt>'''target-usage'''=''pct''</tt> Targeted filesystem or OST usage for a policy run (in percent). Example: if current usage is 80% and target usage is 75%, the policy will run on a volume of entries equivalent to 5% of the filesystem (or 5% of the OST if target is an OST).
+
+Note: when 'target' argument is the first argument, "target=" can be omitted<br>e.g. <tt>--run=mypolicy(user:foo)</tt>, <tt>--run=mypolicy(all,max-count=10K)</tt>...
+
+
+Command examples:
+* Run ''lhsm_archive'' policy on all entries of user foo:
+ robinhood --run="lhsm_archive(target=user:foo)"
+* Run ''lhsm_release'' policy on ost#25 until space used on OST is 70%:
+ robinhood --run="lhsm_release(target=ost:25,target-usage=70%)"
+* Run ''mycopy'' policy on all filesystem entries. Stop after copying 10TB of data or 100K entries:
+ robinhood --run="mycopy(all,max-vol=10TB,max-count=100K)"
+
+'''Variations:'''
+
+* You can run multiples policies in a single command:
+<tt>robinhood --run="''policy1''(''args1''),''policy2''(''args2'')"</tt>
+* When running a single policy, you can specify target and target-usage arguments as standard options:
+<tt>robinhood --run=policy1 --target=user:foo --target-usage=50%</tt>
+* When running multiple policies, you can use the same options for all policies:
+<tt>robinhood --run=policy1,policy2 --target=fileclass:small_files</tt>
+
+== Translating v2 policies to v3 ==
 
 = Reporting commands =
 == rbh-report ==
