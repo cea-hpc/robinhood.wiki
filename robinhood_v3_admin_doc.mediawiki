@@ -610,6 +610,8 @@ Each action can implement specific parameters. Refer to section [[robinhood_v3_a
  action = cmd("lfs migrate -c {new_stripe_count} {fsroot}/.lustre/fid/{fid}");
 For more details about action arguments and placeholders, refer to section [[robinhood_v3_admin_doc#action-parameters | Action Parameters]].
 
+* Action can be set to '''none''' (no operation is actually performed) e.g. <tt>action = none</tt>.
+
 Actions can be specified at several levels, thus allowing to execute different actions for the different rules of a policy:
 * In [[robinhood_v3_admin_doc#policy-declarations | policy declaration]] (<tt>default_action</tt> parameter)
 * In [[robinhood_v3_admin_doc#policy-parameters | policy parameters]] (<tt>action</tt> parameter): action specified in policy parameters overrides default_action specified in policy_declaration.
@@ -865,7 +867,7 @@ Command examples:
 
 = Plugins documentation =
 
-A major change in robinhood v3 is its plugin-based architecture. Policy-specific aspects (status managers, actions) have been moved out of robinhood core and are now managed as plugins installed in directory <tt>/usr/lib64/robinhood/</tt>. This allows new usages, new modes of distribution, and allow addressing site-specific needs by implementing new plugins:
+A major change in robinhood v3 is its plugin-based architecture. Policy-specific aspects (status managers, actions) have been moved out of robinhood core and are now managed as plugins installed in <tt>/usr/lib64/robinhood/</tt>. Plugins allows new usages, new modes of distribution, and allow addressing site-specific needs by implementing plugins that can be easily integrated to robinhood:
 * Robinhood is shipped with plugins for common and legacy usages (Lustre/HSM policies, cleaning of scratch filesystems, backup, ...).
 * Vendors can implement and distribute their own plugins for robinhood, to provide specific features to their customers, and optimizations for their specific hardware/software stack.
 * Advanced users can implement they own plugins to address their site-specific needs.
@@ -876,7 +878,13 @@ This section describes the plugins shipped with robinhood v3.0.
 
 == common (actions) ==
 
- TODO
+'''common''' plugin implements the following actions:
+* '''common.unlink'''
+* '''common.rmdir'''
+* '''common.log'''
+* '''common.copy'''
+* '''common.sendfile'''
+* '''common.gzip'''
 
 == lhsm (status manager and actions) ==
 
