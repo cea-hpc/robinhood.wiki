@@ -894,7 +894,8 @@ This section describes the plugins shipped with robinhood v3.0.
 
 == lhsm (status manager and actions) ==
 
-'''lhsm''' plugin provides a ''status manager'' and specific actions for Lustre/HSM.
+'''lhsm''' plugin provides a ''status manager'' and specific actions for Lustre/HSM.<br>
+It is only available for Lustre filesystems >= 2.5.
 
 === lhsm status ===
 ''lhsm'' status manager manages the following set of statuses:
@@ -914,18 +915,40 @@ This section describes the plugins shipped with robinhood v3.0.
 * '''lhsm.last_archive''': last time the entry was archived.
 * '''lhsm.last_restore''': last time the entry was restored.
 
+These attributes can be used as criteria in policy rules.
+
 === lhsm actions ===
 ''lhsm'' plugin provides the following actions:
 
 * '''lhsm.archive''': archive an entry to the backend.
 ** '''archive_id''': optional action parameter. Indicates the target 'archive_id' where the file is to be archived.
-** other action parameters: all other action parameters are passed as-is to the copytool that performs the archive operation, as a comma-separated list of "key=value" (like "lfs hsm_archive --data 'k1=v1,k2=v2...' <file>").
+** other action parameters: all other action parameters are passed to the copytool that performs the 'archive' operation, as a comma-separated list of "key=value" (like "lfs hsm_archive --data 'k1=v1,k2=v2...' <file>").
 * '''lhsm.release''': release entry data from the filesystem (entry must be 'synchro').
 * '''lhsm.remove''': remove an entry in the backend after it has been removed from Lustre.
 
-== backup (status manager and actions) ==
+== backup (status manager) ==
 
- TODO
+'''backup''' plugin provides a ''status manager'' and specific actions implementing legacy 'robinhood-backup'.
+
+=== backup status ===
+''backup'' status manager manages the following set of statuses:
+* <nowiki>''</nowiki> (empty): the status of the entry is not determined.
+* '''new''': entry in Lustre filesystem has never been archived.
+* '''modified''': entry has been copied to the archive but it has been modified since then (data in the filesystem is newer than in the archive).
+* '''synchro''': entry has been copied to the archive and has not been modified since then (data in the filesystem is the same as in the archive).
+* '''archiving''': file is being copied to the archive.
+
+=== backup specific attributes ===
+''backup'' status manager maintains the following policy-specific attributes:
+* '''backup.backend_path''': path of the archive copy in external storage.
+* '''backup.last_archive''': last time the entry was archived.
+
+These attributes can be used as criteria in policy rules.
+
+=== backup actions ===
+
+This plugin does not implement or provide specific actions.<br>
+''backup'' policies only rely on standard actions, like "common.copy".
 
 == basic (status manager) ==
 
