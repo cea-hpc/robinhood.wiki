@@ -865,7 +865,14 @@ Command examples:
 
 = Plugins documentation =
 
- TODO
+A major change in robinhood v3 is its plugin-based architecture. Policy-specific aspects (status managers, actions) have been moved out of robinhood core and are now managed as plugins installed in directory <tt>/usr/lib64/robinhood/</tt>. This allows new usages, new modes of distribution, and allow addressing site-specific needs by implementing new plugins:
+* Robinhood is shipped with plugins for common and legacy usages (Lustre/HSM policies, cleaning of scratch filesystems, backup, ...).
+* Vendors can implement and distribute their own plugins for robinhood, to provide specific features to their customers, and optimizations for their specific hardware/software stack.
+* Advanced users can implement they own plugins to address their site-specific needs.
+
+In v3.0, only ''status managers'' and ''actions'' are managed as plugins. But a general trend in next robinhood releases (3.x) will be to turn most robinhood aspects as plugins: triggers, entry attributes, filesystem specificities, ...
+
+This section describes the plugins shipped with robinhood v3.0.
 
 == common (actions) ==
 
