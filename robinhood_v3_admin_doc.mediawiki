@@ -878,13 +878,19 @@ This section describes the plugins shipped with robinhood v3.0.
 
 == common (actions) ==
 
-'''common''' plugin implements the following actions:
-* '''common.unlink'''
-* '''common.rmdir'''
-* '''common.log'''
-* '''common.copy'''
-* '''common.sendfile'''
-* '''common.gzip'''
+"'''common'''" plugin implements the following actions:
+* '''common.unlink''': remove an entry (man 2 unlink). No specific action parameter is required. Robinhood must known the path of the entry to perform it.
+* '''common.rmdir''': remove an empty directory (man 2 rmdir). No specific action parameter is required. Robinhood must known the path of the entry to perform it.
+* '''common.copy''': Copy a file from its current location to a ''targetpath''.
+** '''targetpath''': mandatory action parameter. Path to the copy target.
+** '''nosync''': optional parameter. Don't flush the copy to disk after each copy (higher performance, possible data loss if system crashes).
+** '''compress''': optional parameter. Compress the copy (behaves as 'common.gzip').
+* '''common.sendfile''': Copy a file from its current location to a ''targetpath'' using sendfile() system call (man 2 sendfile).
+** '''targetpath''': mandatory action parameter. Path to the copy target.
+** '''nosync''': optional parameter. Don't flush the copy to disk after each copy (higher performance, possible data loss if system crashes).
+* '''common.gzip''': Copy a file from its current location to a ''targetpath'' with gzip compression.
+** '''nosync''': optional parameter. Don't flush the copy to disk after each copy (higher performance, possible data loss if system crashes).
+* '''common.log''': just display a line in the robinhood log like: "LogAction | fid=<entry_id>, path=<entry_path>, params={''action_params''}".
 
 == lhsm (status manager and actions) ==
 
