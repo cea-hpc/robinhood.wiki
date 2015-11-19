@@ -831,7 +831,7 @@ Command examples:
 * When running a single policy, you can specify target and target-usage arguments as standard options:
 <tt>robinhood --run=policy1 --target=user:foo --target-usage=50%</tt>
 * When running multiple policies, you can use the same options for all policies:
-<tt>robinhood --run=policy1,policy2 --target=fileclass:small_files</tt>
+<tt>robinhood --run=policy1,policy2 --target=class:small_files</tt>
 
 == Translating v2 policies to v3 ==
 
