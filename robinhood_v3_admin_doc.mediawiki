@@ -755,8 +755,8 @@ Triggers are defined by '''''policyname''_tigger''' blocks. You can have several
 * <tt>'''alert_high'''= {yes|no}</tt>: raise an alert (like sending a mail) when the high threshold is reached.
 * <tt>'''low_threshold_{cnt|pct|vol}'''</tt>: threshold to stop the policy run ('cnt' for entry count, 'pct' for disk usage percentage, 'vol' for used volume).
 * <tt>'''alert_low'''= {yes|no}</tt>: raise an alert (like sending a mail) when the low threshold could not be reached by applying the policy.
-* <tt>max_action_{count|volume}</tt>: 
-* <tt>action_params</tt>:
+* <tt>max_action_{count|volume}</tt>: maximum number of actions to be executed per policy run started by this trigger (or the maximum volume of impacted files).
+* <tt>action_params</tt>: define specific action parameters when the policy run is started by this trigger (See [[robinhood_v3_admin_doc#action-parameters | action parameters]] for more details).
 * For the detailed list of possible trigger parameters, see: [[robinhood_v3_config_reference#triggers | Configuration Reference: triggers]].
 
 Examples:
@@ -765,7 +765,7 @@ Examples:
  cleanup_trigger {
      trigger_on = user_usage(foo*);
      high_threshold_cnt = 100K;
-     low_threshold_cnt = 90K;
+     low_threshold_cnt = 95K;
      alert_high = yes;
  }
 
@@ -773,9 +773,7 @@ Examples:
  lhsm_release_trigger {
      trigger_on = ost_usage;
      high_threshold_pct = 85%;
-     high_threshold_pct = 85%;
-
-     alert_high = yes;
+     low_threshold_pct = 80%;
  }
 
 
