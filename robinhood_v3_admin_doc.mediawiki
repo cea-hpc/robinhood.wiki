@@ -890,11 +890,38 @@ This section describes the plugins shipped with robinhood v3.0.
 ** '''nosync''': optional parameter. Don't flush the copy to disk after each copy (higher performance, possible data loss if system crashes).
 * '''common.gzip''': Copy a file from its current location to a ''targetpath'' with gzip compression.
 ** '''nosync''': optional parameter. Don't flush the copy to disk after each copy (higher performance, possible data loss if system crashes).
-* '''common.log''': just display a line in the robinhood log like: "LogAction | fid=<entry_id>, path=<entry_path>, params={''action_params''}".
+* '''common.log''': just display a line in the robinhood log like:<br>"LogAction | fid=''entry_id'', path=''entry_path'', params={''action_params''}".
 
 == lhsm (status manager and actions) ==
 
- TODO
+'''lhsm''' plugin provides a ''status manager'' and specific actions for Lustre/HSM.
+
+=== lhsm status ===
+''lhsm'' status manager manages the following set of statuses:
+* <nowiki>''</nowiki> (empty): the status of the entry is not determined.
+* '''new''': entry in Lustre filesystem has never been archived.
+* '''modified''': entry has been copied to the archive but it has been modified since then (data in the filesystem is newer than in the archive).
+* '''synchro''': entry has been copied to the archive and has not been modified since then (data in the filesystem is the same as in the archive).
+* '''released''': data has been released from Lustre (entry data is only present in the archive).
+* '''archiving''': file is being copied to the archive.
+* '''retrieving''': data is being restored from the archive.
+
+=== lhsm specific attributes ===
+''lhsm'' status manager maintains the following policy-specific attributes:
+* '''lhsm.archive_id''': last archive id where the file has been copied to.
+* '''lhsm.no_release''': indicate if the 'norelease' flag has been set for this entry (''lfs hsm_set --norelease'').
+* '''lhsm.no_archive''': indicate if the 'noarchive' flag has been set for this entry (''lfs hsm_set --noarchive'').
+* '''lhsm.last_archive''': last time the entry was archived.
+* '''lhsm.last_restore''': last time the entry was restored.
+
+=== lhsm actions ===
+''lhsm'' plugin provides the following actions:
+
+* '''lhsm.archive''': archive an entry to the backend.
+** '''archive_id''': optional action parameter. Indicates the target 'archive_id' where the file is to be archived.
+** other action parameters: all other action parameters are passed as-is to the copytool that performs the archive operation, as a comma-separated list of "key=value" (like "lfs hsm_archive --data 'k1=v1,k2=v2...' <file>").
+* '''lhsm.release''': release entry data from the filesystem (entry must be 'synchro').
+* '''lhsm.remove''': remove an entry in the backend after it has been removed from Lustre.
 
 == backup (status manager and actions) ==
 
