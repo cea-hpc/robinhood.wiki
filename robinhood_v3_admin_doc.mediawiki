@@ -336,8 +336,14 @@ To start a robinhood daemon to run changelog continuously:
 The deamon will continuously read changelog records from the filesystem and update its database accordingly.
 
 == Optimizing ingest rate ==
+
 === Interpreting pipeline statistics ===
+
+ TODO
+
 === Improving database ingest rate ===
+
+ TODO
 
 = Fileclasses =
 
@@ -609,7 +615,7 @@ Actions can be specified at several levels, thus allowing to execute different a
 * In [[robinhood_v3_admin_doc#policy-parameters | policy parameters]] (<tt>action</tt> parameter): action specified in policy parameters overrides default_action specified in policy_declaration.
 * In a [[robinhood_v3_admin_doc#policy-rules | policy rule]] (<tt>action</tt> parameter): action specified in a policy rule overrides actions specified in policy declaration or policy parameters.
 
- EXAMPLE OF MULTI-LEVEL ACTIONS HERE
+ TODO: EXAMPLE OF MULTI-LEVEL ACTIONS HERE
 
 == Action parameters ==
 Action parameters are defined as list of key/values passed to policy actions, and can be used to build command line arguments.
@@ -829,17 +835,54 @@ Command examples:
 
 == Translating v2 policies to v3 ==
 
+ TODO
+
 = Reporting commands =
 == rbh-report ==
+
+ TODO
+
 == rbh-find ==
+
+ TODO
+
 == rbh-du ==
+
+ TODO
+
 = Other commands =
 == rbh-undelete ==
+
+ TODO
+
 == rbh-recov ==
+
+ TODO
+
 == rbh-import ==
+
+ TODO
+
 = Plugins documentation =
+
+ TODO
+
 == common (actions) ==
+
+ TODO
+
 == lhsm (status manager and actions) ==
+
+ TODO
+
 == backup (status manager and actions) ==
+
+ TODO
+
 == basic (status manager) ==
+
+ TODO
+
 == alerter (status manager and actions) ==
+
+ TODO
