@@ -45,7 +45,9 @@ If you notice that some pipeline stages are starving, you can also have a fine t
 
 == Case study #1 ==
 
-Robinhood is running filesystem scan. Let's analyze the workflow stats and try to improve the scan speed:
+Robinhood is running filesystem scan. In ''EntryProcessor'' config block, we set <tt>nb_threads = 32</tt>.
+
+Let's analyze the workflow stats and try to improve the scan speed:
 
  ==== EntryProcessor Pipeline Stats ===
  Idle threads: 0
@@ -68,7 +70,7 @@ Observations:
 
 To fix this second point, we can limit the number of threads running at this stage by setting <tt>STAGE_GET_INFO_FS_threads_max = 24;</tt> in ''EntryProcessor'' config block.
 
-Let's see what we get then:
+This is what we get then:
 
  ==== EntryProcessor Pipeline Stats ===
  Idle threads: 26
