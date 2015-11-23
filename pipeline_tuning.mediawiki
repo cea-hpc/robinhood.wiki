@@ -35,6 +35,14 @@ The last column is the most useful. It indicates the time spent for each kind of
 
 ''constraints count'' also gives an indication of how many entries are currently in the pipeline. If it is close to 'EntryProcessor::max_pending_operations' parameter (default is 10.000) the pipeline is full, i.e. robinhood doesn't process information as fast is it arrives. If it is close to zero, it means robinhood processes information faster than it arrives.
 
+=== Tunings ===
+
+Some tuning can be done in ''EntryProcessor'' config block.
+
+Main tuning in <tt>nb_threads</tt> parameter: it specifies how many worker threads process pipeline operations.
+
+If you notice that some pipeline stages are starving, you can also have a fine tuning of threads working at each pipeline stage by setting 'stage_''stagename''_threads_max' parameters (see example in the cases studies below).
+
 == Case study #1 ==
 
 Robinhood is running filesystem scan. Let's analyze the workflow stats and try to improve the scan speed:
