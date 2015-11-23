@@ -94,3 +94,52 @@ Observations:
 * Pipeline is almost empty. Entry processing is no longer a limiting point.
 
 At this point, we have made the processing flow more fluid. Now the limiting point is the input stream. To make it faster, the filesystem scan speed must be improved. This can be done by increasing the number of scan threads, or by tuning the fileystem itself.
+
+== Case study #2 ==
+
+A previously, robinhood is scanning a filesystem. It is initially configured with 8 pipeline threads.
+
+Let's see how it behaves:
+
+ ==== EntryProcessor Pipeline Stats ===
+ Idle threads: 0
+ Id constraints count: 10000 (hash min=0/max=3/avg=0.6)
+ Name constraints count: 10000 (hash min=0/max=5/avg=0.6)
+ Stage              | Wait | Curr | Done |     Total | ms/op |
+  0: GET_FID        |    0 |    0 |    0 |         0 |  0.00 |
+  1: GET_INFO_DB    | 1418 |    4 |    0 |    105996 |  0.10 |
+  2: GET_INFO_FS    |    2 |    0 |    0 |    105994 |  0.00 |
+  3: REPORTING      |    0 |    0 |    0 |    105994 |  0.00 |
+  4: PRE_APPLY      |    0 |    0 |    0 |    105994 |  0.00 |
+  5: DB_APPLY       | 5576 | 3000 |    0 |     97418 |  0.09 | 99.99% batched (avg batch size: 608.8)
+  6: RM_OLD_ENTRIES |    0 |    0 |    0 |         0 |  0.00 |
+
+Scan runs at about 30K entries/sec.
+
+Observations:
+* Pipeline is full (10000 entries, as showed by constraints counts).
+* Longer operations are database operations (GET_INFO_DB: 0.10 ms/op and DB_APPLY: 0.09 ms/op).
+
+So it appears the current limitation is database operation rate.
+
+Running <tt>sar -d</tt> on the database device also indicates a significant load on it (12K IOPS). However, it indicates the current load in only 25% of disk capacity. So there may be room for improving disk throughput...
+
+ 02:35:53 PM       DEV       tps  rd_sec/s  wr_sec/s  avgrq-sz  avgqu-sz     await     svctm     %util
+ 02:35:53 PM  dev253-1  12405.17      0.00 525926.25     42.40      1.30      0.10      0.02     24.69
+
+After a few database tunings in '/etc/my.cnf' (setting <tt>innodb_flush_log_at_trx_commit = 2</tt> and increasing <tt>innodb_log_file_size</tt>), we reach the following disk usage:
+
+ 02:43:38 PM       DEV       tps  rd_sec/s  wr_sec/s  avgrq-sz  avgqu-sz     await     svctm     %util
+ 02:43:38 PM  dev253-1  12461.11      0.00 741561.11     59.51      1.27      0.10      0.02     24.78
+
+The number of disk IOPS is almost the same (~12K) but we can see the overall disk throughput is much better:
+741561.11 blocks written/sec vs.  525926.25 previously.
+
+Scan now runs at 38636 entries/sec.
+
+This could be increased a little by increasing the number of robinhood pipeline threads from 8 to 16:
+
+ 02:53:42 PM       DEV       tps  rd_sec/s  wr_sec/s  avgrq-sz  avgqu-sz     await     svctm     %util
+ 02:53:42 PM  dev253-1  12916.00      0.00 770389.60     59.65      2.07      0.16      0.02     25.51
+
+Now the scan runs at 40989 entries/sec.
