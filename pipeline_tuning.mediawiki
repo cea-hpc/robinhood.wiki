@@ -45,7 +45,7 @@ If you notice that some pipeline stages are starving, you can also have a fine t
 
 == Case study ==
 
-Robinhood is running filesystem scan. In ''EntryProcessor'' config block, we set <tt>nb_threads = 32</tt>.
+Robinhood is running filesystem scan. 32 threads have been configured to process incoming information (in ''EntryProcessor'' config block, <tt>nb_threads = 32</tt>).
 
 Let's analyze the workflow stats and try to improve the scan speed:
 
