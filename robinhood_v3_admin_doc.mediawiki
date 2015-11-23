@@ -339,7 +339,7 @@ The deamon will continuously read changelog records from the filesystem and upda
 
 === Interpreting pipeline statistics ===
 
-In case of performance issues, analyzing robinhood pipeline statistics is a good start to determine where is the bottleneck:
+Analyzing robinhood pipeline statistics is a good start to determine where the bottleneck is:
 see [[pipeline_tuning | pipeline stats]].
 
 === Improving database ingest rate ===
