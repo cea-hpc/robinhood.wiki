@@ -68,7 +68,7 @@ Observations:
 * Longer operations are filesystem operations: GET_FID (13.12 ms/op) and GET_INFO_FS (17.27 ms/op)
 * According to 'Curr' column, most threads (28/32) are currently processing entries in 'GET_INFO_FS' stage, which may starve over pipeline steps.
 
-To fix this second point, we can limit the number of threads running at this stage by setting <tt>STAGE_GET_INFO_FS_threads_max = 24;</tt> in ''EntryProcessor'' config block.
+To fix this second point, we can limit the number of threads running at this stage by setting <tt>STAGE_GET_INFO_FS_threads_max = 24;</tt> in ''EntryProcessor'' config block. This way, there are always 8 threads available to process other operations.
 
 This is what we get then:
 
