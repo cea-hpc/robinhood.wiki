@@ -952,7 +952,14 @@ This plugin does not implement or provide specific actions.<br>
 
 == basic (status manager) ==
 
- TODO
+''''basic''' status manager is a simple status manager that implements 2 status 'ok' and 'failed'.
+Entry status is set according to the status of policy actions run on this entry.
+This status manager that can be used to implement simple policies.
+
+''basic'' status manager implements the following set of statuses:
+*  <nowiki>''</nowiki> (empty): the status of the entry is not set (no action has been run on the entry).
+*  '''ok''': policy action ran successfully on the entry.
+*  '''failed''': policy action failed for this entry.
 
 == alerter (status manager and actions) ==
 
