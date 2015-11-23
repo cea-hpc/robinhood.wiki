@@ -137,7 +137,7 @@ The number of disk IOPS is almost the same (~12K) but we can see the overall dis
 
 Scan now runs at '''38636 entries/sec'''.
 
-This could be increased a little by increasing the number of robinhood pipeline threads from 8 to 16:
+This could be improved a little by increasing the number of robinhood pipeline threads from 8 to 16:
 
  02:53:42 PM       DEV       tps  rd_sec/s  wr_sec/s  avgrq-sz  avgqu-sz     await     svctm     %util
  02:53:42 PM  dev253-1  12916.00      0.00 770389.60     59.65      2.07      0.16      0.02     25.51
