@@ -64,7 +64,7 @@ Let's analyze the workflow stats and try to improve the scan speed:
   7: RM_OLD_ENTRIES |    0 |    0 |    0 |         0 |  0.00 |
 
 Observations:
-* Pipeline is full (constraints count=10000) which may slow down the scan speed (scan threads can't push entries in the pipeline when it is full). This indicate the limiting point is currently in the pipeline sprocessing steps.
+* Pipeline is full (constraints count=10000) which may slow down the scan speed (scan threads can't push entries in the pipeline when it is full). This indicates the current speed limit is somewhere in the pipeline processing steps.
 * Longer operations are filesystem operations: GET_FID (13.12 ms/op) and GET_INFO_FS (17.27 ms/op)
 * According to 'Curr' column, most threads (28/32) are currently processing entries in 'GET_INFO_FS' stage, which may starve over pipeline steps.
 
