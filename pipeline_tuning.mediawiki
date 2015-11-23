@@ -15,11 +15,11 @@ Example of pipeline statistics:
  Name constraints count: 9561 (hash min=0/max=4/avg=0.6)
  Stage              | Wait | Curr | Done |     Total | ms/op |
   0: GET_FID        |    0 |    0 |    0 |         0 |  0.00 |
-  1: GET_INFO_DB    | 9497 |    0 |    0 |     41881 |  0.17 |
-  2: GET_INFO_FS    |   11 |    0 |    0 |     41870 |  0.00 |
+  1: GET_INFO_DB    | 9497 |    5 |    0 |     41881 |  0.17 |
+  2: GET_INFO_FS    |   11 |    5 |    0 |     41870 |  0.00 |
   3: REPORTING      |    1 |    0 |    0 |     41869 |  0.00 |
   4: PRE_APPLY      |    1 |    0 |    0 |     41868 |  0.00 |
-  5: DB_APPLY       |   51 |    0 |    0 |     41817 |  0.14 | 99.60% batched (avg batch size: 36.3)
+  5: DB_APPLY       |   51 |    6 |    0 |     41817 |  0.14 | 99.60% batched (avg batch size: 36.3)
   6: RM_OLD_ENTRIES |    0 |    0 |    0 |         0 |  0.00 |
 
 Pipeline stats show the following indicators for each pipeline stage:
