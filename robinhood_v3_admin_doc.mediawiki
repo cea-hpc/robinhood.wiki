@@ -339,7 +339,65 @@ The deamon will continuously read changelog records from the filesystem and upda
 
 === Interpreting pipeline statistics ===
 
- TODO
+When processing incoming information (from scan or changelogs), robinhood periodically dumps its internal statistics to the log file
+(frequency for dumping stats is driven by config parameter 'logs::stats_interval'').
+Theses stats log lines starts with 'STATS' tag which makes them easy to 'grep'.
+ grep STATS /var/log/robinhood.log
+
+The more useful part for analyzing ingest performance is the ''EntryProcessor Pipeline Stats'' section. It indicates the time spent for each kind of operation, thus giving an idea of current limitation:
+* filesystem operations: ''GET_FID'', ''GET_INFO_FS'', ''CHGLOG_CLR''.
+* database operations: ''GET_INFO_DB'', ''DB_APPLY'', ''RM_OLD_ENTRIES''.
+
+''constraints count'' also gives an indication of how many entries are currently in the pipeline. If it is close to 'EntryProcessor::max_pending_operations' parameter (default is 10.000) the pipeline is full, i.e. robinhood doesn't process information as fast is it arrives. If it is close to zero, it means robinhood processes information faster than it arrives.
+
+'''Case study #1'''
+
+Robinhood currently runs a filesystem scan. Let's analyze the workflow stats and try to improve the scan speed:
+
+ ==== EntryProcessor Pipeline Stats ===
+ Idle threads: 0
+ Id constraints count: 10000 (hash min=0/max=5/avg=0.6)
+ Name constraints count: 10000 (hash min=0/max=5/avg=0.6)
+ Stage              | Wait | Curr | Done |     Total | ms/op |
+  0: GET_FID        |    0 |    0 |    0 |       441 | 13.12 |
+  1: GET_INFO_DB    | 9958 |    2 |    0 |     55892 |  0.61 |
+  2: GET_INFO_FS    |    0 |   28 |   10 |     55864 | 17.27 |
+  3: REPORTING      |    0 |    0 |    0 |     55854 |  0.00 |
+  4: PRE_APPLY      |    0 |    0 |    0 |     55854 |  0.00 |
+  5: DB_APPLY       |    0 |    2 |    0 |     55852 |  1.43 |
+  6: CHGLOG_CLR     |    0 |    0 |    0 |         0 |  0.00 |
+  7: RM_OLD_ENTRIES |    0 |    0 |    0 |         0 |  0.00 |
+
+Observations:
+* Pipeline is full (constraints count=10000) which may slow down the scan speed (scan threads can't push entries in the pipeline when it is full). This indicate the limiting point is currently in the pipeline sprocessing steps.
+* Longer operations are filesystem operations: GET_FID (13.12 ms/op) and GET_INFO_FS (17.27 ms/op)
+* According to 'Curr' column, most threads (28/32) are currently processing entries in 'GET_INFO_FS' stage, which may starve over pipeline steps.
+
+To fix this second point, we can limit the number of threads running at this stage by setting <tt>STAGE_GET_INFO_FS_threads_max = 24;</tt> in ''EntryProcessor'' config block.
+
+Let's see what we get then:
+
+ ==== EntryProcessor Pipeline Stats ===
+ Idle threads: 26
+ Id constraints count: 7 (hash min=0/max=1/avg=0.0)
+ Name constraints count: 8 (hash min=0/max=1/avg=0.0)
+ Stage              | Wait | Curr | Done |     Total | ms/op |
+  0: GET_FID        |    0 |    0 |    0 |      2011 |  4.25 |
+  1: GET_INFO_DB    |    0 |    2 |    0 |    381537 |  0.47 |
+  2: GET_INFO_FS    |    0 |    3 |    0 |    381534 |  6.90 |
+  3: REPORTING      |    0 |    0 |    0 |    381534 |  0.00 |
+  4: PRE_APPLY      |    0 |    0 |    0 |    381534 |  0.00 |
+  5: DB_APPLY       |    0 |    2 |    0 |    381532 |  1.36 |
+  6: CHGLOG_CLR     |    0 |    0 |    0 |         0 |  0.00 |
+  7: RM_OLD_ENTRIES |    0 |    0 |    0 |         0 |  0.00 |
+
+Observations:
+* Pipeline workflow looks better: it is no longer full so scan threads are no longer limited by robinhood processing rate to push entries to the pipeline.
+* Latency of filesystem operations also descreased (4.25ms and 6.90ms). This may be explained by less concurrency on filesystem operations. 
+
+At this point, we have made the processing flow more fluid. Now the limiting point is the input stream. To make it faster, the filesystem scan speed must be improved. This can be done by increasing the number of scan threads, or by tuning the fileystem itself.
+
+
 
 === Improving database ingest rate ===
 
