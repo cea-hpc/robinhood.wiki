@@ -952,14 +952,26 @@ This plugin does not implement or provide specific actions.<br>
 
 == basic (status manager) ==
 
-''''basic''' status manager is a simple status manager that implements 2 status 'ok' and 'failed'.
+''''basic''' status manager is a simple status manager that implements 2 statuses: 'ok' and 'failed'.
 Entry status is set according to the status of policy actions run on this entry.
-This status manager that can be used to implement simple policies.
+This status manager can be used to implement simple policies.
 
 ''basic'' status manager implements the following set of statuses:
 *  <nowiki>''</nowiki> (empty): the status of the entry is not set (no action has been run on the entry).
 *  '''ok''': policy action ran successfully on the entry.
 *  '''failed''': policy action failed for this entry.
+
+The following example shows how to define a simple policy using ''basic'' status manager:
+
+ define_policy check_smthg {
+     status_manager = basic;
+     # check files that have never been checked before
+     scope { type == file and status == "" }
+     default_lru_sort_attr = last_mod;
+     # default check command
+     default_action = cmd("/usr/bin/check_file.sh {path}");
+ }
+
 
 == alerter (status manager and actions) ==
 
