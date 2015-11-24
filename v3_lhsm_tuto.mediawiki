@@ -1,0 +1,148 @@
+<h1>Quick start: Lustre/HSM with robinhood v3</h1>
+
+= Installation =
+
+This section briefly list the steps for installing and configuring robinhood to run Lustre/HSM policies.
+
+For more details about installation, software and hardware requirements, tunings, etc. refer to:  [[robinhood_v3_admin_doc#installation | Admin guide: Installation]].
+
+== Lustre/HSM ==
+
+First, setup Lustre/HSM components:
+* Install Lustre >= 2.5.
+* Enable Lustre MDT changelogs (remember the returned client id):
+	lctl --device <fsname>-MDT0000 changelog_register
+* Make sure the changelog mask contains the following records: <tt>HSM CREAT UNLNK TRUNC SATTR CTIME MTIME CLOSE RENME RNMTO RMDIR HLINK LYOUT</tt>
+	lctl get_param mdd.<fsname>-MDT*.changelog_mask
+* Enable hsm coordinator (on MDS):
+	echo enabled > /proc/fs/lustre/mdt/<fsname>-MDT0000/hsm_control
+* Setup and run copytool daemons for your specific HSM backend. They run on dedicated Lustre clients.
+
+Refer to Lustre documentation for more details about these steps:
+[https://build.hpdd.intel.com/job/lustre-manual/lastSuccessfulBuild/artifact/lustre_manual.xhtml#lustrehsm Lustre manual]
+
+== Robinhood ==
+
+=== Requirements ===
+
+* Robinhood must run on a Lustre client. For maximum compatibility, it is recommended to run the same major version of Lustre as the servers.
+* Robinhood uses a MySQL or MariaDB database storage backend. It is recommended to install the DB server on the same host as robinhood to ensure a minimum latency for DB operations.
+
+Install and start MySQL on RHEL 6:
+ yum install mysql-server
+ service mysqld start
+
+Install and start MariaDB on RHEL 7:
+ yum install mariadb-server
+ systemctl start mariadb.service
+
+'''/!\''' Default database configuration is not suitable for production and will result in very low performances. See [[robinhood_v3_admin_doc#database-tunings | Admin guide: database tunings]] for recommended database configuration.
+
+=== Installation ===
+
+* Download 'robinhood' and 'robinhood-adm' packages from [http://sourceforge.net/projects/robinhood/files/robinhood] and install them on the robinhood host.
+** Make sure to get the 'robinhood' package for the version of Lustre you run e.g. <tt>robinhood-3.0-1.'''lustre2.5'''.el6.x86_64.rpm</tt> for lustre 2.5.
+
+=== Setup ===
+
+* Create robinhood database, using <tt>rbh-config</tt> helper.
+ rbh-config create_db <db_name>	'localhost' 'rbh_password'
+** A common name for robinhood database name is 'rbh_''fsname'''.
+** Write the selected password to a file only readable by 'root' (600), for example in <tt>/etc/robinhood.d/.dbpassword</tt>.
+
+* Create a robinhood configuration file, starting with a simple robinhood template:
+ cp /etc/robinhood.d/templates/simple.conf /etc/robinhood.d/<fsname>.conf
+
+* Edit the configuration file:
+** In 'General' block, set Lustre filesystem root path, and 'lustre' filesystem type:
+ fs_path = "/fs/root";
+ fs_type = lustre;
+** In 'ListManager' block, set database connection parameters:
+ # database name passed to 'rbh-config create_db'
+ db = <db_name>;
+ password_file = "/etc/robinhood.d/.dbpassword" ;
+** In 'ChangeLog' block, check that the specified 'reader_id' matches the id retuned by 'lctl changelog_register':
+ reader_id = "cl1";
+** Include policy definitions for Lustre/HSM:
+ %include "includes/lhsm.inc"
+*** This include defines Lustre/HSM policies: 'lhsm_archive', 'lhsm_release' and 'lhsm_remove'.
+*** This sets up specific database fields to manage Lustre/HSM status and other entry specific properties.
+
+It is also recommended to define your [[robinhood_v3_admin_doc#fileclasses | fileclasses]] before running the initial filesystem scan:
+* This way, you will get relevent information in 'rbh-report --class-info' report after the initial scan is completed.
+* This will allow optimizations when running policies (e.g. skip processing of 'ignored' classes).
+
+To define fileclasses, think about the different policies you want to apply to the different entries, depending on their attributes:
+* What entries you don't want to archive or release from filesystem?
+* Do you need to execute a different actions for some entries, or use specific action parameters (e.g. 'archive_id', copytool-specific archive parameters...)?
+* Do you want to keep some entries in the filesystem longer than others?
+* Do you want to archive some entries sooner than others?
+
+Examples:
+ fileclass empty_file {
+	definition { type == file and size == 0 }
+ }
+ fileclass small_file {
+	definition { type == file
+		     and size > 0
+		     and size <= 32MB }
+ }
+ fileclass noarchive {
+	definition { name == "*.log" or name == "*.o"
+ 		     or name == ".*.swp or  name == "#*#" }
+ }
+ fileclass archive1 {
+	definition { tree == "/fs/dir1" }
+	# specify target archive_id for 'lhsm_archive' policy
+	lhsm_archive_action_params {
+		archive_id = 1;
+	}
+ }
+ fileclass archive2 {
+	definition { tree == "/fs/dir2" }
+	# specify target archive_id for 'lhsm_archive' policy
+	lhsm_archive_action_params {
+		archive_id = 2;
+	}
+ }
+
+= Feeding robinhood =
+
+To populate robinhood DB, follow these steps:
+
+* 1) Enable changelogs (this should have been done in [[v3_lhsm_tuto#lustre-hsm | installation steps above]]).
+* 2) Run the initial scan
+* 3) Run robinhood daemon to continuously read changelogs
+
+== Initial scan ==
+
+* If you want to run the initial scan in a terminal and see the log messages in this terminal, run:
+ robinhood --scan --once -L stderr
+* If you prefer running it in background (and display messages into robinhood log):
+ robinhood --scan --once -d
+
+== Running changelog reader ==
+
+* You can run a changelog reader test by reading pending changelog records, then exit:
+ robinhood --readlog --once -L stderr
+* To start a robinhood daemon to read changelog continuously:
+** Edit <tt>/etc/sysconfig/robinhood</tt> to indicate that we just want robinhood daemon to read changelogs, not yet run policies:
+ RBH_OPT="--readlog"
+** Start robinhood service:
+ # on RHEL 6:
+ service robinhood start
+ # on RHEL 7:
+ systemctl start robinhood.service
+
+== Monitoring scan/changelog progress ==
+
+You can monitor scan progress, or changelog reader activity by looking at robinhood statistics (dumped every 15min by default):
+ grep STATS /var/log/robinhood.log
+
+== Filesystem reports ==
+
+= Configuring policies for Lustre/HSM =
+
+== 'lhsm_archive' policy ==
+== 'lhsm_release' policy ==
+== 'lhsm_remove' policy ==
