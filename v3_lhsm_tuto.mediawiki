@@ -51,7 +51,7 @@ Install and start MariaDB on RHEL 7:
 ** Write the selected password to a file only readable by 'root' (600), for example in <tt>/etc/robinhood.d/.dbpassword</tt>.
 
 * Create a robinhood configuration file, starting with a simple robinhood template:
- cp /etc/robinhood.d/templates/simple.conf /etc/robinhood.d/<fsname>.conf
+ cp /etc/robinhood.d/templates/basic.conf /etc/robinhood.d/<fsname>.conf
 
 * Edit the configuration file:
 ** In 'General' block, set Lustre filesystem root path, and 'lustre' filesystem type:
