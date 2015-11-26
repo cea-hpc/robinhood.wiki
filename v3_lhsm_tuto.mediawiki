@@ -43,7 +43,7 @@ Install and start MariaDB on RHEL 7:
 * Download 'robinhood' and 'robinhood-adm' packages from [http://sourceforge.net/projects/robinhood/files/robinhood] and install them on the robinhood host.
 ** Make sure to get the 'robinhood' package for the version of Lustre you run e.g. <tt>robinhood-3.0-1.'''lustre2.5'''.el6.x86_64.rpm</tt> for lustre 2.5.
 
-=== Setup ===
+=== Configuration ===
 
 * Create robinhood database, using <tt>rbh-config</tt> helper.
  rbh-config create_db <db_name>    'localhost' 'rbh_password'
@@ -139,7 +139,7 @@ To populate robinhood DB, follow these steps:
 You can monitor scan progress, or changelog reader activity by looking at robinhood statistics (dumped every 15min by default):
  grep STATS /var/log/robinhood.log
 
-== Filesystem reports ==
+= Filesystem reports =
 
 Once you have run the initial scan and started a changelog reader, robinhood database reflects the filesystem state and is updated near real-time. Robinhood comes with several reporting and querying commands:
 * <tt>rbh-report</tt> provides overall reports about filesystem contents (HSM status, users and groups usage, file size profile, fileclasses...)
@@ -153,7 +153,7 @@ Once you have run the initial scan and started a changelog reader, robinhood dat
       dir,  1780074,  8.02 GB,  4.72 KB
      file, 21366275, 91.15 TB,  4.47 MB
   symlink,   496142, 24.92 MB,       53
-
+  
  Total: 23475376 entries, 100399805708329 bytes (91.31 TB)
   
  # user info, split by group
@@ -168,7 +168,7 @@ Once you have run the initial scan and started a changelog reader, robinhood dat
  user, type,  count,    volume,  avg_size,   0,  1~31,  32~1K-, 1K~31K, 32K~1M-, 1M~31M, 32M~1G-, 1G~31G, 32G~1T-, +1T
  foo ,  dir,     48,   1.48 MB,  31.67 KB,   0,     0,       0,     26,      22,      0,       0,      0,       0,   0
  foo , file,  11055, 308.16 GB,  28.54 MB,   2,     0,      14,     23,    5276,   5712,       9,     17,       2,   0
-
+  
  Total: 11103 entries, 330883842643 bytes used (308.16 GB)
 
  # top disk space consumers
@@ -188,17 +188,13 @@ Once you have run the initial scan and started a changelog reader, robinhood dat
       archiving,     file,          5,    5.00 MB,    5.00 MB,    1.00 MB
  
 
- top-size
- entry-info
- sz-prof
- ...
+But also:
+* <tt>--top-size</tt> Report largest files in the filesystem.
+* <tt>--entry-info</tt> Report all information about a given entry.
+* Run <tt>rbh-report --help</tt> to get the full list of available reports.
 
 '''rbh-find''' examples:
 '''rbh-du''' examples:
-
-
-=== rbh-find ===
-=== rbh-du ===
 
 = Configuring policies for Lustre/HSM =
 
