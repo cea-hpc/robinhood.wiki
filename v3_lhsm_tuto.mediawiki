@@ -147,6 +147,7 @@ Once you have run the initial scan and started a changelog reader, robinhood dat
 * <tt>rbh-du</tt> is a enhanced version of classic 'du' command. It queries robinhood database instead of the filesystem, which makes it faster. It can also report details about entry types, count, etc.
 
 '''rbh-report''' examples:
+
  # filesystem entries:
  # rbh-report --fs-info
  type    ,    count,   volume, avg_size
@@ -155,7 +156,7 @@ Once you have run the initial scan and started a changelog reader, robinhood dat
   symlink,   496142, 24.92 MB,       53
   
  Total: 23475376 entries, 100399805708329 bytes (91.31 TB)
-  
+
  # user info, split by group
  # rbh-report -u bar -S
  user , group,  type,  count,  spc_used,   avg_size
