@@ -339,6 +339,7 @@ Defining 'lhsm_release' policy is done the same way as 'lhsm_archive' policies, 
 
 Example:
 
+ 
  lhsm_release_rules {
      # never release very small files
      ignore { size < 16K }
@@ -361,7 +362,17 @@ Example:
 
 === lhsm_release triggers ===
 
+As any robinhood policy, you need to specify triggers to run policies automatically.<br>
+The most common configuration for a HSM system is to release data when space is missing in the top tier which is Lustre. So, for Lustre/HSM the recommended trigger is on OST usage:
 
+ 
+ lhsm_release_trigger {
+     trigger_on = ost_usage;
+     high_threshold_pct = 95%;
+     low_threshold_pct = 93%;
+     check_interval = 5min;
+ }
 
+With this trigger definition: if an OST gets full (usage > 95%), robinhood will release eligible files from this OST by applying lhsm_release policy rules until the usage of this OST is back to 93%.
 
 == 'lhsm_remove' policy ==
