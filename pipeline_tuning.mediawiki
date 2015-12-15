@@ -45,7 +45,7 @@ If you notice that some pipeline stages are starving, you can also have a fine t
 
 == Case studies ==
 
-== Case study #1 ==
+=== Case study #1 ===
 
 Robinhood is running filesystem scan. 32 threads have been configured to process incoming information (in ''EntryProcessor'' config block, <tt>nb_threads = 32</tt>).
 
@@ -95,7 +95,7 @@ Observations:
 
 At this point, we have made the processing flow more fluid. Now the limiting point is the input stream. To make it faster, the filesystem scan speed must be improved. This can be done by increasing the number of scan threads, or by tuning the fileystem itself.
 
-== Case study #2 ==
+=== Case study #2 ===
 
 A previously, robinhood is scanning a filesystem. It is initially configured with 8 pipeline threads.
 
