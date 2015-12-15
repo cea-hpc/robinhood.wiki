@@ -255,13 +255,47 @@ Archive policy rules are defined in a '''lhsm_archive_rules''' block:
 * 'default' policy is a special policy that applies to files that don't match other rules.<br>
 * In a policy, you must specify a condition for allowing entries to be archived. In this example, we don't want to copy recently modified entries (modified within the last hour).
 
+=== Detailed example of lhsm_archive policy ===
+
+This example is more featured. It makes the assumption that the used fileclasses have been previously defined in the configuration file.
+
+ lhsm_archive_rules {
+     # don't archive empty files
+     ignore { size == 0 }
+
+     # don't archive files matching fileclass 'tmp_files'
+     ignore_fileclass = tmp_files;
+
+     # quickly archive some kind of data.
+     rule fast_archive {
+         target_fileclass = result_data;
+         target_fileclass = important_data;
+         # archive 1h after last modification or 6h after last archive
+         condition { last_mod > 1h or last_archive > 6h }
+     }
+
+     # archive some data to archive_id=2
+     rule foo_archive {
+         target_fileclass = fooproject;
+         action_params { archive_id = 2; }
+         condition { last_mod > 6h or last_archive > 1d }
+     }
+
+     rule bar_archive {
+         target_fileclass = barproject;
+         # pass custom arguments to Lustre/HSM copytool
+         action_params { cos = 23; stripe_count = 2; }
+         condition { last_mod > 6h or last_archive > 1d }
+     }
+ }
+
 === Manual policy run ===
 
 To run the policy manually on all eligible files (new or modified), execute:
 
  robinhood --run=lhsm_archive --target=all
 
-If you when to restrict your testing to a subset of files, you can specify one of the following arguments for <tt>--target</tt> option:
+If you want to restrict your testing to a subset of files, you can specify one of the following arguments for <tt>--target</tt> option:
 * <tt>all</tt> : run on all filesystem entries (matching the policy scope).
 * <tt>user:''username''</tt> : run on entries of the given user.
 * <tt>group:''groupname''</tt>  : run on entries of the given group.
