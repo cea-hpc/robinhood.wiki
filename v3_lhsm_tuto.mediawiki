@@ -259,6 +259,7 @@ Archive policy rules are defined in a '''lhsm_archive_rules''' block:
 
 This example is more featured. It makes the assumption that the used fileclasses have been previously defined in the configuration file.
 
+ 
  lhsm_archive_rules {
      # don't archive empty files
      ignore { size == 0 }
