@@ -377,14 +377,16 @@ With this trigger definition: if an OST gets full (usage > 95%), robinhood will 
 
 === Running lhsm_release policy ===
 
-'''As a daemon'''
-As for 'lhsm_archive' policy, you can run 'lhsm_release' policy in a robinhood daemon. This is the case if you run one of the folowing command:
+'''In a daemon'''
+
+As for 'lhsm_archive' policy, you can run 'lhsm_release' policy in a robinhood daemon. This is the case when you run one of the folowing command:
 * <tt>service robinhood start</tt>: runs robinhood daemon with the options specified in <tt>/etc/sysconfig/robinhood</tt> (no option by default, like for the next item).
 * <tt>robinhood -d</tt>: runs robinhood daemon to continuously read changelogs, and regularly check  triggers of all policies.
 * <tt>robinhood --run=all -d</tt>: runs a daemon that regularly check triggers for all policies.
 * <tt>robinhood --run=lhsm_release -d</tt>: runs a daemon that regularly check triggers for 'lhsm_release' policy only.
 
 '''In command line (one shot run)'''
+
 
 
 == 'lhsm_remove' policy ==
