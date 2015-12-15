@@ -246,6 +246,7 @@ Robinhood makes it possible to define different rules for several file classes.<
 In this first example, we only define a single policy rule for all files. This is done by specifying a 'default' rule.<br>
 Archive policy rules are defined in a '''lhsm_archive_rules''' block:
 
+ 
  lhsm_archive_rules {
     rule default {
         condition {last_mod > 1h}
@@ -312,6 +313,7 @@ The most common configuration is to run robinhood as a daemon that automatically
 
 This defines a simple trigger for 'lhsm_archive' policy, to run it every 15 min:
 
+ 
  lhsm_archive_trigger {
      trigger_on = scheduled;
      check_interval = 15min;
