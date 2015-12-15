@@ -194,8 +194,14 @@ But also:
 * <tt>--entry-info</tt> Report all information about a given entry.
 * Run <tt>rbh-report --help</tt> to get the full list of available reports.
 
-'''rbh-find''' examples:
+'''rbh-find''' example:
+
+ # rbh-find /mnt/lustre/dir -u root -size +32M -mtime +1h -ost 2 -status lhsm:new -ls
+
 '''rbh-du''' examples:
+
+ # rbh-du -H -u foo /mnt/lustre/dir.3
+ 45.0G /mnt/lustre/dir.3
 
 = Configuring policies for Lustre/HSM =
 
