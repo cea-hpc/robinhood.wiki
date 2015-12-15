@@ -264,8 +264,9 @@ This example is more featured. It makes the assumption that the used fileclasses
      # don't archive empty files
      ignore { size == 0 }
  
-     # don't archive files matching fileclass 'tmp_files'
+     # don't archive files matching fileclasses 'tmp_files' or 'trash'
      ignore_fileclass = tmp_files;
+     ignore_fileclass = trash;
  
      # quickly archive some kind of data.
      rule fast_archive {
