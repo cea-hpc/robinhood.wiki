@@ -205,6 +205,35 @@ But also:
 
 = Configuring policies for Lustre/HSM =
 
+== Overview ==
+=== Lustre/HSM actions ===
+
+Lustre/HSM manages the following actions to implement hierarchical storage:
+* '''archive''': copy of a file from Lustre to a storage backend.
+* '''release''': release file data from Lustre (must be ''archived'' and non-''dirty'').
+* '''restore''': copy-back a file from the backend to Lustre (must be ''released'').
+* '''remove''': remove a copy from the backend (allow cleaning a file from the backend after it has been removed from Lustre).
+
+== Robinhood lhsm states ==
+
+The following diagram represents the states managed by robinhood for Lustre/HSM entries,
+and the transitions between states:
+
+ NEW (no flag)  ---- archive ----->    SYNCHRO    ----- release --->    RELEASED
+                                        |   ^     <----- restore ----
+                                        |   |
+                                     write archive
+                                        |   |
+                                        v   |
+                                      MODIFIED
+
+=== Robinhood policies for Lustre/HSM ===
+
+Policy template <tt>/etc/robinhood.d/includes/lhsm.inc</tt> (installed with robinhood) defined the following policies for scheduling Lustre/HSM actions:
+* lhsm_archive: schedules ''archive'' actions on filesystem entries (new or modified).
+* lhsm_release: schedules ''release'' actions on filesystem entries (synchro).
+* lhsm_remove: schedules ''remove'' actions for deleted filesystem entries.
+
 == 'lhsm_archive' policy ==
 == 'lhsm_release' policy ==
 == 'lhsm_remove' policy ==
