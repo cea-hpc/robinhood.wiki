@@ -1,5 +1,13 @@
 = Online documentation =
 
+== Robinhood v3.0 documentation ==
+
+* [[robinhood_v3_admin_doc|Robinhood v3 admin guide]]
+* [[v3_lhsm_tuto|Tutorial: Lustre/HSM and Robinhood v3]]
+* [[pipeline_tuning|Tuning robinhood processing pipeline (EntryProcessor)]]
+
+== Robinhood v2.5 documentation ==
+
 *[[tmpfs_tutorial|robinhood-tmpfs tutorial]]: quick start guide for tmpfs mode
 *[[tmpfs_admin_guide|robinhood-tmpfs admin guide]]: full admin guide for tmpfs mode
 
