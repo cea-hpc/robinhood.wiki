@@ -322,10 +322,46 @@ This defines a simple trigger for 'lhsm_archive' policy, to run it every 15 min:
 There are several types of triggers. See [[robinhood_v3_admin_doc#triggers|Admin guide: Triggers]] for more details about policy triggers.
 
 If started with one of the following manners, Robinhood daemon will automatically run the policy at scheduled interval:
-* <tt>service robinhood start</tt>: runs robinhood daemon with options specified in <tt>/etc/sysconfig/robinhood</tt> (no option by default, like in the next item).
+* <tt>service robinhood start</tt>: runs robinhood daemon with the options specified in <tt>/etc/sysconfig/robinhood</tt> (no option by default, like for the next item).
 * <tt>robinhood -d</tt>: runs robinhood daemon to continuously read changelogs, and regularly check  triggers of all policies.
 * <tt>robinhood --run=all -d</tt>: runs a daemon that regularly check triggers for all policies.
 * <tt>robinhood --run=lhsm_archive -d</tt>: runs a daemon that regularly check triggers for 'lhsm_archive' policy only.
 
 == 'lhsm_release' policy ==
+
+This policy allows scheduling ''release'' actions for Lustre/HSM.
+
+Robinhood only release entries whose state is 'synchro'. In other words, it only release data which has been archived to the storage backend and not modified since it was archived.
+
+=== lhsm_release example ===
+
+Defining 'lhsm_release' policy is done the same way as 'lhsm_archive' policies, by defining rules with target fileclasses, conditions... The only difference is the name of the block: '''lhsm_release_rules'''.
+
+Example:
+
+ lhsm_release_rules {
+     # never release very small files
+     ignore { size < 16K }
+ 
+     # don't release this data which is in the fowolling fileclasses
+     ignore_fileclass = always_online;
+     ignore_fileclass = boot_images;
+ 
+     # don't release small files to quickly to reduce tape library mount operations
+     rule keep_longer {
+         target_fileclass = small_files;
+         condition { last_access > 90d }
+     }
+ 
+     # default rule to release other data
+     rule default {
+         condition { last_access > 6h }
+     }
+ }
+
+ === lhsm_release triggers ===
+
+
+
+
 == 'lhsm_remove' policy ==
