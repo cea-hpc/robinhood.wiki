@@ -214,9 +214,16 @@ Lustre/HSM manages the following actions to implement hierarchical storage:
 * '''restore''': copy-back a file from the backend to Lustre (must be ''released'').
 * '''remove''': remove a copy from the backend (allow cleaning a file from the backend after it has been removed from Lustre).
 
+=== Robinhood policies for Lustre/HSM ===
+
+Policy template <tt>/etc/robinhood.d/includes/lhsm.inc</tt> (installed with robinhood) defines the following policies for scheduling Lustre/HSM actions:
+* lhsm_archive: schedules ''archive'' actions on filesystem entries.
+* lhsm_release: schedules ''release'' actions on filesystem entries.
+* lhsm_remove: schedules ''remove'' actions for deleted filesystem entries.
+
 == Robinhood lhsm states ==
 
-The following diagram represents the states managed by robinhood for Lustre/HSM entries,
+The following diagram shows the states managed by robinhood for Lustre/HSM entries,
 and the transitions between states:
 
  NEW (no flag)  ---- archive ----->    SYNCHRO    ----- release --->    RELEASED
@@ -227,13 +234,60 @@ and the transitions between states:
                                         v   |
                                       MODIFIED
 
-=== Robinhood policies for Lustre/HSM ===
-
-Policy template <tt>/etc/robinhood.d/includes/lhsm.inc</tt> (installed with robinhood) defined the following policies for scheduling Lustre/HSM actions:
-* lhsm_archive: schedules ''archive'' actions on filesystem entries (new or modified).
-* lhsm_release: schedules ''release'' actions on filesystem entries (synchro).
-* lhsm_remove: schedules ''remove'' actions for deleted filesystem entries.
 
 == 'lhsm_archive' policy ==
+
+This policy allows scheduling ''archive'' actions for Lustre/HSM.
+
+Robinhood archives data incrementally. In other words, it only copies new or modified files but do not copy unchanged files multiple times.
+
+=== Simple lhsm_archive policy ===
+Robinhood makes it possible to define different rules for several file classes.<br>
+In this first example, we only define a single policy rule for all files. This is done by specifying a 'default' rule.<br>
+Archive policy rules are defined in a '''lhsm_archive_rules''' block:
+
+ lhsm_archive_rules {
+    rule default {
+        condition {last_mod > 1h}
+    }
+ }
+
+* 'default' policy is a special policy that applies to files that don't match other rules.<br>
+* In a policy, you must specify a condition for allowing entries to be archived. In this example, we don't want to copy recently modified entries (modified within the last hour).
+
+=== Manual policy run ===
+
+To run the policy manually on all eligible files (new or modified), execute:
+
+ robinhood --run=lhsm_archive --target=all
+
+If you when to restrict your testing to a subset of files, you can specify one of the following arguments for <tt>--target</tt> option:
+* <tt>all</tt> : run on all filesystem entries (matching the policy scope).
+* <tt>user:''username''</tt> : run on entries of the given user.
+* <tt>group:''groupname''</tt>  : run on entries of the given group.
+* <tt>file:''path''</tt>  : run on the given entry.
+* <tt>class:''fileclass''</tt> : run on entries in the given fileclass.
+* <tt>ost:''ost_idx''</tt> : run on entries stored on the given OST index.
+* <tt>pool:''poolname''</tt> : run on entries in the given OST pool.
+
+=== Automatic policy run ===
+
+The most common configuration is to run robinhood as a daemon that automatically runs policies. In this case, policy runs are started by ''triggers''.
+
+This defines a simple trigger for 'lhsm_archive' policy, to run it every 15 min:
+
+ lhsm_archive_trigger {
+     trigger_on = scheduled;
+     check_interval = 15min;
+ }
+
+There are several types of triggers. See [[robinhood_v3_admin_doc#triggers|Admin guide: Triggers]] for more details about policy triggers.
+
+If started with one of the following manners, Robinhood daemon will automatically run the policy at scheduled interval:
+* <tt>service robinhood start</tt>: runs robinhood daemon with options specified in <tt>/etc/sysconfig/robinhood</tt> (no option by default, like in the next item).
+* <tt>robinhood -d</tt>: runs robinhood daemon to continuously read changelogs, and regularly check  triggers of all policies.
+* <tt>robinhood --run=all -d</tt>: runs a daemon that regularly check triggers for all policies.
+* <tt>robinhood --run=lhsm_archive -d</tt>: runs a daemon that regularly check triggers for 'lhsm_archive' policy only.
+
 == 'lhsm_release' policy ==
 == 'lhsm_remove' policy ==
