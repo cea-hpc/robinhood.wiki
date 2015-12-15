@@ -375,4 +375,16 @@ The most common configuration for a HSM system is to release data when space is 
 
 With this trigger definition: if an OST gets full (usage > 95%), robinhood will release eligible files from this OST by applying lhsm_release policy rules until the usage of this OST is back to 93%.
 
+=== Running lhsm_release policy ===
+
+'''As a daemon'''
+As for 'lhsm_archive' policy, you can run 'lhsm_release' policy in a robinhood daemon. This is the case if you run one of the folowing command:
+* <tt>service robinhood start</tt>: runs robinhood daemon with the options specified in <tt>/etc/sysconfig/robinhood</tt> (no option by default, like for the next item).
+* <tt>robinhood -d</tt>: runs robinhood daemon to continuously read changelogs, and regularly check  triggers of all policies.
+* <tt>robinhood --run=all -d</tt>: runs a daemon that regularly check triggers for all policies.
+* <tt>robinhood --run=lhsm_release -d</tt>: runs a daemon that regularly check triggers for 'lhsm_release' policy only.
+
+'''In command line (one shot run)'''
+
+
 == 'lhsm_remove' policy ==
