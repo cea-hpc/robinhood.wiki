@@ -8,18 +8,15 @@ Originally developped for HPC, it has been designed to perform all its tasks in 
 Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Licence_CeCILL-C_V1-en.html) license, which is a French transposition of the [GNU LGPL](http://www.gnu.org/licenses/lgpl.html) and is fully LGPL-compatible. 
 
 ### Main features
-* User/group usage accounting, including file size profiling
-* Extra-fast 'du' and 'find' clones
-* Customizable alerts on filesystem entries
-* Aware of Lustre OSTs and pools
-* Migration and purge Policy Engine
-* Directories cleanup policy
-* Disk space fair-share
-* Deferred removal (soft-rm) policy
-* Filesystem disaster recovery
+* Policy Engine: schedule actions on filesystem entries according to admin-defined criteria, based on entry attributes.
+* User/group usage accounting, including file size profiling.
+* Extra-fast 'du' and 'find' clones.
+* Customizable alerts on filesystem entries.
+* Aware of Lustre OSTs and pools.
+* Filesystem disaster recovery tools.
 
 ### Event
-Thanks to all Robinhood User Group participants!
+Thanks to all Robinhood User Group 2015 participants!
 
 Slide decks are available on the event page, in [[RUG 2015 agenda|RUG2015#agenda]]
 
