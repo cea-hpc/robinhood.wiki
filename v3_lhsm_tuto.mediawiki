@@ -389,7 +389,7 @@ As for 'lhsm_archive' policy, you can run 'lhsm_release' policy in a robinhood d
 
 For one-shot runs, it is highly recommended to specify a limit in applying 'lhsm_release' policy (by specifying '--target-usage', '--max-count' or '--max-volume' arguments), else you would release all archived files of your Lustre filesystem!
 
- # this releases entries until the filesystem usage reaches the given level of 90%
+ # this releases entries until the overall filesystem space usage decreases to 90%
  robinhood --run=lhsm_release(target-usage=90%)
 
  # this releases entries from OST 22 until its usage is back to 85%
