@@ -221,7 +221,7 @@ Policy template <tt>/etc/robinhood.d/includes/lhsm.inc</tt> (installed with robi
 * lhsm_release: schedules ''release'' actions on filesystem entries.
 * lhsm_remove: schedules ''remove'' actions for deleted filesystem entries.
 
-== Robinhood lhsm states ==
+=== Robinhood lhsm states ===
 
 The following diagram shows the states managed by robinhood for Lustre/HSM entries,
 and the transitions between states:
@@ -402,7 +402,7 @@ For more details about possible policy run options, see:
 [[robinhood_v3_admin_doc#command-lines-to-run-policies|Admin guide: Command lines to run policies]]
 
 == 'lhsm_remove' policy ==
-The purpose of this policy is to clean entries in the archive backend after they have been removed from Lustre. It makes it possible to control the delay before cleaning the archive of an entry, thus allowing to 'undelete' it if it was removed by error. This undelete can be done using <tt>rbh-undelete</tt> command.<br>
+The purpose of this policy is to clean entries in the archive backend after they have been removed from Lustre. It makes it possible to control the delay before cleaning the archive of an entry, thus allowing to 'undelete' it if it was removed by error. This undelete can be done using <tt>rbh-undelete</tt> command (see [[robinhood_v3_admin_doc#rbh-undelete| Admin guide: rbh-undelete]]).<br>
 This policy is particular because it applies to entries that no longer exists.<br>
 However, specifying this policy is very similar to other policies using policy rules, triggers... So you can specify different removal delays for different fileclasses.
 
