@@ -436,3 +436,4 @@ This kind of policy is commonly triggered at scheduled interval (e.g. every hour
      check_interval = 1h;
  }
 
+This policy can be run like any other (as a daemon, or command line): refer to [[v3_lhsm_tuto#running-lhsm_release-policy|examples for 'lhsm_release' policy]].
