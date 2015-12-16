@@ -386,7 +386,16 @@ As for 'lhsm_archive' policy, you can run 'lhsm_release' policy in a robinhood d
 * <tt>robinhood --run=lhsm_release -d</tt>: runs a daemon that regularly check triggers for 'lhsm_release' policy only.
 
 '''In command line (one shot run)'''
+For one-shot run, it is highly recommended to specify a limit in applying 'lhsm_release' policy (by specifying '--target-usage', '--max-count' or '--max-volume' arguments), else you would release all archived files of your Lustre filesystem!
 
+ # this releases entries until the filesystem usage reaches the given level of 90%
+ robinhood --run=lhsm_release(target-usage=90%)
+
+ # this releases entries from OST 22 until its usage is back to 85%
+ robinhood --run=lhsm_release(target=ost:22,target-usage=85%)
+
+ # release up to 1000 entries in filesystem
+ robinhood --run=lhsm_release(max-count=1000)
 
 
 == 'lhsm_remove' policy ==
