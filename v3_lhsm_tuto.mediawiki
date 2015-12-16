@@ -406,6 +406,8 @@ The purpose of this policy is to clean entries in the archive backend after they
 This policy is particular because it applies to entries that no longer exists.<br>
 However, specifying this policy is very similar to other policies using policy rules, triggers... So you can specify different removal delays for different fileclasses.
 
+A common criteria for policy rules condition is a special attribute '''rm_time''' which is the time elapsed since the entry was deleted in the filesystem.
+
 === lhsm_remove example ===
 
  
@@ -413,16 +415,24 @@ However, specifying this policy is very similar to other policies using policy r
     # Never remove archived version of entries matching 'important' fileclass,
     # even if they are removed from Lustre.
     ignore_fileclass = important;
-
+ 
     # keep documents and code files archives 6 months after their removal
     rule keep_1month {
         target_fileclass = documents;
         target_fileclass = code;
         condition { rm_time > 180d }
     }
-
+ 
     # keep other entries during 1 months
     rule default {
         condition { rm_time > 30d }
     }
  }
+
+This kind of policy is commonly triggered at scheduled interval (e.g. every hour):
+ 
+ lhsm_remove_trigger {
+     trigger_on = scheduled;
+     check_interval = 1h;
+ }
+
