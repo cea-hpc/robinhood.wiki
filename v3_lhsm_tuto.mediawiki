@@ -398,5 +398,7 @@ For one-shot runs, it is highly recommended to specify a limit in applying 'lhsm
  # release up to 1000 entries of fileclass 'foo'
  robinhood --run=lhsm_release(target=class:foo,max-count=1000)
 
+For more details about possible policy run options, see:
+[[robinhood_v3_admin_doc#command-lines-to-run-policies|Admin guide: Command lines to run policies]]
 
 == 'lhsm_remove' policy ==
