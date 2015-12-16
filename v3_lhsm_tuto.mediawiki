@@ -395,8 +395,8 @@ For one-shot runs, it is highly recommended to specify a limit in applying 'lhsm
  # this releases entries from OST 22 until its usage is back to 85%
  robinhood --run=lhsm_release(target=ost:22,target-usage=85%)
 
- # release up to 1000 entries in filesystem
- robinhood --run=lhsm_release(max-count=1000)
+ # release up to 1000 entries of fileclass 'foo'
+ robinhood --run=lhsm_release(target=class:foo,max-count=1000)
 
 
 == 'lhsm_remove' policy ==
