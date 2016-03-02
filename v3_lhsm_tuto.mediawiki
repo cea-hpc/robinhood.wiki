@@ -89,7 +89,7 @@ Examples:
  }
  fileclass noarchive {
     definition { name == "*.log" or name == "*.o"
-              or name == ".*.swp or  name == "#*#" }
+              or name == ".*.swp" or  name == "#*#" }
  }
  fileclass archive1 {
     definition { tree == "/fs/dir1" }
