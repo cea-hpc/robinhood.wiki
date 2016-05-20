@@ -8,11 +8,11 @@ Subscribing to any of them can be done from here: http://sourceforge.net/p/robin
 
 # Source code
 The source is available on https://github.com/cea-hpc/robinhood.git
-There are currently (Nov. 2015) two active branches:
-* master: which corresponds to the current stable release branch (2.5.x)
-* b_3.0: which is the development branch for the next major release (v3.0) that is to be released in a few months
 
-It is not expected that master (i.e. 2.5.x branch) receives any major change now, only bug fixes. Significant developments should happen on b_3.0.
+* The most active branch is currently 'master'. It corresponds to the next version of robinhood (v3.0).
+* Previous version (v2.5.5.x) is available in branch 'b_2.5'.
+
+It is not expected that branch b_2.5 receives any major change now, only bug fixes. Significant developments should go to master.
 
 # Coding conventions
 * Code must use 4-spaces indent
