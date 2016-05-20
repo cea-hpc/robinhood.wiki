@@ -12,8 +12,6 @@ The source is available on https://github.com/cea-hpc/robinhood.git
 * The most active branch is currently 'master'. It corresponds to the next version of robinhood (v3.0).
 * Previous version (v2.5.5.x) is available in branch 'b_2.5'.
 
-It is not expected that branch b_2.5 receives any major change now, only bug fixes. Significant developments should go to master.
-
 # Coding conventions
 * Code must use 4-spaces indent
 * No space after '(' or before ')'
@@ -29,11 +27,11 @@ Before you submit a patch, make sure you don't break the build for both Lustre a
     ./configure && make rpm
     ./configure --disable-lustre && make rpm
 
-Then run the test suite (procedure for testing robinhood 2.5.x with Lustre):
+Then run the test suite (procedure for testing robinhood 3.0 with Lustre):
 
     # build a robinhood test tree (in a filesystem accessible to root)
-    cd /tmp/robinhood-2.5.5
-    ./configure --with-purpose=LUSTRE_HSM
+    cd /tmp/robinhood-3.0
+    ./configure
     make -j8
 
     # create a test Lustre filesystem as "/mnt/lustre" using llmount.sh
@@ -43,8 +41,8 @@ Then run the test suite (procedure for testing robinhood 2.5.x with Lustre):
     export PURPOSE=LUSTRE_HSM
 
     # prepare filesystem resources for tests (create a changelog reader, start a posix copytool, ...)
-    cd /tmp/robinhood-2.5.5/tests/lustre_fs
-    ./1-test_setup.sh
+    cd /tmp/robinhood-3.0/tests/test_suite
+    ./1-test_setup_lustre.sh
 
     # run all tests (~30min)
     ./2-run-tests.sh
@@ -63,6 +61,6 @@ Then push to the desired branch.
 
 or
 
-    git push gerrithub HEAD:refs/for/b_3.0
+    git push gerrithub HEAD:refs/for/b_2.5
 
 Once pushed, add reviewers: Thomas Leibovici and Henri Doreau. Your patch will then be considered for inclusion.
