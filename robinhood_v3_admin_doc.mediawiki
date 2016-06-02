@@ -28,12 +28,12 @@ Robinhood requires:
 The following software is required on robinhood machine:
 * MySQL or MariaDB client >= 5.1.6
 * glib2 >= 2.16
-* libuuid
 * mailx (for sending mail alerts)
 * Robinhood supports all POSIX filesystems, and provides exclusive features for all Lustre versions since 1.8.
 
 * Specific requirements for Lustre/HSM feature (robinhood "lhsm" status manager):
 ** Lustre >= 2.5 (both client and servers)
+** libuuid
 
 * Specific requirements for backup feature (robinhood "backup" status manager):
 ** Lustre >= 2.0 (both client and servers)
