@@ -16,7 +16,7 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 * Filesystem disaster recovery tools.
 
 ### Event
-The second **[[Robinhood User Group|RUG2016]]** will take place on **September 19th, 2016**, Paris, France.
+This year's **[[Robinhood User Group|RUG2016]]** will take place on **September 19th, 2016**, Paris, France.
  
 [Registration](https://rug2016.wufoo.com/forms/robinhood-user-group-registration-form/) is now open!
  
