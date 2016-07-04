@@ -15,10 +15,12 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 * Aware of Lustre OSTs and pools.
 * Filesystem disaster recovery tools.
 
-### Event
-Thanks to all Robinhood User Group 2015 participants!
-
-Slide decks are available on the event page, in [[RUG 2015 agenda|RUG2015#agenda]]
+ ### Event
+The second **[[Robinhood User Group|RUG2016]]** will take place on **September 19th, 2016**, Paris, France.
+ 
+[Registration](https://rug2016.wufoo.com/forms/robinhood-user-group-registration-form/) is now open!
+ 
+ [[More details|RUG2016]]
 
 ### Resources
 * Download the newest version: [robinhood 3.0-alpha1](http://sourceforge.net/projects/robinhood/files/robinhood/3.0-alpha1) (2015/12/16)
