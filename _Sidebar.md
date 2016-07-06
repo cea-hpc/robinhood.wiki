@@ -3,7 +3,7 @@
 
 * **Event: [[Robinhood User Group 2016|RUG2016]]** September 19th, 2016, Paris, France
 
-* **[Quick tour](http://robinhood.sourceforge.net/files/LUG13-robinhood.pdf)**
+* **[Quick tour](http://lustre.ornl.gov/ecosystem-2015/documents/LustreEco2015-Leibovici.pdf)**
 
 * **[[Online documentation|Documentation]]**
 
