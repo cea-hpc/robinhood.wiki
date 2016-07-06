@@ -26,7 +26,7 @@ This year's **[[Robinhood User Group|RUG2016]]** will take place on **September 
 * Download the newest version: [robinhood 3.0-alpha1](http://sourceforge.net/projects/robinhood/files/robinhood/3.0-alpha1) (2015/12/16)
 * Download the latest stable version: [robinhood 2.5.5](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.5) (2015/06/09)
 * [[Online documentation|Documentation]]
-* [Quick tour (pdf slides)](http://robinhood.sourceforge.net/files/LUG13-robinhood.pdf)
+* [Quick tour (pdf slides)](http://lustre.ornl.gov/ecosystem-2015/documents/LustreEco2015-Leibovici.pdf)
 * [[Contributing]]
 * [Browse code](http://github.com/cea-hpc/robinhood)
 * Checkout git repository: `git clone https://github.com/cea-hpc/robinhood.git`
