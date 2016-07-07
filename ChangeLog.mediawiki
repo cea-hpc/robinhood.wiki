@@ -25,7 +25,7 @@ Release date (rc1): July 7th, 2016<br>
 ** Flexible reporting with "rbh-find --printf"
 * RedHat 7 integration:
 ** systemctl support.
-*** Per filesystem service: robinhood@<fsname>
+*** Per filesystem service: robinhood@<nowiki><fsname></nowiki>
 * New features for Lustre/HSM:
 ** Undelete: recover accidentally deleted files.
 ** Implement Lustre/HSM with any backend, using the generic command copytool shipped with robinhood: 'lhsmtool_cmd'.
