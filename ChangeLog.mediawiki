@@ -1,8 +1,10 @@
 == Version history ==
 
-=== robinhood 3.0 (rc1) ===
+=== robinhood 3.0 ===
 
-Release date: July 7th, 2016
+Release date (alpha1): December 16th, 2015<br>
+Release date (alpha2): March 25th, 2016<br>
+Release date (rc1): July 7th, 2016<br>
 
 * Policies at will:
 ** Define new custom policies at will, just by writting just a few lines of configuration.
