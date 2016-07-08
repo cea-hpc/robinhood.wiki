@@ -122,7 +122,7 @@ Observations:
 
 So it appears the current limitation is database operation rate.
 
-Running <tt>sar -d</tt> on the database device also indicates a significant load on it (12K IOPS). However, it indicates the current load in only 25% of disk capacity. So there may be room for improving disk throughput...
+Running <tt>sar -d</tt> on the database device also indicates a significant load on it ("tps" column indicates 12k IOPS). However, it indicates the current load in only 25% of actual disk rate (%util). So there may be room for improving disk throughput.
 
  02:35:53 PM       DEV       tps  rd_sec/s  wr_sec/s  avgrq-sz  avgqu-sz     await     svctm     %util
  02:35:53 PM  dev253-1  12405.17      0.00 525926.25     42.40      1.30      0.10      0.02     24.69
