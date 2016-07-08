@@ -41,7 +41,7 @@ Some tuning can be done in ''EntryProcessor'' config block.
 
 Main tuning is the <tt>nb_threads</tt> parameter: it specifies how many worker threads process pipeline operations.
 
-If you notice that some pipeline stages are starving, you can also have a fine tuning of threads working at each pipeline stage by setting 'stage_''stagename''_threads_max' parameters (see example in the cases studies below).
+If you notice that some pipeline stages are starving, you can also have a fine tuning of threads working at each pipeline stage by setting 'stage_''stagename''_threads_max' parameters (see example in the case studies below).
 
 == Case studies ==
 
