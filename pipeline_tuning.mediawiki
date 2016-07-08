@@ -97,7 +97,7 @@ At this point, we have made the processing flow more fluid. Now the limiting poi
 
 === Case study #2 ===
 
-A previously, robinhood is scanning a filesystem. It is initially configured with 8 pipeline threads.
+As previously, robinhood is scanning a filesystem. It is initially configured with 8 pipeline threads.
 
 Let's see how it behaves:
 
