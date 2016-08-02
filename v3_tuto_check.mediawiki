@@ -37,6 +37,7 @@ Examples:
 == Policy rules ==
 
 * Then specify checksum rules. In the following example, we run the initial checksum computation after 1day, and recheck entries weekly:
+ 
  checksum_rules {
     # simple filters to optimize policy run
     ignore { last_check < 1d }
@@ -53,65 +54,38 @@ Examples:
  }
 
 == Policy triggers ==
-If you plan to automatically trigger the cleanup policy (regularly, or when the filesystem is full) you need to define policy triggers.
-
-You can trigger the cleanup policy in the following cases:
-* When the filesystem is over a high threshold (in terms of space used or total number of entries). This is done by a '''global_usage''' trigger. The cleanup policy stops when the specified low threshold is reached.
-Example:
- cleanup_trigger {
-     trigger_on = global_usage;
-     high_threshold_pct = 80%;
-     low_threshold_pct = 75%;
-     check_interval = 15min;
- }
-
-* In the case of Lustre, when a given OST usage is over a threshold. In this case, the cleanup policy will only apply to the entries on this OST. This is achieved by defining a '''ost_usage''' threshold. The cleanup policy stops when the specified low threshold is reached for the OST.
-Example:
- cleanup_trigger {
-     trigger_on = ost_usage;
-     high_threshold_pct = 80%;
-     low_threshold_pct = 75%;
-     check_interval = 15min;
- }
-
-* When a user or group exceeds a given usage threshold (in volume or entries). This is done by '''user_usage''' and '''group_usage''' thresholds. In this case, the policy only applies to entries of the given user or group. The cleanup policy stops when the specified low threshold is reached for the user or group. This trigger can be optionally restricted to a given set of groups (see example below).
- cleanup_trigger {
-     trigger_on = group_usage(foo*,project01*);
-     high_threshold_vol = 105TB;
-     low_threshold_vol = 100TB;
-     check_interval = 1d;
+If you want robinhood daemon to regularly run the checksum policy, define a trigger:
+ 
+ checksum_trigger {
+     trigger_on = scheduled;
+     check_interval = 6h;
  }
 
 = Running the policy =
 == From command line ==
 
-* Run a daemon that regularly check the triggers and apply the policies when necessary:
-<tt>robinhood --run=cleanup -d</tt>
+* Run a daemon that regularly apply the checksum policy (according to trigger interval):
+<tt>robinhood --run=checksum -d</tt>
 
-* Check cleanup triggers and eventually apply the policy. The program exits after checking all policy triggers.
-<tt>robinhood --run=cleanup --once</tt>
-
-* Match policy rules for all entries. The program exits when the policy run is complete.
-<tt>robinhood --run=cleanup --target=all</tt>
+* Check policy rules for all entries. The program exits when the policy run is complete.
+<tt>robinhood --run=checksum --target=all</tt>
 
 * Match policy rules for a subset of entries:
 ** Example 1: apply policy to user 'foo':
-<tt>robinhood --run=cleanup --target=user:foo</tt>
+<tt>robinhood --run=checksum --target=user:foo</tt>
 ** Example 2: apply policy to fileclass 'small':
-<tt>robinhood --run=cleanup --target=class:small</tt>
+<tt>robinhood --run=checksum --target=class:small</tt>
 
-* Limit the number of deleted entries:
-** Example 1: delete 100TB of data
-<tt>robinhood --run=cleanup --target=all --max-count=1000</tt>
-** Example 2: delete 1000 files in OST 23
-<tt>robinhood --run=cleanup --target=ost:23 --max-count=1000</tt>
-** Example 3: delete entries until the FS usage is 80%
-<tt>robinhood --run=cleanup --target=all --target-usage=80</tt>
+* Limit the number of checked entries:
+** Example 1: check 100TB of data
+<tt>robinhood --run=checksum --target=all --max-vol=100TB</tt>
+** Example 2: check 1000 files in OST 23
+<tt>robinhood --run=checksum --target=ost:23 --max-count=1000</tt>
 
 == Using robinhood service ==
-To make robinhood daemon run the ''cleanup'' policy when you start robinhood service:
+To make robinhood daemon run the ''checksum'' policy when you start robinhood service:
 * Edit <tt>/etc/sysconfig/robinhood</tt> (or <tt>/etc/sysconfig/robinhood.''fsname''</tt> on RHEL7)
-* Append <tt>--run=cleanup</tt> to <tt>RBH_OPT</tt> (if the --run option is already present, add it to the list of run arguments, e.g. <tt>--run=policy1,cleanup</tt>).
+* Append <tt>--run=checksum</tt> to <tt>RBH_OPT</tt> (if the --run option is already present, add it to the list of run arguments, e.g. <tt>--run=policy1,checksum</tt>).
 * Start (or restart) robinhood service:
 ** On RHEL6: <tt>service robinhood restart</tt>
 ** On RHEL7: <tt>systemctl restart robinhood[@''fsname'']</tt>
