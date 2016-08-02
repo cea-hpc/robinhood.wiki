@@ -1,4 +1,4 @@
-<h1>Quick start: Lustre/HSM with robinhood v3 (work in progress)</h1>
+<h1>Quick start: Lustre/HSM with robinhood v3</h1>
 
 = Installation =
 
