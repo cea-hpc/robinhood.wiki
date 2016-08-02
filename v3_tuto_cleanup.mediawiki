@@ -1,4 +1,4 @@
-<H1>Polcies: cleaning old entries</h1>
+<H1>Policy tutorial: cleaning old entries</h1>
 
 This tutorial explains how to setup a ''cleanup'' policy to purge old entries in a filesystem.<br>
 
