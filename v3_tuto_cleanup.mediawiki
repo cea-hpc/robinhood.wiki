@@ -13,7 +13,7 @@ Note: in robinhood v2.x this was previously implemented as the ''purge'' policy 
 
 == Define file classes ==
 
-* Specify your policy targets as fileclasses. Fileclass definitions must ba based on rather static criteria (like owner, path, group...), but should not be based on time criteria (age of last access, last modification, etc.). Time-based criteria will be specified in policy rules.
+* Specify your policy targets as fileclasses. Fileclass definitions must be based on rather static criteria (like owner, path, group...), but should not be based on time criteria (age of last access, last modification, etc.). Time-based criteria will be specified in policy rules.
 Examples:
  
  fileclass log_files {
