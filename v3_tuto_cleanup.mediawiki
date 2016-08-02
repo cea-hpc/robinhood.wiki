@@ -7,7 +7,7 @@ Note: in robinhood v2.x this was previously implemented as the ''purge'' policy 
 = Configuration =
 
 == Policy declaration ==
-* Include 'tmpfs.inc' in your config file defines a 'cleanup' policy:
+* Include 'tmpfs.inc' in your config file to define the 'cleanup' policy:
 
  %include "includes/tmpfs.inc"
 
