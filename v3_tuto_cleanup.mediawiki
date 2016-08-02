@@ -93,5 +93,19 @@ Example:
 * Check cleanup triggers and eventually apply the policy. The program exits after checking all policy triggers.
 <tt>robinhood --run=cleanup --once</tt>
 
-* Match policy rules for all entries (and apply the policy if the entry matches). The program exits when the policy run is complete.
+* Match policy rules for all entries. The program exits when the policy run is complete.
 <tt>robinhood --run=cleanup --target=all</tt>
+
+* Match policy rules for a subset of entries:
+** Example 1: apply policy to user 'foo':
+<tt>robinhood --run=cleanup --target=user:foo</tt>
+** Example 2: apply policy to fileclass 'small':
+<tt>robinhood --run=cleanup --target=class:small</tt>
+
+* Limit the number of deleted entries:
+** Example 1: delete 100TB of data
+<tt>robinhood --run=cleanup --target=all --max-count=1000</tt>
+** Example 2: delete 1000 files in OST 23
+<tt>robinhood --run=cleanup --target=ost:23 --max-count=1000</tt>
+** Example 3: delete entries until the FS usage is 80%
+<tt>robinhood --run=cleanup --target=all --target-usage=80</tt>
