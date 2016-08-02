@@ -111,3 +111,11 @@ Example:
 <tt>robinhood --run=cleanup --target=ost:23 --max-count=1000</tt>
 ** Example 3: delete entries until the FS usage is 80%
 <tt>robinhood --run=cleanup --target=all --target-usage=80</tt>
+
+== Using robinhood service ==
+To make robinhood daemon run the ''cleanup'' policy when you start robinhood service:
+* Edit <tt>/etc/sysconfig/robinhood</tt> (or <tt>/etc/sysconfig/robinhood.''fsname''</tt> on RHEL7)
+* Append <tt>--run=cleanup</tt> to <tt>RBH_OPT</tt> (if the --run option is already present, add it to the list of run arguments, e.g. <tt>--run=policy1,cleanup</tt>).
+* Start (or restart) robinhood service:
+** On RHEL6: <tt>service robinhood restart</tt>
+** On RHEL7: <tt>systemctl restart robinhood[@''fsname'']</tt>
