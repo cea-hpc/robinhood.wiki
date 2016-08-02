@@ -41,12 +41,12 @@ Examples:
     # simple filters to optimize policy run
     ignore { last_check < 1d }
     ignore { last_mod < 1d }
-
+ 
     rule initial_check {
         target_fileclass = never_checked;
         condition { last_mod > 1d }
     }
-
+ 
     rule default {
        condition { last_mod > 1d and last_check > 7d }
     }
