@@ -76,7 +76,7 @@ Example:
      check_interval = 15min;
  }
 
-* When a user or group exceeds a given usage threshold (in volume or entries). This is done by '''user_usage''' and '''group_usage''' thresholds. In this case, the policy only applies to entries of the given user or group. The cleanup policy stops when the specified low threshold is reached for the user or group.
+* When a user or group exceeds a given usage threshold (in volume or entries). This is done by '''user_usage''' and '''group_usage''' thresholds. In this case, the policy only applies to entries of the given user or group. The cleanup policy stops when the specified low threshold is reached for the user or group. This trigger can be optionally restricted to a given set of groups (see example below).
  cleanup_trigger {
      trigger_on = group_usage(foo*,project01*);
      high_threshold_vol = 105TB;
