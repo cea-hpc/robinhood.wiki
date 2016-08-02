@@ -91,3 +91,11 @@ To make robinhood daemon run the ''checksum'' policy when you start robinhood se
 ** On RHEL7: <tt>systemctl restart robinhood[@''fsname'']</tt>
 
 = Processing checksums on multiple hosts =
+The checksum command wrapper provided by robinhood is executed on the same host as the robinhood process.
+
+This can be limiting if you want to run checksum on huge volumes of data, or if you want to avoid overloading the robinhood host with too much I/Os.
+
+You can easily distribute this processing on multiple hosts by writting a wrapper to distribute the work on several hosts:
+* This wrapper can run 'ssh <checksum_cmd> ' on a random node in node set.
+* It can connect to a 'xinetd' service which is dedicated these checksums
+* ...
