@@ -22,7 +22,7 @@ Examples:
  }
 
 * Then specify cleanup rules:
-** To speed up policy run, you can define entries to be ignored using 'ignore' or 'ignore_fileclass' statements (note: only 'ignore' statements with simple expressions like "<crit> <comp> <value>" result in policy run optimlizations).
+** To speed up policy run, you can define entries to be ignored using 'ignore' or 'ignore_fileclass' statements (note: only 'ignore' statements with simple expressions like "''crit'' ''comp'' ''value''" result in policy run optimlizations, e.g. <tt>last_mod < 1d</tt>).
 ** In policy rule, specify target fileclasses and time-bases conditions.
 ** You can optionally define a 'default' policy rule to apply to entries that don't match any target fileclass.
 
