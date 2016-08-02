@@ -106,7 +106,7 @@ Example:
 
 * Limit the number of deleted entries:
 ** Example 1: delete 100TB of data
-<tt>robinhood --run=cleanup --target=all --max-count=1000</tt>
+<tt>robinhood --run=cleanup --target=all --max-vol=100TB</tt>
 ** Example 2: delete 1000 files in OST 23
 <tt>robinhood --run=cleanup --target=ost:23 --max-count=1000</tt>
 ** Example 3: delete entries until the FS usage is 80%
