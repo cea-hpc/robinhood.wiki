@@ -95,7 +95,9 @@ The checksum command wrapper provided by robinhood is executed on the same host 
 
 This can be limiting if you want to run checksum on huge volumes of data, or if you want to avoid overloading the robinhood host with too much I/Os.
 
-You can easily distribute this processing on multiple hosts by writting a wrapper to distribute the work on several hosts:
-* This wrapper can run 'ssh <checksum_cmd> ' on a random node in node set.
-* It can connect to a 'xinetd' service which is dedicated these checksums
-* ...
+You can easily distribute this processing on multiple hosts by writing a wrapper that will distribute the work on several hosts:
+* This wrapper can run 'ssh <node> <checksum_cmd> ' on a random node in a node set.
+* It can connect to a 'xinetd' service which is dedicated to process these checksums.
+* And there are probably many other ways to do so...
+
+The wrapper must keep the same conventions (output format and error code) as the original robinhood checksum script (/usr/sbin/rbh_cksum.sh).
