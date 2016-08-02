@@ -1,4 +1,4 @@
-<h1>Quick start: Configuring robinhood v3 on a Lustre filesystem</h1>
+<h1>Quick start: Robinhood v3 on a Lustre filesystem</h1>
 
 = Installation =
 
