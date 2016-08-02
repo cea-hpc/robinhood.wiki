@@ -6,9 +6,12 @@ Note: in robinhood v2.x this was previously implemented as the ''purge'' policy 
 
 = Configuration =
 
+== Policy declaration ==
 * First include 'tmpfs.inc' in your config file. This defines a 'cleanup' policy:
 
  %include "includes/tmpfs.inc"
+
+== Policy rules ==
 
 * Specify your policy targets as fileclasses. Fileclass definitions must ba based on rather static criteria (like owner, path, group...), but should not be based on time criteria (age of last access, last modification, etc.). Time-based criteria will be specified in policy rules.
 Examples:
@@ -49,4 +52,34 @@ Example:
     rule default {
         condition { last_access > 60d }
     }
+ }
+
+== Policy triggers ==
+If you plan to automatically trigger the cleanup policy (regularly, or when the filesystem is full) you need to define policy triggers.
+
+You can trigger the cleanup policy in the following cases:
+* When the filesystem is over a high threshold (in terms of space used or total number of entries). This is done by a '''global_usage''' trigger. The cleanup policy stops when the specified low threshold is reached.
+Example:
+ cleanup_trigger {
+     trigger_on = global_usage;
+     high_threshold_pct = 80%;
+     low_threshold_pct = 75%;
+     check_interval = 15min;
+ }
+
+* In the case of Lustre, when a given OST usage is over a threshold. In this case, the cleanup policy will only apply to the entries on this OST. This is achieved by defining a '''ost_usage''' threshold. The cleanup policy stops when the specified low threshold is reached for the OST.
+Example:
+ cleanup_trigger {
+     trigger_on = ost_usage;
+     high_threshold_pct = 80%;
+     low_threshold_pct = 75%;
+     check_interval = 15min;
+ }
+
+* When a user or group exceeds a given usage threshold (in volume or entries). This is done by '''user_usage''' and '''group_usage''' thresholds. In this case, the policy only applies to entries of the given user or group. The cleanup policy stops when the specified low threshold is reached for the user or group.
+ cleanup_trigger {
+     trigger_on = group_usage(foo*,project01*);
+     high_threshold_vol = 105TB;
+     low_threshold_vol = 100TB;
+     check_interval = 1d;
  }
