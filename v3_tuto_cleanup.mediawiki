@@ -11,7 +11,7 @@ Note: in robinhood v2.x this was previously implemented as the ''purge'' policy 
 
  %include "includes/tmpfs.inc"
 
-== Policy rules ==
+== Define file classes ==
 
 * Specify your policy targets as fileclasses. Fileclass definitions must ba based on rather static criteria (like owner, path, group...), but should not be based on time criteria (age of last access, last modification, etc.). Time-based criteria will be specified in policy rules.
 Examples:
@@ -23,6 +23,8 @@ Examples:
  fileclass trash {
      definition { tree == "/path/to/trash/" }
  }
+
+== Policy rules ==
 
 * Then specify cleanup rules:
 ** To speed up policy run, you can define entries to be ignored using '''ignore''' or '''ignore_fileclass''' statements (note: only 'ignore' statements with simple expressions like "''crit'' ''comp'' ''value''" result in policy run optimlizations, e.g. <tt>last_mod < 1d</tt>).
