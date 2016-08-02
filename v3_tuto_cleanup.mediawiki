@@ -11,7 +11,7 @@ Note: in robinhood v2.x this was previously implemented as the ''purge'' policy 
 
  %include "includes/tmpfs.inc"
 
-== Define file classes ==
+== File classes ==
 
 * Specify your policy targets as fileclasses. Fileclass definitions must be based on rather static criteria (like owner, path, group...). They should NOT be based on time criteria (age of last access, last modification, etc.): time-based criteria will be specified in policy rules.
 Examples:
