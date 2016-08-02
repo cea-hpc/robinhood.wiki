@@ -24,7 +24,7 @@ Examples:
                   and tree == "/path/to/important_data" }
  }
 
-* Define the following fileclass that will help you to define you policy rules:
+* Define the following fileclass that will help you to define you policy rules (this will make it possible to define a different rule for files that have never been checked):
 
  fileclass never_checked {
     # never checked => last_check == 0.
