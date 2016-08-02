@@ -96,7 +96,7 @@ On a POSIX filesystem, you need to regularly scan the filesystem to update robin
 
 === Managing multiple filesystems ===
 On RHEL7, if you want to manage several filesystems on the same robinhood host, use 'robinhood@' service instead.
-* Per-filesystem service is managed by <tt>systemctl [start|stop|status|restart|...] robinhood@''fsname''<tt>
+* Per-filesystem service is managed by <tt>systemctl [start|stop|status|restart|...] robinhood@''fsname''</tt>
 * Per-filesystem service configuration is in <tt>/etc/sysconfig/robinhood.''fsname''</tt>
 
 == Monitoring scan progress ==
