@@ -83,3 +83,15 @@ Example:
      low_threshold_vol = 100TB;
      check_interval = 1d;
  }
+
+= Running the policy =
+== From command line ==
+
+* Run a daemon that regularly check the triggers and apply the policies when necessary:
+<tt>robinhood --run=cleanup -d</tt>
+
+* Check cleanup triggers and eventually apply the policy. The program exits after checking all policy triggers.
+<tt>robinhood --run=cleanup --once</tt>
+
+* Match policy rules for all entries (and apply the policy if the entry matches). The program exits when the policy run is complete.
+<tt>robinhood --run=cleanup --target=all</tt>
