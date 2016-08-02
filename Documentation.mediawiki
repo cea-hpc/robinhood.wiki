@@ -5,6 +5,7 @@
 * [[v3_lustre_tuto|Tutorial: Basic configuration on a Lustre filesystem]]
 * [[v3_posix_tuto|Tutorial: Basic configuration on a Posix filesystem (except Lustre)]]
 * [[v3_tuto_cleanup|Policy tutorial: cleaning some filesystem entries]] (old ''tmpfs purge'')
+* [[v3_tuto_checksum|Policy tutorial: checking data integrity]]
 * [[pipeline_tuning|Tuning robinhood processing pipeline (EntryProcessor)]]
 
 = Robinhood v2.5 documentation =
