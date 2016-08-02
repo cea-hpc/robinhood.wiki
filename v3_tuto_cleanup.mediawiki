@@ -27,6 +27,7 @@ Examples:
 ** You can optionally define a '''default''' policy rule to apply to entries that don't match any target fileclass.
 
 Example:
+
  cleanup_rules {
     ignore { last_access < 1d }
     ignore_fileclass = empty_files;
