@@ -41,7 +41,7 @@ Install and start MariaDB on RHEL 7:
 === Installation ===
 
 * Download 'robinhood-lustre' and 'robinhood-adm' packages from [http://sourceforge.net/projects/robinhood/files/robinhood] and install them on the robinhood host.
-** Make sure to get the 'robinhood-lustre' package for the version of Lustre you run e.g. <tt>robinhood-3.0-1.'''lustre2.5'''.el6.x86_64.rpm</tt> for lustre 2.5.
+** Make sure to get the 'robinhood-lustre' package for the version of Lustre you run e.g. <tt>robinhood-lustre-3.0-1.'''lustre2.5'''.el6.x86_64.rpm</tt> for lustre 2.5.
 
 === Configuration ===
 
