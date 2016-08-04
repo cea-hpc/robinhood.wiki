@@ -12,8 +12,11 @@ First, setup Lustre/HSM components:
 * Install Lustre >= 2.5.
 * Enable Lustre MDT changelogs (remember the returned client id):
     lctl --device <fsname>-MDT0000 changelog_register
-* Make sure the changelog mask contains the following records: <tt>HSM CREAT UNLNK TRUNC SATTR CTIME MTIME CLOSE RENME RNMTO RMDIR HLINK LYOUT</tt>
-    lctl get_param mdd.<fsname>-MDT*.changelog_mask
+* Set the changelog mask to "ALL-ATIME" (logging atime strongly impacts MDS performance so it is not to be used on production):
+    > lctl set_param mdd.<fsname>-MDT*.changelog_mask=ALL-ATIME
+Then check it:
+    > lctl get_param mdd.<fsname>-MDT*.changelog_mask
+    MARK CREAT MKDIR HLINK SLINK MKNOD UNLNK RMDIR RENME RNMTO OPEN CLOSE LYOUT TRUNC SATTR XATTR HSM MTIME CTIME
 * Enable hsm coordinator (on MDS):
     echo enabled > /proc/fs/lustre/mdt/<fsname>-MDT0000/hsm_control
 * Setup and run copytool daemons for your specific HSM backend. They run on dedicated Lustre clients.
