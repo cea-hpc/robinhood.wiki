@@ -116,6 +116,12 @@ Displays checksum specific attributes, e.g.:
  checksum.last_success:	2016/08/04 17:02:13
  checksum.output: 	0:da39a3ee5e6b4b0d3255bfef95601890afd80709
 
+* <tt>rbh-du --status checksum:ok --details -H</tt>
+Filter 'du' by checksum status.
+ /ccc/scratch
+	 file count:1517984, size:147.3G, spc_used:149.1G
+
+
 = Processing checksums on multiple hosts =
 The checksum command wrapper provided by robinhood is executed on the same host as the robinhood process.
 
