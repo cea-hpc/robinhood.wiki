@@ -119,7 +119,7 @@ Displays checksum specific attributes, e.g.:
 * <tt>rbh-du --status checksum:ok --details -H</tt>
 Filter 'du' by checksum status.
  /ccc/scratch
-	 file count:1517984, size:147.3G, spc_used:149.1G
+         file count:1517984, size:147.3G, spc_used:149.1G
 
 
 = Processing checksums on multiple hosts =
