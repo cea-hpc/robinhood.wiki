@@ -47,11 +47,11 @@ Pre-generated RPMs are available on [http://sourceforge.net/projects/robinhood/f
 
 * <tt>robinhood-adm</tt> package provides administration helpers for database and filesystem management (<tt>rbh-config</tt> command). It is to be installed on robinhood host. It can also be helpful on Lustre MDS with Lustre 2.x.
 
-* <tt>robinhood-3.X-X.posix</tt> package provides Robinhood for POSIX filesystems (include binaries, <tt>/etc/init.d/robinhood</tt> service, man pages, configuration templates, policy-specific plugins...).
+* <tt>robinhood-posix</tt> package provides Robinhood for POSIX filesystems (include binaries, <tt>/etc/init.d/robinhood</tt> service, man pages, configuration templates, policy-specific plugins...).
 
-* <tt>robinhood-3.X-X.lustreX.X</tt> package provides Robinhood with specific features for Lustre filesystems (include binaries, <tt>/etc/init.d/robinhood</tt> service, man pages, configuration templates, policy-specific plugins...).
+* <tt>robinhood-lustre</tt> package provides Robinhood with specific features for Lustre filesystems (include binaries, <tt>/etc/init.d/robinhood</tt> service, man pages, configuration templates, policy-specific plugins...).
 
-Note that <tt>robinhood-*-posix</tt> and <tt>robinhood-*-lustre</tt> packages are not compatible. They can't be installed together on the same system, except in an alternative path (see [[robinhood_v3_admin_doc#build-and-installation-from-sources | Build and installation from sources]] below for details about building robinhood to run in non-standard paths).
+Note that <tt>robinhood-posix</tt> and <tt>robinhood-lustre</tt> packages are not compatible. They can't be installed together on the same system, except in an alternative path (see [[robinhood_v3_admin_doc#build-and-installation-from-sources | Build and installation from sources]] below for details about building robinhood to run in non-standard paths).
 
 === Build and installation from sources ===
 
