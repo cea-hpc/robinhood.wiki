@@ -90,6 +90,32 @@ To make robinhood daemon run the ''checksum'' policy when you start robinhood se
 ** On RHEL6: <tt>service robinhood restart</tt>
 ** On RHEL7: <tt>systemctl restart robinhood[@''fsname'']</tt>
 
+= Specific reporting =
+Besides standard report commands, robinhood provides the following reports about checksums:
+
+* <tt>rbh-report --status-info checksum</tt>
+Indicates the number of entries for each status:
+** empty for entries that have not been checksummed yet
+** ''ok'': checksumming succeeded and is correct
+** ''failed'': checksumming failed, or unexpected checksum value
+ 
+ checksum.status,     type,      count,     volume,   spc_used,   avg_size
+                ,     file,   33433138,    2.14 TB,    2.13 TB,   68.62 KB
+              ok,     file,    1517984,  147.25 GB,  149.09 GB,  101.72 KB
+          failed,     file,    1901298,  120.60 GB,  125.52 GB,   66.51 KB
+ ...
+ Total: 43347748 entries, volume: 2652255534468 bytes (2.41 TB), space used: 2655941301248 bytes (2.42 TB)
+
+* <tt>rbh-find -status checksum:failed</tt>
+List entries with the given checksum status (''failed'' in this example).
+
+* <tt>rbh-report -e <path/to/entry> | grep checksum</tt>
+Displays checksum specific attributes, e.g.:
+ checksum.status: 	ok
+ checksum.last_check: 	2016/08/04 17:02:13
+ checksum.last_success:	2016/08/04 17:02:13
+ checksum.output: 	0:da39a3ee5e6b4b0d3255bfef95601890afd80709
+
 = Processing checksums on multiple hosts =
 The checksum command wrapper provided by robinhood is executed on the same host as the robinhood process.
 
