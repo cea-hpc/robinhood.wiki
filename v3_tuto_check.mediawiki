@@ -109,7 +109,7 @@ Indicates the number of entries for each status:
 * <tt>rbh-find -status checksum:failed</tt>
 List entries with the given checksum status (''failed'' in this example).
 
-* <tt>rbh-report -e <path/to/entry> | grep checksum</tt>
+* <tt>rbh-report -e entry_path_or_fid <nowiki>|</nowiki> grep checksum</tt>
 Displays checksum specific attributes, e.g.:
  checksum.status: 	ok
  checksum.last_check: 	2016/08/04 17:02:13
