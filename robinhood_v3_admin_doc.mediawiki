@@ -898,7 +898,7 @@ This section describes the plugins shipped with robinhood v3.0.
 ** '''nosync''': optional parameter. Don't flush the copy to disk after each copy (higher performance, possible data loss if system crashes).
 * '''common.log''': just display a line in the robinhood log like:<br>"LogAction | fid=''entry_id'', path=''entry_path'', params={''action_params''}".
 
-== lhsm (status manager and actions) ==
+== lhsm (status manager, actions) ==
 
 '''lhsm''' plugin provides a ''status manager'' and specific actions for Lustre/HSM.<br>
 It is only available for Lustre filesystems >= 2.5.
@@ -969,16 +969,20 @@ This status manager can be used to implement simple policies.
 
 The following example shows how to define a simple policy using ''basic'' status manager:
 
- define_policy check_smthg {
+ define_policy do_smthg {
      status_manager = basic;
-     # check files that have never been checked before
+     # process files that have never been checked before
      scope { type == file and status == "" }
      default_lru_sort_attr = last_mod;
-     # default check command
-     default_action = cmd("/usr/bin/check_file.sh {path}");
+     # default action
+     default_action = cmd("/usr/bin/process_file.sh {path}");
  }
 
 
-== alerter (status manager and actions) ==
+== alerter (status manager, actions) ==
+
+ TODO
+
+== checker (status manager, actions) ==
 
  TODO
