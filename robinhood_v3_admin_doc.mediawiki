@@ -349,7 +349,7 @@ Analyzing robinhood pipeline statistics is a good start to determine what the cu
 
 === Improving database ingest rate ===
 
- TODO: add tunings here
+See database tunings [[#database-tunings|above]].
 
 = Fileclasses =
 
