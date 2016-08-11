@@ -307,7 +307,7 @@ You get something like this:
 If you filesystem don't have the changelog feature (non-Lustre filesystem, or Lustre 1.x) you will need to scan it regularly to update robinhood database.
 
 To set up regular scan:
-* Specify a '--scan' option in <tt>/etc/sysconfig/robinhood</tt>:
+* Specify a '--scan' option in <tt>/etc/sysconfig/robinhood</tt> (or if you manage multiple filesystems on RHEL7: <tt>/etc/sysconfig/robinhood.''fsname''</tt>):
  RBH_OPT="--scan"
 * Specify a scan interval in robinhood configuration (e.g. <tt>/etc/robinhood.d/myfs.conf</tt>):
  fs_scan {
@@ -317,7 +317,9 @@ To set up regular scan:
  RHEL 5/6:
      service robinhood start
  RHEL 7:
-     systemctl start robinhood.service
+     systemctl start robinhood
+    # or if you manage multiple filesystems:
+     systemctl start robinhood@fsname
 
 The deamon will run a full filesystem scan. Once finished, it will wait during the given ''scan_interval'' before it starts a new scan.
 
@@ -327,13 +329,15 @@ For the detail of fs_scan parameters, see [[robinhood_v3_config_reference#fs_sca
 
 To start a robinhood daemon to run changelog continuously:
 * Make sure you enabled changelog feature of Lustre, and written a 'Changelog' block in robinhood configuration. In not, refer to this section: [[robinhood_v3_admin_doc#enabling-lustre-v2-changelogs | Enabling Lustre v2 changelogs]].
-* Specify the '--readlog' option in <tt>/etc/sysconfig/robinhood</tt>:
+* Specify the '--readlog' option in <tt>/etc/sysconfig/robinhood</tt> (or if you manage multiple filesystems on RHEL7: <tt>/etc/sysconfig/robinhood.''fsname''</tt>):
  RBH_OPT="--readlog"
 * Run robinhood daemon:
  RHEL 5/6:
      service robinhood start
  RHEL 7:
      systemctl start robinhood.service
+     # or if you manage multiple filesystems:
+     systemctl start robinhood@fsname
 
 The deamon will continuously read changelog records from the filesystem and update its database accordingly.
 
@@ -345,7 +349,7 @@ Analyzing robinhood pipeline statistics is a good start to determine what the cu
 
 === Improving database ingest rate ===
 
- TODO
+ TODO: add tunings here
 
 = Fileclasses =
 
