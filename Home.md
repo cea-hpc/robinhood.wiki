@@ -7,6 +7,14 @@ Originally developped for HPC, it has been designed to perform all its tasks in 
 
 Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Licence_CeCILL-C_V1-en.html) license, which is a French transposition of the [GNU LGPL](http://www.gnu.org/licenses/lgpl.html) and is fully LGPL-compatible. 
 
+### Event
+
+This year's **[[Robinhood User Group|RUG2016]]** will take place on **September 19th, 2016**, Paris, France.
+ 
+[Registration](https://rug2016.wufoo.com/forms/robinhood-user-group-registration-form/) is now open!
+ 
+[[More details|RUG2016]]
+
 ### Main features
 * Policy Engine: schedule actions on filesystem entries according to admin-defined criteria, based on entry attributes.
 * User/group usage accounting, including file size profiling.
@@ -14,13 +22,6 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 * Customizable alerts on filesystem entries.
 * Aware of Lustre OSTs and pools.
 * Filesystem disaster recovery tools.
-
-### Event
-This year's **[[Robinhood User Group|RUG2016]]** will take place on **September 19th, 2016**, Paris, France.
- 
-[Registration](https://rug2016.wufoo.com/forms/robinhood-user-group-registration-form/) is now open!
- 
-[[More details|RUG2016]]
 
 ### Resources
 * Download latest version: [robinhood 3.0-rc1](http://sourceforge.net/projects/robinhood/files/robinhood/3.0-rc1) (2016/07/07)
