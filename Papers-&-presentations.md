@@ -4,7 +4,7 @@
 _Thomas Leibovici (CEA), Lustre Admin and Developer workshop, 2015_
 
 
-* **Taking back control of HPC file systems with Robinhood Policy Engine** <br>
+* **[Taking back control of HPC file systems with Robinhood Policy Engine](https://arxiv.org/pdf/1505.01448.pdf)** <br>
 _Thomas Leibovici (CEA), International Workshop on the Lustre Ecosystem, 2015_
  * [Paper](https://arxiv.org/pdf/1505.01448.pdf)
  * [Presentation](http://lustre.ornl.gov/ecosystem-2015/documents/LustreEco2015-Leibovici.pdf)
