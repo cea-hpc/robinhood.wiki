@@ -3,7 +3,7 @@
 
 * **Event: [[Robinhood User Group 2016|RUG2016]]** September 19th, 2016, Paris, France
 
-* **[[Papers & presentations]]**
+* **[[Articles & presentations]]**
 
 * **[[Online documentation|Documentation]]**
 
