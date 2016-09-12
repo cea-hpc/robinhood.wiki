@@ -956,6 +956,19 @@ These attributes can be used as criteria in policy rules.
 This plugin does not implement or provide specific actions.<br>
 ''backup'' policies only rely on standard actions, like "common.copy".
 
+=== backup configuration ===
+
+Specific parameters for backup status manager must be defined in a <tt>backup_config</tt> block.<br>
+Example:
+ 
+ backup_config {
+     root = "/backend";
+     mnt_type = nfs;
+     check_mounted = yes;
+     copy_timeout  = 6h;
+     #recovery_action = common.copy; #default
+ }
+
 == basic (status manager) ==
 
 ''''basic''' status manager is a simple status manager that implements 2 statuses: 'ok' and 'failed'.
