@@ -55,6 +55,9 @@ Note that <tt>robinhood-posix</tt> and <tt>robinhood-lustre</tt> packages are no
 
 === Build and installation from sources ===
 
+*Install build requirements:
+ yum -y install git autogen rpm-build autoconf automake gcc libtool glib2-devel libattr-devel mariadb-devel mailx bison flex
+
 *retrieve Robinhood tarball from [http://sourceforge.net/projects/robinhood/files/robinhood sourceforge download center] and untar it:
  tar zxf robinhood-3.0.tar.gz
  cd robinhood-3.0
