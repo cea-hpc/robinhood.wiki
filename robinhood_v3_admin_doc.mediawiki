@@ -1,4 +1,4 @@
-<h1>Robinhood v3 admin documentation (work in progress)</h1>
+<h1>Robinhood v3 admin documentation</h1>
 
 = Installation =
 == Hardware considerations ==
