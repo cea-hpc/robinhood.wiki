@@ -853,9 +853,10 @@ Command examples:
 
 rbh-report provides various reports about filesystem contents: overall filesystem info, stats per user, per group, per fileclass, per policy status...
 
-Here are examples of commands and their output:
+Some examples of commands and their output:
 
 * Filesystem summary (fsinfo):
+ 
  > rbh-report -f myfs --fsinfo
     type,      count,     volume,   spc_used,   avg_size
  symlink,          1,         67,    4.00 KB,         67
@@ -865,6 +866,7 @@ Here are examples of commands and their output:
  Total: 367915 entries, volume: 657991980128673 bytes (598.44 TB), space used: 655029362610176 bytes (595.75 TB)
 
 * Fileclasses summary (classinfo):
+ 
  > rbh-report -f store --classinfo
                      fileclass,      count,     volume,   spc_used,   min_size,   max_size,   avg_size
                       BigFiles,      17034,  264.98 TB,  263.28 TB,    8.04 GB,   76.56 GB,   15.93 GB
@@ -876,14 +878,16 @@ Here are examples of commands and their output:
  Total: 367915 entries, volume: 657991980128673 bytes (598.44 TB), space used: 655029363482624 bytes (595.75 TB)
 
 * Status summary (statusinfo):
+ 
  > rbh-report -f store --statusinfo=lhsm
     lhsm.status,     type,      count,     volume,   spc_used,   avg_size
             new,     file,       1488,  812.19 GB,  817.01 GB,  558.93 MB
-         synchro,    file,     356391,  598.49 TB,  595.80 TB,    1.72 GB
-        released,    file,    5625480,   54.30 PB,          0,    1.01 GB
+        synchro,     file,     356391,  598.49 TB,  595.80 TB,    1.72 GB
+       released,     file,    5625480,   54.30 PB,          0,    1.01 GB
  ...
 
 * All entry information (--entryinfo):
+ 
  > rbh-report -e /mnt/lustre/robinhood-3.0/src/robinhood/rbh_find.c
  id             : 	[0x200000400:0x1a679:0x0]
  parent_id      : 	[0x200000400:0x1a672:0x0]
@@ -914,6 +918,7 @@ Here are examples of commands and their output:
  lhsm.last_restore: 	0
 
 * Display user summary (userinfo) + its file size profiles (szprof) :
+ 
 > rbh-report -u foo --szprof
   user,     type,      count,     volume,   spc_used,   avg_size,        0,     1~31,   32~1K-,   1K~31K,  32K~1M-,   1M~31M,  32M~1G-,   1G~31G,  32G~1T-,      +1T
       root,  symlink,        206,    8.62 KB,   40.00 KB,         43,        0,       55,      151,        0,        0,        0,        0,        0,        0,        0
