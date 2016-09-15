@@ -851,105 +851,78 @@ Command examples:
 = Reporting commands =
 == rbh-report ==
 
- Usage: rbh-report [options]
+rbh-report provides various reports about filesystem contents: overall filesystem info, stats per user, per group, per fileclass, per policy status...
+
+Here are examples of commands and their output:
+
+* Filesystem summary (fsinfo):
+ > rbh-report -f myfs --fsinfo
+    type,      count,     volume,   spc_used,   avg_size
+ symlink,          1,         67,    4.00 KB,         67
+     dir,      11532,   82.86 MB,   83.29 MB,    7.36 KB
+    file,     356382,  598.44 TB,  595.75 TB,    1.72 GB
  
- Available stats:
-    --activity, -a
-        Display stats about daemon activity.
-    --fs-info, -i
-        Display statistics about filesystem contents.
-    --class-info[=class_expr]
-        Display Fileclasses summary. Use optional parameter class_expr
-        for retrieving stats about matching fileclasses.
-    --status-info status_name[:status_value]
-        Display status summary for the given policy or status name.
-        Optionally filter on status_value.
-    --entry-info path|id, -e path|id
-        Display all information about the given entry.
-    --user-info[=username], -u username
-        Display user statistics. Use optional parameter username for retrieving stats about a single user.
-    --group-info[=groupname], -g groupname
-        Display group statistics. Use optional parameter groupname for retrieving stats about a single group.
-    --top-dirs[=cnt], -d cnt
-        Display largest directories. Optional argument indicates the number of directories to be returned (default: 20).
-    --top-size[=cnt], -s cnt
-        Display largest files. Optional argument indicates the number of files to be returned (default: 20).
-    --top-users[=cnt], -U cnt
-        Display top disk space consumers. Optional argument indicates the number of users to be returned (default: 20).
-    --oldest-files[=cnt], -o cnt
-        Display oldest files in the filesystem (ordered by access time).
-        Optional argument indicates the number of entries to be displayed (default: 20).
-        Tip: use '--reverse' option to display newest files.
-    --oldest-empty-dirs[=cnt], -O cnt
-        Display oldest empty directories in the filesystem (ordered by modification time).
-        Optional argument indicates the number of dirs to be returned (default: 20).
-    --deferred-rm, -R
-        Display files to be removed from HSM.
-    --dump, -D
-        Dump all filesystem entries.
-    --dump-user username
-        Dump all entries for the given user.
-    --dump-group groupname
-        Dump all entries for the given group.
-    --dump-ost ost_index|ost_set
-        Dump all entries on the given OST or set of OSTs (e.g. 3,5-8).
-    --dump-status status_name:status_value
-        Dump all entries with the given status (e.g. lhsm_status:released).
+ Total: 367915 entries, volume: 657991980128673 bytes (598.44 TB), space used: 655029362610176 bytes (595.75 TB)
+
+* Fileclasses summary (classinfo):
+ > rbh-report -f store --classinfo
+                     fileclass,      count,     volume,   spc_used,   min_size,   max_size,   avg_size
+                      BigFiles,      17034,  264.98 TB,  263.28 TB,    8.04 GB,   76.56 GB,   15.93 GB
+                   BiggerFiles,        369,   37.94 TB,   37.52 TB,   80.83 GB,  450.47 GB,  105.28 GB
+                    EmptyFiles,        201,          0,          0,          0,          0,          0
+                    SmallFiles,     112752,  420.72 GB,  417.45 GB,          3,   16.00 MB,    3.82 MB
+                      StdFiles,     228655,  255.49 TB,  255.01 TB,   16.06 MB,    8.00 GB,    1.14 GB
  
- Maintenance scheduling:
-    --next-maintenance[=date_time]
-        Set/display time of the next maintenance.
-        Expected date_time format is yyyymmddHHMM[SS].
-    --cancel-maintenance
-        Cancel the next scheduled maintenance.
- 
- Filter options:
-    The following filters can be specified for reports:
-    -P path, --filter-path path
-        Display the report only for objects in the given path.
-    -C class_expr, --filter-class class_expr
-        Only report entries in the matching fileclasses.
-    --count-min cnt
-        Display only topuser/userinfo with at least cnt entries
- 
- Accounting report options:
-    --size-profile, --szprof
-        Display size profile statistics
-    --by-count
-        Sort by count
-    --by-avgsize
-        Sort by average file size
-    --by-size-ratio range, --by-szratio range
-        Sort on the ratio of files in the given size-range
-        range: <val><sep><val>- or <val><sep><val-1> or <val><sep>inf
-           <val>: 0, 1, 32, 1K 32K, 1M, 32M, 1G, 32G, 1T
-           <sep>: ~ or ..
-           e.g: 1G..inf, 1..1K-, 0..31M
-    --reverse
-        Reverse sort order
-    -S, --split-user-groups
-        Display the report by user AND group
-    -F, --force-no-acct
-        Generate the report without using accounting table (slower)
- 
- Config file options:
-    -f cfg_file, --config-file=cfg_file
-        Path to configuration file (or short name).
- 
- Output format options:
-    -c , --csv
-        Output stats in a csv-like format for parsing
-    -q , --no-header
-        Don't display column headers/footers
- 
- Miscellaneous options:
-    -l loglevel, --log-level=loglevel
-        Force the log verbosity level (overides configuration value).
-        Allowed values: CRIT, MAJOR, EVENT, VERB, DEBUG, FULL.
-    -h, --help
-        Display a short help about command line options.
-    -V, --version
-        Display version info
+ Total: 367915 entries, volume: 657991980128673 bytes (598.44 TB), space used: 655029363482624 bytes (595.75 TB)
+
+* Status summary (statusinfo):
+ > rbh-report -f store --statusinfo=lhsm
+    lhsm.status,     type,      count,     volume,   spc_used,   avg_size
+            new,     file,       1488,  812.19 GB,  817.01 GB,  558.93 MB
+         synchro,    file,     356391,  598.49 TB,  595.80 TB,    1.72 GB
+        released,    file,    5625480,   54.30 PB,          0,    1.01 GB
+ ...
+
+* All entry information (--entryinfo):
+ > rbh-report -e /mnt/lustre/robinhood-3.0/src/robinhood/rbh_find.c
+ id             : 	[0x200000400:0x1a679:0x0]
+ parent_id      : 	[0x200000400:0x1a672:0x0]
+ name           : 	rbh_find.c
+ path updt      : 	2016/09/15 13:30:01
+ path           : 	/mnt/lustre/robinhood-3.0/src/robinhood/rbh_find.c
+ depth          : 	3
+ user           : 	root
+ group          : 	root
+ size           : 	54.71 KB
+ spc_used       : 	56.00 KB
+ creation       : 	2016/09/15 13:28:11
+ last_access    : 	2016/09/15 13:28:09
+ last_mod       : 	2016/09/09 16:08:20
+ last_mdchange  : 	2016/09/15 13:28:11
+ type           : 	file
+ mode           : 	rw-r--r--
+ nlink          : 	1
+ md updt        : 	2016/09/15 13:30:03
+ invalid        : 	no
+ stripe_cnt, stripe_size,      pool: 	         2,     1.00 MB,          
+ stripes        : 	ost#0: 19140, ost#1: 19136
+ lhsm.status    : 	synchro
+ lhsm.archive_id: 	1
+ lhsm.no_release: 	no
+ lhsm.no_archive: 	no
+ lhsm.last_archive: 	2016/09/15 13:28:39
+ lhsm.last_restore: 	0
+
+* Display user summary (userinfo) + its file size profiles (szprof) :
+> rbh-report -u foo --szprof
+  user,     type,      count,     volume,   spc_used,   avg_size,        0,     1~31,   32~1K-,   1K~31K,  32K~1M-,   1M~31M,  32M~1G-,   1G~31G,  32G~1T-,      +1T
+      root,  symlink,        206,    8.62 KB,   40.00 KB,         43,        0,       55,      151,        0,        0,        0,        0,        0,        0,        0
+      root,      dir,        158,  648.00 KB,  648.00 KB,    4.10 KB,        0,        0,        0,      158,        0,        0,        0,        0,        0,        0
+      root,     file,       1104,    8.70 MB,   11.39 MB,    8.07 KB,       16,        9,      358,      663,       58,        0,        0,        0,        0,        0
+
+And much more reports...
+
+See <tt>man rbh-report</tt> for a detailed list of reports and options.
 
 == rbh-find ==
 
