@@ -925,9 +925,9 @@ Some examples of commands and their output:
  > rbh-report -u foo --szprof
  
   user,     type,      count,     volume,   spc_used,   avg_size,        0,     1~31,   32~1K-,   1K~31K,  32K~1M-,   1M~31M,  32M~1G-,   1G~31G,  32G~1T-,      +1T
-      root,  symlink,        206,    8.62 KB,   40.00 KB,         43,        0,       55,      151,        0,        0,        0,        0,        0,        0,        0
-      root,      dir,        158,  648.00 KB,  648.00 KB,    4.10 KB,        0,        0,        0,      158,        0,        0,        0,        0,        0,        0
-      root,     file,       1104,    8.70 MB,   11.39 MB,    8.07 KB,       16,        9,      358,      663,       58,        0,        0,        0,        0,        0
+       foo,  symlink,        206,    8.62 KB,   40.00 KB,         43,        0,       55,      151,        0,        0,        0,        0,        0,        0,        0
+       foo,      dir,        158,  648.00 KB,  648.00 KB,    4.10 KB,        0,        0,        0,      158,        0,        0,        0,        0,        0,        0
+       foo,     file,       1104,    8.70 MB,   11.39 MB,    8.07 KB,       16,        9,      358,      663,       58,        0,        0,        0,        0,        0
 
 And much more reports...
 
