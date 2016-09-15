@@ -858,6 +858,7 @@ Some examples of commands and their output:
 * Filesystem summary (fsinfo):
  
  > rbh-report -f myfs --fsinfo
+ 
     type,      count,     volume,   spc_used,   avg_size
  symlink,          1,         67,    4.00 KB,         67
      dir,      11532,   82.86 MB,   83.29 MB,    7.36 KB
@@ -867,7 +868,8 @@ Some examples of commands and their output:
 
 * Fileclasses summary (classinfo):
  
- > rbh-report -f store --classinfo
+ > rbh-report -f scratch --classinfo
+ 
                      fileclass,      count,     volume,   spc_used,   min_size,   max_size,   avg_size
                       BigFiles,      17034,  264.98 TB,  263.28 TB,    8.04 GB,   76.56 GB,   15.93 GB
                    BiggerFiles,        369,   37.94 TB,   37.52 TB,   80.83 GB,  450.47 GB,  105.28 GB
@@ -879,7 +881,8 @@ Some examples of commands and their output:
 
 * Status summary (statusinfo):
  
- > rbh-report -f store --statusinfo=lhsm
+ > rbh-report -f archive --statusinfo=lhsm
+ 
     lhsm.status,     type,      count,     volume,   spc_used,   avg_size
             new,     file,       1488,  812.19 GB,  817.01 GB,  558.93 MB
         synchro,     file,     356391,  598.49 TB,  595.80 TB,    1.72 GB
@@ -919,7 +922,8 @@ Some examples of commands and their output:
 
 * Display user summary (userinfo) + its file size profiles (szprof) :
  
-> rbh-report -u foo --szprof
+ > rbh-report -u foo --szprof
+ 
   user,     type,      count,     volume,   spc_used,   avg_size,        0,     1~31,   32~1K-,   1K~31K,  32K~1M-,   1M~31M,  32M~1G-,   1G~31G,  32G~1T-,      +1T
       root,  symlink,        206,    8.62 KB,   40.00 KB,         43,        0,       55,      151,        0,        0,        0,        0,        0,        0,        0
       root,      dir,        158,  648.00 KB,  648.00 KB,    4.10 KB,        0,        0,        0,      158,        0,        0,        0,        0,        0,        0
