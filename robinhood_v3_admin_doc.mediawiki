@@ -56,12 +56,15 @@ Note that <tt>robinhood-posix</tt> and <tt>robinhood-lustre</tt> packages are no
 === Build and installation from sources ===
 
 *Install build requirements:
- yum install -y git autogen rpm-build autoconf automake gcc libtool glib2-devel libattr-devel mariadb-devel mailx bison flex
+ yum install -y git autogen rpm-build autoconf automake gcc libtool \
+                glib2-devel libattr-devel mariadb-devel mailx bison flex
+*Plus, for Lustre:
+ yum install -y lustre-client libuuid-devel
 
-*retrieve Robinhood tarball from [http://sourceforge.net/projects/robinhood/files/robinhood sourceforge download center] and untar it:
+*Retrieve Robinhood tarball from [http://sourceforge.net/projects/robinhood/files/robinhood sourceforge download center] and untar it:
  tar zxf robinhood-3.0.tar.gz
  cd robinhood-3.0
-*or: clone robinhood git repository and initialize the code tree:
+*or: Clone robinhood git repository and initialize the code tree:
  git clone https://github.com/cea-hpc/robinhood.git
  cd robinhood.git
  . autogen.sh
