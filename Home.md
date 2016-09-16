@@ -24,7 +24,7 @@ This year's **[[Robinhood User Group|RUG2016]]** will take place on **September 
 * Filesystem disaster recovery tools.
 
 ### Resources
-* Download latest version: [robinhood 3.0-rc1](http://sourceforge.net/projects/robinhood/files/robinhood/3.0-rc1) (2016/07/07)
+* Download latest version: [robinhood 3.0 (final)](http://sourceforge.net/projects/robinhood/files/robinhood/3.0-final) (2016/09/16)
 * Download older version: [robinhood 2.5.6](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.6) (2016/07/07)
 * [[Online documentation|Documentation]]
 * [[Papers & presentations]]
