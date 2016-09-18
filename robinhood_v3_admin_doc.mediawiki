@@ -43,7 +43,7 @@ The following software is required on robinhood machine:
 Pre-generated RPMs are available on [http://sourceforge.net/projects/robinhood/files/robinhood sourceforge download center] for the following configurations:
 * x86_64 architectures, RHEL 5/6/7 families.
 * Built with the default MySQL or MariaDB version for the given RHEL release.
-* Filesystems: POSIX, Lustre 1.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7
+* Filesystems: POSIX, Lustre 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8
 
 * <tt>robinhood-adm</tt> package provides administration helpers for database and filesystem management (<tt>rbh-config</tt> command). It is to be installed on robinhood host. It can also be helpful on Lustre MDS with Lustre 2.x.
 
