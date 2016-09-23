@@ -5,6 +5,7 @@
 * **[Robinhood v3 and Beyond](http://www.eofs.eu/_media/events/lad15/18_thomas_leibovici_lad_rbh_v3.pdf)** <br>
 _Thomas Leibovici (CEA), Lustre Admin and Developer workshop, 2015_
 
+* **[[Robinhood User Group 2015 (all presentations)|RUG2015#agenda]]**
 
 * **[Taking back control of HPC file systems with Robinhood Policy Engine](https://arxiv.org/pdf/1505.01448.pdf)** <br>
 _Thomas Leibovici (CEA), International Workshop on the Lustre Ecosystem, 2015_
