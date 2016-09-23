@@ -9,7 +9,7 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 
 ### Event
 
-RUG2016 presentations are available online [[here|RUG2016#agenda--slide-decks]].
+Robinhood User Group 2016 presentations are available online [[here|RUG2016#agenda--slide-decks]].
 
 ### Main features
 * Policy Engine: schedule actions on filesystem entries according to admin-defined criteria, based on entry attributes.
