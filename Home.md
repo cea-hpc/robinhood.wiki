@@ -9,11 +9,7 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 
 ### Event
 
-This year's **[[Robinhood User Group|RUG2016]]** will take place on **September 19th, 2016**, Paris, France.
- 
-[Registration](https://rug2016.wufoo.com/forms/robinhood-user-group-registration-form/) is now open!
- 
-[[More details|RUG2016]]
+RUG2016 presentations are available online [[here|RUG2016#agenda--slide-decks]].
 
 ### Main features
 * Policy Engine: schedule actions on filesystem entries according to admin-defined criteria, based on entry attributes.
