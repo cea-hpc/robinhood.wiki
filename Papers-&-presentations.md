@@ -1,5 +1,7 @@
 # Papers and presentations
 
+* **[[Robinhood User Group 2016|RUG2016#agenda--slide-decks]]**
+
 * **[Robinhood v3 and Beyond](http://www.eofs.eu/_media/events/lad15/18_thomas_leibovici_lad_rbh_v3.pdf)** <br>
 _Thomas Leibovici (CEA), Lustre Admin and Developer workshop, 2015_
 
