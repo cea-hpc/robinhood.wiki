@@ -12,14 +12,10 @@ The source is available on https://github.com/cea-hpc/robinhood.git
 * The most active branch is currently 'master'. It corresponds to the next version of robinhood (v3.0).
 * Previous version (v2.5.5.x) is available in branch 'b_2.5'.
 
-# Coding conventions
-* Code must use 4-spaces indent
-* No space after '(' or before ')'
-* Vertically align opening and closing braces of code blocks: functions, if/else blocks, while, for, switch...
-* Prefer lower_case function and variable names to CamelCase.
-* Use UPPER_CASE for defines and macros
-
-If you edit a part of code that do not follow these conventions, you are welcome to modify it to match these style rules.
+# Coding convention
+* Kernel style, except for indentation
+* 4-spaces indent
+* Some older parts of the code may be in a different style. If you edit a part of code that do not follow the conventions above, you are welcome to modify it to match these style rules.
 
 # Testing your patch
 Before you submit a patch, make sure you don't break the build for both Lustre and Posix modes. On a machine with Lustre installed, you can check this by running:
