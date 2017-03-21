@@ -678,6 +678,9 @@ Example:
      }
  }
 
+Note: action parameters are only inherited from the fileclass that first matches a "target_fileclass" statement.
+In the example above, if an entry matches both ''foo'' and ''bar'' fileclasses, it will inherit action_params from ''foo''.
+
 === Placeholders in action_params values ===
 
 Action parameters values can include placeholders for special values. These placeholders are replaced in the action context:
