@@ -215,7 +215,7 @@ Lustre/HSM manages the following actions to implement hierarchical storage:
 * '''archive''': copy of a file from Lustre to a storage backend.
 * '''release''': release file data from Lustre (must be ''archived'' and non-''dirty'').
 * '''restore''': copy-back a file from the backend to Lustre (must be ''released'').
-* '''remove''': remove a copy from the backend (allow cleaning a file from the backend after it has been removed from Lustre).
+* '''remove''': remove a copy from the backend (allow cleaning a file from the backend after it has been deleted from Lustre).
 
 === Robinhood policies for Lustre/HSM ===
 
@@ -405,7 +405,7 @@ For more details about possible policy run options, see:
 [[robinhood_v3_admin_doc#command-lines-to-run-policies|Admin guide: Command lines to run policies]]
 
 == 'lhsm_remove' policy ==
-The purpose of this policy is to clean entries in the archive backend after they have been removed from Lustre. It makes it possible to control the delay before cleaning the archive of an entry, thus allowing to 'undelete' it if it was removed by error. This undelete can be done using <tt>rbh-undelete</tt> command (see [[robinhood_v3_admin_doc#rbh-undelete| Admin guide: rbh-undelete]]).<br>
+The purpose of this policy is to clean entries in the archive backend after they have been deleted from Lustre. It makes it possible to control the delay before cleaning the archive of an entry, thus allowing to 'undelete' it if it was deleted by error. This undelete can be done using <tt>rbh-undelete</tt> command (see [[robinhood_v3_admin_doc#rbh-undelete| Admin guide: rbh-undelete]]).<br>
 This policy is particular because it applies to entries that no longer exists.<br>
 However, specifying this policy is very similar to other policies using policy rules, triggers... So you can specify different removal delays for different fileclasses.
 
@@ -416,7 +416,7 @@ A common criteria for policy rules condition is a special attribute '''rm_time''
  
  lhsm_remove_rules {
     # Never remove archived version of entries matching 'important' fileclass,
-    # even if they are removed from Lustre.
+    # even if they are deleted from Lustre.
     ignore_fileclass = important;
  
     # keep documents and code files archives 6 months after their removal
