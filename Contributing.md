@@ -17,7 +17,7 @@ The source is available on https://github.com/cea-hpc/robinhood.git
 * Preferably, when an operation doesn't fit on a single line, place operator at the beginning of next line:
 
 ### 
-     if ((x == 1 || x == 2)
+     if ((x == 1 || x == 23 || x == 42)
          && (y == 1 || y == 2 || a == 3
              || z == 1))
 
