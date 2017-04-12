@@ -13,8 +13,12 @@ The source is available on https://github.com/cea-hpc/robinhood.git
 * Previous version (v2.5.5.x) is available in branch 'b_2.5'.
 
 # Coding convention
-* Kernel style, except for indentation
-* 4-spaces indent
+* Kernel style, except for indentation : 4 spaces, no tabs
+* Preferably, when an operation doesn't fit on a single line, place operators at the beginning of next line:
+
+    if ((x == 1 || x == 2)
+        **&&** (y == 1 || y == 2))
+
 * Some older parts of the code may be in a different style. If you edit a part of code that do not follow the conventions above, you are welcome to modify it to match these style rules.
 
 # Testing your patch
