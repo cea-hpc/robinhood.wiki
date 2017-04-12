@@ -14,10 +14,13 @@ The source is available on https://github.com/cea-hpc/robinhood.git
 
 # Coding convention
 * Kernel style, except for indentation : 4 spaces, no tabs
-* Preferably, when an operation doesn't fit on a single line, place operators at the beginning of next line:
+* Preferably, when an operation doesn't fit on a single line, place operator at the beginning of next line:
 
-    if ((x == 1 || x == 2)
-        **&&** (y == 1 || y == 2))
+### 
+     if ((x == 1 || x == 2)
+         && (y == 1 || y == 2 || a == 3
+             || z == 1))
+
 
 * Some older parts of the code may be in a different style. If you edit a part of code that do not follow the conventions above, you are welcome to modify it to match these style rules.
 
