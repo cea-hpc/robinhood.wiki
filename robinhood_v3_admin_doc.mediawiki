@@ -430,6 +430,7 @@ A policy is defined by the following elements. These elements are described in m
 ** Policy '''sort order''' (overrides default sort order from policy declaration).
 ** Default '''action parameters'''.
 ** A maximum number of actions (or volume) per policy run, or a rate limitation.
+** '''Schedulers''' that allow reordering or delaying action executions.
 
 * '''Policy rules''':
 ** They indicate what entries must be ignored for the policy.
@@ -440,10 +441,6 @@ A policy is defined by the following elements. These elements are described in m
 * '''Policy triggers''' that specify:
 ** Conditions to start policy runs (e.g. at regular interval, if filesystem usage is over a high threshold, ...), and an optional set of resources to be checked (users, groups, OST pools...). Triggers are specified in the configuration file.
 ** A maximum number of actions (or volume) per policy run, or a rate limitation.
-
-* '''Schedulers''':
-** Schedulers can be used to reorder or delay the execution of policy actions
-** For example, they can be used to limit the number of executed actions, limit the rate of executed actions, do some fair-share between the actions based on a given criteria (fair-share per user, per size...)
 
 == Policy declarations ==
 Policy declaration sets up all robinhood resources to manage a policy: loading related configuration blocks, enabling the policy in command line options, checking if entries are in the policy scope and checking entries status for the policy...
