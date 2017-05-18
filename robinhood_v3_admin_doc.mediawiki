@@ -513,6 +513,7 @@ In this block, you can:
 * Make policy application more intensive before a maintenance ('''pre_maintenance_window''' and '''maint_min_apply_delay''' parameters).
 * Specify logging/reporting options during policy runs ('''report_interval''', '''report_actions''', ...)
 * Specify various other behaviors: see [[robinhood_v3_config_reference#policy-parameters | Configuration Reference: Policy parameters]] for the full list of policy parameters.
+* Specify one or several schedulers, by specifying a '''schedulers''' parameter. It expects a coma-separated list of schedulers (e.g. <tt>common.max_per_run,common.rate_limit</tt>). Schedulers can have specific parameters that are specified in a sub-block of policy parameters, having the same name as the scheduler.
 
 Example:
  # define parameters for 'mypolicy'
@@ -523,6 +524,12 @@ Example:
      # default parameters for action (can be overridden in policy rules)
      action_params {
          myarg1 = foo;
+     }
+     schedulers = common.rate_limit;
+     rate_limit {
+         # max 1000 per 10 second timeframe
+         capacity = 1000;
+         refill = 10s;
      }
  }
 
