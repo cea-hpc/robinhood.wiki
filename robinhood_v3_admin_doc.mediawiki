@@ -512,9 +512,9 @@ In this block, you can:
 * Define thresholds to suspend a policy run if too many error occur: '''suspend_error_pct''' and '''suspend_error_min''' parameters.
 * Make policy application more intensive before a maintenance ('''pre_maintenance_window''' and '''maint_min_apply_delay''' parameters).
 * Specify logging/reporting options during policy runs ('''report_interval''', '''report_actions''', ...)
-* Specify various other behaviors: see [[robinhood_v3_config_reference#policy-parameters | Configuration Reference: Policy parameters]] for the full list of policy parameters.
 * Specify one or several schedulers, by specifying a '''schedulers''' parameter. It expects a coma-separated list of schedulers (e.g. <tt>common.max_per_run,common.rate_limit</tt>). Schedulers can have specific parameters that are specified in a sub-block of policy parameters, having the same name as the scheduler.
 * Specify the attributes that must be updated and checked by the policy rules before and after scheduling, '''pre_sched_match''' and '''post_sched_match'''.
+* Specify various other behaviors: see [[robinhood_v3_config_reference#policy-parameters | Configuration Reference: Policy parameters]] for the full list of policy parameters.
 
 Example:
  # define parameters for 'mypolicy'
@@ -532,6 +532,8 @@ Example:
          capacity = 1000;
          refill = 10s;
      }
+     pre_sched_match = cache_only;
+     post_sched_match = auto_update;
  }
 
 == Policy rules ==
