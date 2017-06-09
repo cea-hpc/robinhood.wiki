@@ -518,7 +518,7 @@ In this block, you can:
 ** "cache_only": match attributes from DB
 ** "auto_update": update attributes needed by the policy before matching
 ** "force_update": update all attributes before matching
-
+* You can configure commands to be executed before/after each policy run using '''pre_run_command''' and '''post_run_command''' parameters. Notice that a policy run is aborted if the '''pre_run_commmand''' fails.
 * Specify various other behaviors: see [[robinhood_v3_config_reference#policy-parameters | Configuration Reference: Policy parameters]] for the full list of policy parameters.
 
 Example:
