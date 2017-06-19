@@ -1041,7 +1041,7 @@ These attributes can be used as criteria in policy rules.
 === lhsm configuration ===
 Specific configuration for lhsm can be specified in a <tt>lhsm_config</tt> block.<br>
 The following parameters are supported:
-* '''rebind_cmd''': this command is needs to perform '''undelete''' operation on a Lustre/HSM setup.
+* '''rebind_cmd''': this command is needed to perform '''undelete''' operation on a Lustre/HSM setup.
 * '''uuid::xattr''': indicate the extended attribute the copytool uses to store the entry identifier in Lustre.
 
 Example:
