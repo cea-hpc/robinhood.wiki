@@ -1025,6 +1025,7 @@ It is only available for Lustre filesystems >= 2.5.
 * '''lhsm.no_archive''': indicate if the 'noarchive' flag has been set for this entry (''lfs hsm_set --noarchive'').
 * '''lhsm.last_archive''': last time the entry was archived.
 * '''lhsm.last_restore''': last time the entry was restored.
+* '''lhsm.uuid''': identifier of the entry in the archive backend.
 
 These attributes can be used as criteria in policy rules.
 
@@ -1039,6 +1040,10 @@ These attributes can be used as criteria in policy rules.
 
 === lhsm configuration ===
 Specific configuration for lhsm can be specified in a <tt>lhsm_config</tt> block.<br>
+The following parameters are supported:
+* '''rebind_cmd''': this command is needs to perform '''undelete''' operation on a Lustre/HSM setup.
+* '''uuid::xattr''': indicate the extended attribute the copytool uses to store the entry identifier in Lustre.
+
 Example:
  
  lhsm_config {
