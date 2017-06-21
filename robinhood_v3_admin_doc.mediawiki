@@ -1211,7 +1211,7 @@ So it could be called like this in the policy declaration:
 The output of this script is a peer "version:sha1_sum".
 
 ''version'' helps the script to determine if the file has changed since the last call. On POSIX, this is based on last modification time and size of the file. On Lustre, it is based on a specific "data_version" value.
-* If the file has changed, the old checksum is not relevant. The script compute the new checksum (sha1) and return the new version and checksum.
+* If the file has changed, the old checksum is not relevant. The script computes the new checksum (sha1) and returns the new version and checksum.
 * If the file version is unchanged, the script compute the checksum again and verifies it is unchanged. If the checksum changed, the script reports a check failure.
 
 Additionally, this script also stores the value of the checksum as an extended attribute of the entry: 'user.sha1sum'.
@@ -1233,4 +1233,31 @@ If the command or action succeeds, the value of check status is set to '''ok'''.
 
 == modeguard (status manager, actions) ==
 
- TODO
+Purpose of the '''modeguard''' status manager is to check the UNIX access rights of a set of entries matching the policy rules. It can force clearing a set of access rights (for example, clear the 'w' bit for other), or force setting access rights (for example, setgid bit for some directories).
+
+An example of modeguard-based policy in defined in <tt>/etc/robinhood.d/includes/modeguard.inc</tt>.
+There is an example usage of this policy in <tt>/etc/robinhood.d/templates</tt>.
+
+=== modeguard configuration ===
+Modeguard configuration consists of 2 masks in octal format:
+* '''set_mask''': mask of access rights to be enforced.
+* '''clear_mask''': mask of access rights to be cleared.
+
+One or both of these parameters can be specified. They must be specified in a ''modeguard_config'' block.
+
+Example:
+  
+  modeguard_config {
+      # set gid bit
+      set_mask = 02000;
+      # clear 'w' bit for other
+      clear_mask = 0002;
+  }
+
+=== modeguard status ===
+Once a modeguard policy in defined, entry's mode is checked each time robinhood discovers or updates the entry (when scanning, or reading changelogs). Modeguard status can take the following values:
+* '''ok''': the entry access mask is in accordance with the configured "set_mask" and/or "clear_mask".
+* '''invalid''': the entry access mask violates the specified "set_mask" and/or "clear_mask".
+
+=== modeguard actions ===
+Modeguard provides an '''enforce_mode''' action that enforces the ''set_mask'' and ''clear_mask'' of an entry.
