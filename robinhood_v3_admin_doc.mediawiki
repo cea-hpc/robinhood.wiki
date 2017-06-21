@@ -1141,7 +1141,7 @@ Whatever the alert action you specify, alert rules must specify an '''alert''' a
 
 === alert action ===
 
-Alerter plugin provides an '''alert''' action, that can be invoked like this:
+Alerter plugin provides an '''alert''' action, that can be invoked like this in the policy parameters or the policy rules:
  action = alerter.alert ;
 
 Depending on robinhood configuration (in 'Log' block), this action will log the entry to an alert file or send an alert mail to the configured alert address. This action interprets the ''title'' action parameter, that is used as the alert short title.
