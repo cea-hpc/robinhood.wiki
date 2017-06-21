@@ -866,10 +866,6 @@ Command examples:
 * When running multiple policies, you can use the same options for all policies:
 <tt>robinhood --run=policy1,policy2 --target=class:small_files</tt>
 
-== Translating v2 policies to v3 ==
-
- TODO
-
 = Reporting commands =
 == rbh-report ==
 
@@ -1008,6 +1004,8 @@ This section describes the plugins shipped with robinhood v3.0.
 '''lhsm''' plugin provides a ''status manager'' and specific actions for Lustre/HSM.<br>
 It is only available for Lustre filesystems >= 2.5.
 
+You can find examples of lhsm-based policies in <tt>/etc/robinhood.d/templates</tt>.
+
 === lhsm status ===
 ''lhsm'' status manager manages the following set of statuses:
 * <nowiki>''</nowiki> (empty): the status of the entry is not determined.
@@ -1119,6 +1117,8 @@ The following example shows how to define a simple policy using ''basic'' status
 
 Purpose of '''alerter''' status manager is to check entry attributes at regular interval and raise an alert if they match defined rules.
 
+You can find examples of alert policy in <tt>/etc/robinhood.d/templates</tt>.
+
 === alerter status ===
 
 Entries can have the following statuses regarding alerts:
@@ -1184,9 +1184,52 @@ Here is an example of alert policy using it:
   }
 
 
-== checker (status manager, actions) ==
+== checker (status manager) ==
 
- TODO
+ '''Checker''' purpose is to run a command at regular interval on filesystem entries, save its output (on success), and reuse this output for next checks. A common use case is detecting silent data corruption: it computes file checksums, and verifies this checksum is not altered the next time it is checked (if the entry has not been modified). 
+
+You can find an example of policy using checker in <tt>/etc/robinhood.d/templates</tt>: see ''checksum'' policy.
+
+=== checker status ===
+Checker status can take the following values:
+*  <nowiki>''</nowiki> (empty): the policy action has never been run on this entry.
+*  '''ok''': policy action ran successfully on the entry (return code = 0).
+*  '''failed''': policy action failed for this entry (return code != 0).
+
+=== checker specific attributes ===
+Checker maintains the following attributes for entries:
+* '''checker.last_check''': last time the check command was run on the entry.
+* '''checker.last_success''': last time the check command succeeded on the entry (with is also the time when the '''output''' parameter was returned).
+* '''checker.output''': output of the last successful check command.
+
+=== Check action: provided script ===
+Robinhood provides an example implementation of check command, installed as <tt>/usr/sbin/rbh_cksum.sh</tt>.
+This script expects 2 arguments: it own previous output and entry path.
+So it could be called like this in the policy declaration:
+   default_action = cmd("/usr/sbin/rbh_cksum.sh '{output}' '{path}'");
+
+The output of this script is a peer <tt>version:sha1_sum</tt>.
+
+''version'' helps the script to determine if the file has changed since the last call. On POSIX, this is based on last modification time and size of the file. On Lustre, it is based on a specific "data_version" value.
+* If the file has changed, the old checksum is not relevant. The script compute the new checksum (sha1) and return the new version and checksum.
+* If the file version is unchanged, the script compute the checksum again and verifies it is unchanged. If the checksum changed, the script reports a check failure.
+
+Additionally, this script also stores the value of the checksum as an extended attribute of the entry: 'user.sha1sum'.
+
+=== Custom check actions ===
+
+Of course, you can write your own check command (or function in a robinhood plugin) to replace <tt>rbh_cksum.sh</tt>.
+They must follow the following interface:
+* Functions (defined in modules):
+** As input, a function action should use the value of 'output' attribute to compare the result of the last execution.
+** As output, a function action can store its result to 'output' attribute.
+* External commands (command line):
+** As input, a command can be invoked with the last output by using '{output}' placeholder.
+** As output, output will be set as the contents of stdout of the command (truncated to 255 char).
+
+If the command or action fails, the value of check status is set to '''failed''', and ''last_check'' attribute is updated
+
+If the command or action succeeds, the value of check status is set to '''ok'''. The command output is stored as ''output'' attribute, and ''last_check'' and ''last_success'' attributes are updated.
 
 == modeguard (status manager, actions) ==
 
