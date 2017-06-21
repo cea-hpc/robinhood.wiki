@@ -1119,16 +1119,69 @@ The following example shows how to define a simple policy using ''basic'' status
 
 Purpose of '''alerter''' status manager is to check entry attributes at regular interval and raise an alert if they match defined rules.
 
+=== alerter status ===
+
+Entries can have the following statuses regarding alerts:
+* <nowiki>''</nowiki> (empty): the entry has never been checked.
+* '''clear''': the entry has been checked and doesn't match an alert rule.
+* '''alert''': the entry has been checked and matches an alert rule.
+
+=== alerter specific attributes ===
+
 It maintains the following specific attributes for filesystem entries, useful for alert management:
 * '''alerter.last_check''': last time the entry was checked.
 * '''alerter.last_alert''': last time an alert was raised for the entry.
 
 These attributes can be used to define policy rules (see example below).
 
-Entries can have the following statuses regarding alerts:
-* <nowiki>''</nowiki> (empty): the entry has never been checked.
-* '''clear''': the entry has been checked and doesn't match an alert rule.
-* '''alert''': the entry has been checked and matches an alert rule.
+=== alert action parameter ===
+Whatever the alert action you specify, alert rules must specify an '''alert''' action parameter with the following value:
+* '''raise''': entry status is set to '''alert''' if the policy action succeeds. ''last_alert'' and ''last_check'' attributes are also updated.
+* '''clear''': entry status is set to '''clear''' if the policy action succeeds. Only ''last_check'' attribute is updated.
+
+=== alert action ===
+
+Alerter plugin provides an '''alert''' action, that can be invoked like this:
+ action = alerter.alert ;
+
+Depending on robinhood configuration (in 'Log' block), this action will log the entry to an alert file or send an alert mail to the configured alert address. This action interprets the ''title'' action parameter, that is used as the alert short title.
+
+Instead, you can also use custom alert actions to report alerts (e.g. ''common.log'').
+
+=== Alert policy example ===
+To easily configure alerts, you can use the pre-configured 'alert' policy defined in configuration templates (includes/alerts.inc).
+
+Here is an example of alert policy using it:
+  
+  %include "includes/alerts.inc"
+  
+  alert_rules {
+    # don't check entries more frequently than daily
+    ignore { last_check < 1d }
+    # don't check entries while they are modified
+    ignore { last_mod < 1h }
+    
+    rule raise_alert {
+        ## List all fileclasses that would raise alerts BELOW:
+        target_fileclass = f1;
+        target_fileclass = f2;
+        target_fileclass = largedir;
+        
+        # customize alert title:
+        action_params { title = "entry matches '{fileclass}' ({rule})"; }
+        
+        # apply to all matching fileclasses in the policy scope
+        condition = true;
+    }
+    
+    # do nothing and clear alert status for other entries
+    rule default {
+        action = none;
+        action_params { alert = clear; }
+        # apply to all entries that don't match rule 'raise_alert'
+        condition = true;
+    }
+  }
 
 
 == checker (status manager, actions) ==
