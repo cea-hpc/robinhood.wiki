@@ -1186,7 +1186,7 @@ Here is an example of alert policy using it:
 
 == checker (status manager) ==
 
- '''Checker''' purpose is to run a command at regular interval on filesystem entries, save its output (on success), and reuse this output for next checks. A common use case is detecting silent data corruption: it computes file checksums, and verifies this checksum is not altered the next time it is checked (if the entry has not been modified). 
+'''Checker''' purpose is to run a command at regular interval on filesystem entries, save its output (on success), and reuse this output for next checks. A common use case is detecting silent data corruption: it computes file checksums, and verifies this checksum is not altered the next time it is checked (if the entry has not been modified). 
 
 You can find an example of policy using checker in <tt>/etc/robinhood.d/templates</tt>: see ''checksum'' policy.
 
@@ -1208,7 +1208,7 @@ This script expects 2 arguments: it own previous output and entry path.
 So it could be called like this in the policy declaration:
    default_action = cmd("/usr/sbin/rbh_cksum.sh '{output}' '{path}'");
 
-The output of this script is a peer <tt>version:sha1_sum</tt>.
+The output of this script is a peer "version:sha1_sum".
 
 ''version'' helps the script to determine if the file has changed since the last call. On POSIX, this is based on last modification time and size of the file. On Lustre, it is based on a specific "data_version" value.
 * If the file has changed, the old checksum is not relevant. The script compute the new checksum (sha1) and return the new version and checksum.
