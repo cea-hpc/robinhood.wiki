@@ -1025,7 +1025,7 @@ It is only available for Lustre filesystems >= 2.5.
 * '''lhsm.no_archive''': indicate if the 'noarchive' flag has been set for this entry (''lfs hsm_set --noarchive'').
 * '''lhsm.last_archive''': last time the entry was archived.
 * '''lhsm.last_restore''': last time the entry was restored.
-* '''lhsm.uuid''': identifier of the entry in the archive backend.
+* '''lhsm.uuid''': identifier of the entry in the archive backend. This is the value of an extended attribute stored in Lustre (see parameter uuid::xattr below).
 
 These attributes can be used as criteria in policy rules.
 
@@ -1094,7 +1094,7 @@ Example:
 
 == basic (status manager) ==
 
-''''basic''' status manager is a simple status manager that implements 2 statuses: 'ok' and 'failed'.
+'''basic''' status manager is a simple status manager that implements 2 statuses: 'ok' and 'failed'.
 Entry status is set according to the status of policy actions run on this entry.
 This status manager can be used to implement simple policies.
 
@@ -1117,8 +1117,24 @@ The following example shows how to define a simple policy using ''basic'' status
 
 == alerter (status manager, actions) ==
 
- TODO
+Purpose of '''alerter''' status manager is to check entry attributes at regular interval and raise an alert if they match defined rules.
+
+It maintains the following specific attributes for filesystem entries, useful for alert management:
+* '''alerter.last_check''': last time the entry was checked.
+* '''alerter.last_alert''': last time an alert was raised for the entry.
+
+These attributes can be used to define policy rules (see example below).
+
+Entries can have the following statuses regarding alerts:
+* <nowiki>''</nowiki> (empty): the entry has never been checked.
+* '''clear''': the entry has been checked and doesn't match an alert rule.
+* '''alert''': the entry has been checked and matches an alert rule.
+
 
 == checker (status manager, actions) ==
+
+ TODO
+
+== modeguard (status manager, actions) ==
 
  TODO
