@@ -949,17 +949,39 @@ Some examples of commands and their output:
 
 And much more reports...
 
-See <tt>man rbh-report</tt> for a detailed list of reports and options.
+Run <tt>man rbh-report</tt> or <tt>rbh-report --help</tt> for a detailed list of reports and options.
 
 == rbh-find ==
 
- TODO
+<tt>rbh-find</tt> is a find-like command, much faster as is it based on robinhood's database (a database is much more adapted for performing queries based on criteria, than a filesystem which is more adapted for IOs).
+If you are using Lustre v2 Changelogs, you will get an even more fresh result as the database is fed in soft real-time, whereas the long time of running standard 'find' results in an out-of-date result at the end.
+Note this command may require an access to the filesystem (not only a connection to the DB).
+
+See <tt>man rbh-find</tt> or <tt>rbh-find --help</tt> for more details.
 
 == rbh-du ==
 
- TODO
+<tt>rbh-du</tt> is an enhanced implementation of the standard 'du' command. It queries the robinhood DB instead of scanning the filesystem, which results in faster execution.
+
+Compared to "du" it provides the following additional features:
+* filtering per user (-u option), per group (-g option) or per type (-t option)
+* more detailed outputs (-d option): display entry count, size and disk usage per type.
+
+Note this command requires an access to the filesystem (not only a connection to the DB). 
+
+See <tt>man rbh-du</tt> or <tt>rbh-du --help</tt> for more details.
 
 = Other commands =
+== rbh-diff ==
+
+<tt>rbh-diff</tt> command performs a filesystem scan and displays differences with the information currently stored in robinhood database. Optionally, it can apply those changes to the database or revert the detected changes in the filesystem.
+It can be used:
+    * For disaster recovery purpose: after restoring an outdated version of filesystem metadata from a snapshot, rbh-diff can restore the metadata changes that occurred after the snapshot time.
+    * If you are just curious about what changed in the filesystem since the last robinhood scan.
+    * For debugging purpose: to detect robinhood database inconsistencies.
+
+See <tt>man rbh-diff</tt> or <tt>rbh-diff --help</tt> for more details.
+
 == rbh-undelete ==
 
  TODO
