@@ -1006,16 +1006,6 @@ Example:
   Restoring '/mnt/lustre/dir.1/file.10'...	 restore OK (file)
   Restoring '/mnt/lustre/dir.1/file.11'...	 restore OK (file)
 
-
-
-== rbh-recov ==
-
- TODO
-
-== rbh-import ==
-
- TODO
-
 = Plugins documentation =
 
 A major change in robinhood v3 is its plugin-based architecture. Policy-specific aspects (status managers, actions) have been moved out of robinhood core and are now managed as plugins installed in <tt>/usr/lib64/robinhood/</tt>. Plugins allows new usages, new modes of distribution, and allow addressing site-specific needs by implementing plugins that can be easily integrated to robinhood:
