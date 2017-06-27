@@ -1290,8 +1290,8 @@ Example:
 
 === modeguard status ===
 Once a modeguard policy in defined, entry's mode is checked each time robinhood discovers or updates the entry (when scanning, or reading changelogs). Modeguard status can take the following values:
-* '''ok''': the entry access mask is in accordance with the configured "set_mask" and/or "clear_mask".
-* '''invalid''': the entry access mask violates the specified "set_mask" and/or "clear_mask".
+* '''ok''': entry’s permission bits are compliant with "set_mask" and/or "clear_mask".
+* '''invalid''': entry’s permission bits violate "set_mask" and/or "clear_mask".
 
 === modeguard actions ===
 Modeguard provides an '''enforce_mode''' action that enforces the ''set_mask'' and ''clear_mask'' of an entry.
