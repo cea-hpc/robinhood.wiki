@@ -533,9 +533,10 @@ Example:
      }
      schedulers = common.rate_limit;
      rate_limit {
-         # max 1000 per 10 second timeframe
-         capacity = 1000;
-         refill = 10s;
+         # max 1000 and 100GB per 10 second timeframe
+         max_count = 1000;
+         max_size = 100GB;
+         timeframe_ms = 10000;
      }
      pre_sched_match = cache_only;
      post_sched_match = auto_update;
