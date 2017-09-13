@@ -130,10 +130,10 @@ The main blocks in a configuration file are:
 * '''General''' (mandatory): main parameters.
 * '''Log''': log and alert parameters (log files, log level…).
 * '''Fileclass''': definition of a file classe.
-* '''define_policy <policy>''': define a custom policy.
-* '''<policy>_rules''': specify application rules for a policy.
-* '''<policy>_parameters''': specify parameters for a policy.
-* '''<policy>_trigger''': specify condition to trigger policy runs.
+* '''define_policy''' ''policyname'': define a custom policy.
+* '''''policy''_rules''': specify application rules for a policy.
+* '''''policy''_parameters''': specify parameters for a policy.
+* '''''policy''_trigger''': specify condition to trigger policy runs.
 * '''ListManager''' (mandatory): database access configuration.
 * '''FS_Scan''': options about scanning the filesystem.
 * '''db_update_params:''' parameters about file class periodic matching, and entry information update interval.
