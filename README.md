@@ -140,9 +140,10 @@ VIII - Start the daemon
 
 Example: to read lustre changelogs and run all policies:
 > RBH_OPT="--readlog --run=all"
+
 Example: to regularly scan filesystem and run all policies:
 > RBH_OPT="--scan --run=all"
 
 Start the daemon:
 > [el6] service robinhood start  
-> [el7] systemctl start robinhood@\<fsname\>
+> [el7] systemctl start robinhood@*fsname*
