@@ -1,7 +1,7 @@
 I - License
 ===========
 
-Copyright (C) 2004-2017 CEA/DAM.
+Copyright (C) 2004-2017 CEA/DAM.  
 Copyright 2013-2016 Cray Inc. All Rights Reserved.
 
 This program is free software; you can redistribute it and/or modify
@@ -21,7 +21,7 @@ It is advised to build RobinHood on your target system, to ensure the best
 compatibility with your Lustre and MySQL versions. 
  
 Build requirements: glib2-devel, libattr-devel, mysql-devel or mariadb-devel,
-mailx, bison, flex.
+mailx, bison, flex.  
 For lustre support: lustre or lustre-client
 
 Unzip and untar the source distribution:
@@ -43,7 +43,7 @@ Install git, and autotools stuff:
 Retrieve robinhood sources
 > git clone https://github.com/cea-hpc/robinhood.git  
 > cd robinhood  
-> git checkout master *(or other branch)*
+> git checkout master *(or other branch)*  
 > sh autogen.sh
 
 Then refer to section 2.1 for next compilation steps.
@@ -64,11 +64,12 @@ By default, the src rpm builds robinhood for POSIX filesystems:
 
 To build robinhood binary RPM for a Lustre filsystem, run:
 > rpmbuild --rebuild robinhood-3.0*.src.rpm --with lustre --define "lversion x.y"
+
 where x.y is your target lustre version (e.g. 2.7).
 
 Note: if lustre-client is not installed on your target system, you can specify
 an alternative lustre package by defining "lpackage", e.g.
-> rpmbuild ... --define "lpackage lustre"
+> rpmbuild [...] --define "lpackage lustre"
 
 Note: 'lversion' can be omitted, by it is strongly recommanded to prevent
 incompatibility issues between lustreapi versions.
@@ -76,15 +77,11 @@ incompatibility issues between lustreapi versions.
 III - Install
 =============
 
-For installing robinhood on your target system, install the following RPM:
-> robinhood-adm
+For installing robinhood on your target system, install **robinhood-adm** RPM.  
 It includes configuration helper for DB, changelogs, ...
 
-* For lustre filesystems install:
-> robinhood-lustre
-
-* For other filesystems install:
-> robinhood-posix
+* For lustre filesystems install **robinhood-lustre** RPM.
+* For other filesystems install **robinhood-posix** RPM.
 
 IV - Database Configuration
 ===========================
@@ -94,11 +91,11 @@ This database can run on a different node from Robinhood daemon.
 
 * Install MySQL server on the machine (mysql-server and mysql packages).
 * Start the DB engine:
-	RHEL6: service mysqld start
-	RHEL7: systemctl start mariadb
+    * RHEL6: service mysqld start
+    * RHEL7: systemctl start mariadb
 * Run the configuration helper script as root on the database host:
-	# create robinhood's database:
-	> rbh-config create_db
+    > # create robinhood's database:
+    > rbh-config create_db
 
 * Write the DB password to a file with read access for root only (600)
   e.g. to /etc/robinhood.d/.dbpassword
