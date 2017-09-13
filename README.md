@@ -93,9 +93,9 @@ This database can run on a different node from Robinhood daemon.
 * Start the DB engine:
     * RHEL6: service mysqld start
     * RHEL7: systemctl start mariadb
-* Run the configuration helper script as root on the database host:
-    > # create robinhood's database:
-    > rbh-config create_db
+* Run the configuration helper script as root on the database host to create
+the database:
+> rbh-config create_db
 
 * Write the DB password to a file with read access for root only (600)
   e.g. to /etc/robinhood.d/.dbpassword
@@ -107,7 +107,8 @@ V - Lustre 2.x Filesystems only: enabling changelogs
 For Lustre, you must register robinhood as a MDT changelog consumer.
 
 * Run the configuration helper script on Lustre MDS:
-	> rbh-config enable_chglogs
+> rbh-config enable_chglogs
+
   This registers a changelog consumer and activate required changelog records.
 
 Note: by default, the script checks for a 'cl1' consumer.
@@ -121,8 +122,7 @@ Examples of config files are installed in /etc/robinhood.d/templates/
 You can also use the '--template' option to generate a documented configuration file template:
 > robinhood --template=<template_file>
 
-For more details, refer to Robinhood v3 documentation:
-    https://github.com/cea-hpc/robinhood/wiki/robinhood_v3_admin_doc
+For more details, refer to [Robinhood v3 admin guide](https://github.com/cea-hpc/robinhood/wiki/robinhood_v3_admin_doc).
 
 Note: by default, robinhood searches configuration files in "/etc/robinhood.d".
 
@@ -131,16 +131,18 @@ VII - First run
 
 Even if your filesystem is empty, you need to perform an initial scan in order to initialize robinhood database.
 This prevents from having entries in filesystem that it wouldn't know about.
-robinhood --scan --once
+> robinhood --scan --once
 
 VIII - Start the daemon
 =======================
-Configure daemon options in /etc/sysconfig/robinhood
-Example: to read lustre changelogs and run all policies:
-  RBH_OPT="--readlog --run=all"
-Example: to regularly scan filesystem and run all policies:
-  RBH_OPT="--scan --run=all"
+* [el6 and el7] Configure common daemon options in **/etc/sysconfig/robinhood**
+* [el7] Configure per-filesystem daemon options in **/etc/sysconfig/robinhood.\<fsname\>**
 
-Starting the daemon:
-RHEL6: service robinhood start
-RHEL7: systemctl start robinhood
+Example: to read lustre changelogs and run all policies:
+> RBH_OPT="--readlog --run=all"
+Example: to regularly scan filesystem and run all policies:
+> RBH_OPT="--scan --run=all"
+
+Start the daemon:
+> [el6] service robinhood start  
+> [el7] systemctl start robinhood@\<fsname\>
