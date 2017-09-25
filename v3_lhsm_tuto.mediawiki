@@ -55,6 +55,8 @@ Install and start MariaDB on RHEL 7:
 
 * Create a robinhood configuration file, starting with a simple robinhood template:
  cp /etc/robinhood.d/templates/basic.conf /etc/robinhood.d/<fsname>.conf
+* Or start with the specific lustre/HSM example config:
+ cp /etc/robinhood.d/templates/example_lhsm.conf /etc/robinhood.d/<fsname>.conf
 
 * Edit the configuration file:
 ** In 'General' block, set Lustre filesystem root path, and 'lustre' filesystem type:
