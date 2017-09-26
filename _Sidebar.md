@@ -2,8 +2,6 @@
 
 * **Download latest version: [robinhood 3.1](https://sourceforge.net/projects/robinhood/files/robinhood/3.1)**  (2017/09/26)
 
-* **Download previous version: [robinhood 3.0](http://sourceforge.net/projects/robinhood/files/robinhood/3.0-final)**  (2016/09/16)
-
 * **[[Papers & presentations]]**
 
 * **[[Online documentation|Documentation]]**
