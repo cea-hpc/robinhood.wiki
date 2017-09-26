@@ -22,8 +22,7 @@ or directly register [here](https://rug2017.wufoo.com/forms/robinhood-user-group
 * Filesystem disaster recovery tools.
 
 ### Resources
-* Download latest version: [robinhood 3.0 (final)](http://sourceforge.net/projects/robinhood/files/robinhood/3.0-final) (2016/09/16)
-* Download older version: [robinhood 2.5.6](http://sourceforge.net/projects/robinhood/files/robinhood/2.5.6) (2016/07/07)
+* Download latest version: [robinhood 3.1](https://sourceforge.net/projects/robinhood/files/robinhood/3.1)  (2017/09/26)
 * [[Online documentation|Documentation]]
 * [[Papers & presentations]]
 * [[Contributing]]
