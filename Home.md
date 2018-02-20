@@ -24,7 +24,7 @@ or directly register [here](https://rug2017.wufoo.com/forms/robinhood-user-group
 ### Resources
 * Download latest version: [robinhood 3.1](https://sourceforge.net/projects/robinhood/files/robinhood/3.1)  (2017/09/26)
 * [[Online documentation|Documentation]]
-* [[Papers & presentations]]
+* [[Papers and presentations]]
 * [[Contributing]]
 * [Browse code](http://github.com/cea-hpc/robinhood)
 * Checkout git repository: `git clone https://github.com/cea-hpc/robinhood.git`
