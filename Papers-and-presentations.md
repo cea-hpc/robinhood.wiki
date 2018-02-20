@@ -1,5 +1,7 @@
 # Papers and presentations
 
+* **[[Robinhood User Group 2017 (all presentations)|RUG2017#agenda--slide-decks]]**
+
 * **[Improving overall Robinhood performance for use on large scale deployments](http://cdn.opensfs.org/wp-content/uploads/2017/06/Thur9.5-FaberColin-28LUG2920Seagate20Robinhood20Optimizations2028629.pdf)** <br>
 _Colin Faber (Seagate), Lustre User Group 2016_
 
