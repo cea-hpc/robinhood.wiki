@@ -25,7 +25,7 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 * [[ChangeLog]]
 * [Roadmap](http://github.com/cea-hpc/robinhood/milestones)
 
-* Slides from last RUG: [[event page |RUG2017]]
+* Slides from last RUG: [[here |RUG2017#agenda--slide-decks]]
 
 ### Get support
 * Send a mail to the support mailing list: robinhood-support@lists.sf.net
