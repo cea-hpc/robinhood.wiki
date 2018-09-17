@@ -7,12 +7,6 @@ Originally developped for HPC, it has been designed to perform all its tasks in 
 
 Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Licence_CeCILL-C_V1-en.html) license, which is a French transposition of the [GNU LGPL](http://www.gnu.org/licenses/lgpl.html) and is fully LGPL-compatible. 
 
-### Event
-
-**Robinhood User Group 2017** will take place on the Afternoon of **Tuesday, October 3rd, 2017** in Paris, France.<br>
-For more details, see the [[event page |RUG2017]],
-or directly register [here](https://rug2017.wufoo.com/forms/robinhood-user-group-registration-form/).
-
 ### Main features
 * Policy Engine: schedule actions on filesystem entries according to admin-defined criteria, based on entry attributes.
 * User/group usage accounting, including file size profiling.
@@ -30,6 +24,8 @@ or directly register [here](https://rug2017.wufoo.com/forms/robinhood-user-group
 * Checkout git repository: `git clone https://github.com/cea-hpc/robinhood.git`
 * [[ChangeLog]]
 * [Roadmap](http://github.com/cea-hpc/robinhood/milestones)
+
+* Slides from last RUG: [[event page |RUG2017]]
 
 ### Get support
 * Send a mail to the support mailing list: robinhood-support@lists.sf.net
