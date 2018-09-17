@@ -1,5 +1,3 @@
-* **Event: [[Robinhood User Group 2017|RUG2017]]**
-
 * **Download latest version: [robinhood 3.1](https://sourceforge.net/projects/robinhood/files/robinhood/3.1)**  (2017/09/26)
 
 * **[[Papers and presentations]]**
