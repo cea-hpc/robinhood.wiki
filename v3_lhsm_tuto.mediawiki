@@ -22,7 +22,7 @@ Then check it:
 * Setup and run copytool daemons for your specific HSM backend. They run on dedicated Lustre clients.
 
 Refer to Lustre documentation for more details about these steps:
-[https://build.hpdd.intel.com/job/lustre-manual/lastSuccessfulBuild/artifact/lustre_manual.xhtml#lustrehsm Lustre manual]
+[http://doc.lustre.org/lustre_manual.xhtml#lustrehsm Lustre manual]
 
 == Robinhood ==
 
