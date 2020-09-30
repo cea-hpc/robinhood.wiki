@@ -1,5 +1,18 @@
 == Version history ==
 
+=== robinhood 3.1.6 ===
+
+Release date: September 29th, 2020
+
+* Port to RHEL8/CentOS8
+* Port to latest Lustre code base (2.13.52+)
+* Fix build on Lustre 2.12.4 and later
+* Check the filesystem returns consistent statfs values
+* Chglog_reader: reopen changelog in case of unexpected error
+* Chglog_reader: de-duplicate HSM STATE events
+* Policy run time stat now includes initial DB request time
+* Fix the use of archive_id parameter in lhsm
+
 === robinhood 3.1.5 ===
 
 Release date: March 21st, 2019
