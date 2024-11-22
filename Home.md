@@ -12,11 +12,10 @@ Robinhood is distributed under the [CeCILL-C](http://www.cecill.info/licences/Li
 * User/group usage accounting, including file size profiling.
 * Extra-fast 'du' and 'find' clones.
 * Customizable alerts on filesystem entries.
-* Aware of Lustre OSTs and pools.
-* Filesystem disaster recovery tools.
+* Aware of Lustre OSTs, pools, and projects.
 
 ### Resources
-* Download latest version: [robinhood 3.1.6](https://sourceforge.net/projects/robinhood/files/robinhood/3.1.6)  (2020/09/29)
+* Download latest version: [robinhood 3.2.0](https://sourceforge.net/projects/robinhood/files/robinhood/3.2.0)  (2024/11/21)
 * [[Online documentation|Documentation]]
 * [[Papers and presentations]]
 * [[Contributing]]
