@@ -226,6 +226,16 @@ Requirements:
 * Run a specific copytool for your backend (lhsmtool_posix, lhsmd_hpss, lhsmtool_dmf, ...) on some lustre clients.
 * Enable Lustre MDT changelogs to allow robinhood receiving HSM events (see [[robinhood_v3_admin_doc#enabling-lustre-v2-changelogs | Enabling Lustre v2 changelogs]]).
 
+==== Project quotas ====
+
+If you enabled the project quota feature on your Lustre filesystem, you can use robinhood features about projects by enabling it in the configuration (in the 'General' config block):
+
+ General {
+    ...
+    lustre_projid = on;
+ }
+
+
 === Robinhood configuration ===
 
 By default, robinhood consider configuration files <tt>/etc/robinhood.d/*.conf</tt>
