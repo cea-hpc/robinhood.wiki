@@ -499,7 +499,7 @@ Policy specific behaviors can be specified in a '''''policy''_parameters''' bloc
 In this block, you can:
 * Specify the number of thread to run the policy (i.e. match entries and execute policy actions) by setting the '''nb_threads''' parameter.
 * Limit the max number of executed actions per run (or volume of impacted entries) by setting '''max_action_count''' and/or '''max_action_volume''' parameters.
-* Override the default sort order for the policy by setting '''lru_sort_attr''' parameter. The sort order can be specified by indicating <tt>(asc)</tt> or <tt>(desc)</tt> after the attribute name (default is 'asc'). <br>e.g. <tt>lru_sort_attr = size(desc) ;</tt> will process largest files first, <tt>lru_sort_attr = last_mod(asc) ;</tt> will process oldest files first.
+* Override the default sort order for the policy by setting '''lru_sort_attr''' parameter. The sort order can be specified by indicating <tt>(asc)</tt> or <tt>(desc)</tt> after the attribute name (default is 'asc'). E.g. <tt>lru_sort_attr = size(desc) ;</tt> will process largest files first, <tt>lru_sort_attr = last_mod(asc) ;</tt> will process oldest files first.
 * Override the default action for the policy by setting '''action''' action parameter.
 * Specify parameters for policy actions (see [[robinhood_v3_admin_doc#action-parameters | Action parameters]] section below), in an '''action_params''' sub-block.
 * Define thresholds to suspend a policy run if too many error occur: '''suspend_error_pct''' and '''suspend_error_min''' parameters.
