@@ -41,15 +41,15 @@ The following software is required on robinhood machine:
 === Installation from RPMs ===
 
 Pre-generated RPMs are available on [http://sourceforge.net/projects/robinhood/files/robinhood sourceforge download center] for the following configurations:
-* x86_64 architectures, RHEL 5/6/7 families.
+* x86_64 architectures, RHEL-like OS.
 * Built with the default MySQL or MariaDB version for the given RHEL release.
-* Filesystems: POSIX, Lustre 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8
+* Filesystems: POSIX, Lustre
 
 * <tt>robinhood-adm</tt> package provides administration helpers for database and filesystem management (<tt>rbh-config</tt> command). It is to be installed on robinhood host. It can also be helpful on Lustre MDS with Lustre 2.x.
 
-* <tt>robinhood-posix</tt> package provides Robinhood for POSIX filesystems (include binaries, init or systemd service, man pages, configuration templates, policy-specific plugins...).
+* <tt>robinhood-posix</tt> package provides Robinhood for POSIX filesystems (include binaries, systemd service, man pages, configuration templates, policy-specific plugins...).
 
-* <tt>robinhood-lustre</tt> package provides Robinhood with specific features for Lustre filesystems (include binaries, init or systemd service, man pages, configuration templates, policy-specific plugins...).
+* <tt>robinhood-lustre</tt> package provides Robinhood with specific features for Lustre filesystems (include binaries, systemd service, man pages, configuration templates, policy-specific plugins...).
 
 Note that <tt>robinhood-posix</tt> and <tt>robinhood-lustre</tt> packages are not compatible. They can't be installed together on the same system, except in an alternative path (see [[robinhood_v3_admin_doc#build-and-installation-from-sources | Build and installation from sources]] below for details about building robinhood to run in non-standard paths).
 
@@ -86,8 +86,7 @@ Robinhood needs a MySQL or MariaDB database for storing its data. This database 
 Install 'mysql' and 'mysql-server' packages on the node where you want to run the database engine.
 
 Start the database engine:
-* On EL6: <tt>service mysqld start</tt>
-* On EL7: <tt>systemctl start mariadb</tt>
+* <tt>systemctl start mariadb</tt>
 
 ==== Creating robinhood database ====
 Robinhood needs 1 database per managed filesystem.
@@ -277,8 +276,6 @@ The following example is the minimal configuration file to run robinhood:
     }
  }
 
-For more details about these parameters and other possible options, refer to [[robinhood_v3_config_reference | Configuration Reference]].
-
 = Feeding the beast =
 == Initial scan ==
 === Before you start ===
@@ -313,16 +310,13 @@ You get something like this:
 If you filesystem don't have the changelog feature (non-Lustre filesystem, or Lustre 1.x) you will need to scan it regularly to update robinhood database.
 
 To set up regular scan:
-* Specify a '--scan' option in <tt>/etc/sysconfig/robinhood</tt> (or if you manage multiple filesystems on RHEL7: <tt>/etc/sysconfig/robinhood.''fsname''</tt>):
+* Specify a '--scan' option in <tt>/etc/sysconfig/robinhood.''fsname''</tt>:
  RBH_OPT="--scan"
 * Specify a scan interval in robinhood configuration (e.g. <tt>/etc/robinhood.d/myfs.conf</tt>):
  fs_scan {
      scan_interval = 1d;
  }
 * Run robinhood daemon:
- RHEL 5/6:
-     service robinhood start
- RHEL 7:
      systemctl start robinhood
     # or if you manage multiple filesystems:
      systemctl start robinhood@fsname
@@ -335,12 +329,9 @@ For the detail of fs_scan parameters, see [[robinhood_v3_config_reference#fs_sca
 
 To start a robinhood daemon to run changelog continuously:
 * Make sure you enabled changelog feature of Lustre, and written a 'Changelog' block in robinhood configuration. In not, refer to this section: [[robinhood_v3_admin_doc#enabling-lustre-v2-changelogs | Enabling Lustre v2 changelogs]].
-* Specify the '--readlog' option in <tt>/etc/sysconfig/robinhood</tt> (or if you manage multiple filesystems on RHEL7: <tt>/etc/sysconfig/robinhood.''fsname''</tt>):
+* Specify the '--readlog' option in <tt>/etc/sysconfig/robinhood.''fsname''</tt>:
  RBH_OPT="--readlog"
 * Run robinhood daemon:
- RHEL 5/6:
-     service robinhood start
- RHEL 7:
      systemctl start robinhood.service
      # or if you manage multiple filesystems:
      systemctl start robinhood@fsname
