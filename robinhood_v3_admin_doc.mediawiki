@@ -784,9 +784,9 @@ Triggers are defined by '''''policyname''_tigger''' blocks. You can have several
 ** <tt>group_usage(group_pattern1,group_pattern2,...)</tt> (for example: <tt>user_usage(group*,project1,foogrp)</tt>): check usage only for the given group name patterns.
 ** <tt>pool_usage(pool1,pool2,...)</tt>: check usage only for the given pool names (no pattern allowed).
 * '''check_interval''': interval for checking trigger condition (or running the policy in the case of ''scheduled'' trigger).
-* '''high_threshold_{cnt|pct|vol}''': threshold to trigger the policy run ('cnt' for entry count, 'pct' for disk usage percentage, 'vol' for used volume).
+* '''high_threshold_{cnt|pct|vol|cntpct}''': threshold to trigger the policy run ('cnt' for entry count, 'pct' for disk usage percentage, 'vol' for used volume, 'cntpct' for inode usage percentage).
 * '''alert_high''' = {yes|no}: raise an alert (like sending a mail) when the high threshold is reached.
-* '''low_threshold_{cnt|pct|vol}''' = ''value'': threshold to stop the policy run ('cnt' for entry count, 'pct' for disk usage percentage, 'vol' for used volume).
+* '''low_threshold_{cnt|pct|vol|cntpct}''' = ''value'': threshold to stop the policy run ('cnt' for entry count, 'pct' for disk usage percentage, 'vol' for used volume, 'cntpct' for inode usage percentage).
 * '''alert_low''' = {yes|no}: raise an alert (like sending a mail) when the low threshold could not be reached by applying the policy.
 * '''max_action_{count|volume}''' = ''value'': maximum number of actions to be executed per policy run started by this trigger (or the maximum volume of impacted files).
 * '''action_params''' { ''key = val''; ''key = val''; ...}: define specific action parameters when the policy run is started by this trigger (See [[robinhood_v3_admin_doc#action-parameters | action parameters]] for more details).
@@ -802,12 +802,20 @@ Examples:
      alert_high = yes;
  }
 
+ # trigger if filesystem inode usage exceeds 90%
+ cleanup_trigger {
+     trigger_on = global_usage;
+     high_threshold_cntpct = 90%;
+     low_threshold_cntpct = 85%;
+ }
+
  # trigger lhsm_release policy if any OST exceeds 85% of disk usage.
  lhsm_release_trigger {
      trigger_on = ost_usage;
      high_threshold_pct = 85%;
      low_threshold_pct = 80%;
  }
+
 
 === Command lines to run policies ===
 
