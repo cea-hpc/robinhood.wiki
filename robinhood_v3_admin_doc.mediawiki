@@ -235,6 +235,21 @@ If you enabled the project quota feature on your Lustre filesystem, you can use 
     lustre_projid = on;
  }
 
+From that moment on, Robinhood will collect information related to the project ID when scanning the filesystem or reading changelogs.
+
+The following features are available:
+
+In '''rbh-report''':
+* <tt>rbh-report --project-info</tt> reports accounting stats about projects.
+* The <tt>--filter-project</tt> option allows restricting any report to specific projects.
+* The <tt>--split-user-projects</tt> option allows distributing user's statistics across different projects.
+
+In '''rbh-find''':
+* Entries associated with a project can be filtered using <tt>rbh-find -projid num</tt>
+* Project id can be displayed with <tt>rbh-find --printf %RP'</tt>
+
+In '''robinhood''':
+* New 'projid' trigger target on command line, e.g. <tt>robinhood --run=cleanup --target=projid:123</tt>
 
 === Robinhood configuration ===
 
