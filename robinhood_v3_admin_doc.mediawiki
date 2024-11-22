@@ -247,6 +247,8 @@ By default, robinhood consider configuration files <tt>/etc/robinhood.d/*.conf</
 
 Robinhood RPM installs templates of configuration in <tt>/etc/robinhood.d/templates</tt> directory. They provide examples of various policy applications.
 
+You can also generate a full configuration template by running: <tt>robinhood --template</tt>.
+
 ==== Minimal configuration ====
 
 The following example is the minimal configuration file to run robinhood:
