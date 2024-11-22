@@ -226,7 +226,7 @@ Requirements:
 * Run a specific copytool for your backend (lhsmtool_posix, lhsmd_hpss, lhsmtool_dmf, ...) on some lustre clients.
 * Enable Lustre MDT changelogs to allow robinhood receiving HSM events (see [[robinhood_v3_admin_doc#enabling-lustre-v2-changelogs | Enabling Lustre v2 changelogs]]).
 
-==== Project quotas ====
+==== [New] Project quotas ====
 
 If you enabled the project quota feature on your Lustre filesystem, you can use robinhood features about projects by enabling it in the configuration (in the 'General' config block):
 
@@ -492,7 +492,7 @@ In this example:
 ** a boolean expression matching entry attributes, policy 'status', or policy-specific criteria.
 ** <tt>scope = '''all'''</tt> indicates that the policy can possibly apply to all entries in the filesystem (all entries are matched against policy rules).
 * '''default_action''': see [[robinhood_v3_admin_doc#actions | Actions]] section for details about specifying policy actions.
-* '''default_lru_sort_attr''': specifies the default sort order to apply the policy. It can be a time attributes (e.g. 'last_access'), or '''none''' for no sorting (better policy application performance). The sort order can be specified by indicating <tt>(asc)</tt> or <tt>(desc)</tt> after the attribute name (default is 'asc'). <br>e.g. <tt>default_lru_sort_attr = size(desc) ;</tt> will process largest files first.
+* '''default_lru_sort_attr''': specifies the default sort order to apply the policy. It can be a time attributes (e.g. 'last_access'), or '''none''' for no sorting (better policy application performance). [New] The sort order can be specified by indicating <tt>(asc)</tt> or <tt>(desc)</tt> after the attribute name (default is 'asc'). <br>e.g. <tt>default_lru_sort_attr = size(desc) ;</tt> will process largest files first.
 
 ==== Templates and legacy policies ====
 
@@ -524,7 +524,7 @@ Policy specific behaviors can be specified in a '''''policy''_parameters''' bloc
 In this block, you can:
 * Specify the number of thread to run the policy (i.e. match entries and execute policy actions) by setting the '''nb_threads''' parameter.
 * Limit the max number of executed actions per run (or volume of impacted entries) by setting '''max_action_count''' and/or '''max_action_volume''' parameters.
-* Override the default sort order for the policy by setting '''lru_sort_attr''' parameter. The sort order can be specified by indicating <tt>(asc)</tt> or <tt>(desc)</tt> after the attribute name (default is 'asc'). E.g. <tt>lru_sort_attr = size(desc) ;</tt> will process largest files first, <tt>lru_sort_attr = last_mod(asc) ;</tt> will process oldest files first.
+* Override the default sort order for the policy by setting '''lru_sort_attr''' parameter. [New] The sort order can be specified by indicating <tt>(asc)</tt> or <tt>(desc)</tt> after the attribute name (default is 'asc'). E.g. <tt>lru_sort_attr = size(desc) ;</tt> will process largest files first, <tt>lru_sort_attr = last_mod(asc) ;</tt> will process oldest files first.
 * Override the default action for the policy by setting '''action''' action parameter.
 * Specify parameters for policy actions (see [[robinhood_v3_admin_doc#action-parameters | Action parameters]] section below), in an '''action_params''' sub-block.
 * Define thresholds to suspend a policy run if too many error occur: '''suspend_error_pct''' and '''suspend_error_min''' parameters.
@@ -809,9 +809,9 @@ Triggers are defined by '''''policyname''_tigger''' blocks. You can have several
 ** <tt>group_usage(group_pattern1,group_pattern2,...)</tt> (for example: <tt>user_usage(group*,project1,foogrp)</tt>): check usage only for the given group name patterns.
 ** <tt>pool_usage(pool1,pool2,...)</tt>: check usage only for the given pool names (no pattern allowed).
 * '''check_interval''': interval for checking trigger condition (or running the policy in the case of ''scheduled'' trigger).
-* '''high_threshold_{cnt|pct|vol|cntpct}''': threshold to trigger the policy run ('cnt' for entry count, 'pct' for disk usage percentage, 'vol' for used volume, 'cntpct' for inode usage percentage).
+* '''high_threshold_{cnt|pct|vol|cntpct}''': threshold to trigger the policy run ('cnt' for entry count, 'pct' for disk usage percentage, 'vol' for used volume, [New] 'cntpct' for inode usage percentage).
 * '''alert_high''' = {yes|no}: raise an alert (like sending a mail) when the high threshold is reached.
-* '''low_threshold_{cnt|pct|vol|cntpct}''' = ''value'': threshold to stop the policy run ('cnt' for entry count, 'pct' for disk usage percentage, 'vol' for used volume, 'cntpct' for inode usage percentage).
+* '''low_threshold_{cnt|pct|vol|cntpct}''' = ''value'': threshold to stop the policy run ('cnt' for entry count, 'pct' for disk usage percentage, 'vol' for used volume, [New] 'cntpct' for inode usage percentage).
 * '''alert_low''' = {yes|no}: raise an alert (like sending a mail) when the low threshold could not be reached by applying the policy.
 * '''max_action_{count|volume}''' = ''value'': maximum number of actions to be executed per policy run started by this trigger (or the maximum volume of impacted files).
 * '''action_params''' { ''key = val''; ''key = val''; ...}: define specific action parameters when the policy run is started by this trigger (See [[robinhood_v3_admin_doc#action-parameters | action parameters]] for more details).
