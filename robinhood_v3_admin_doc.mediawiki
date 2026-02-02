@@ -722,6 +722,7 @@ Action parameters values can include placeholders for special values. These plac
 * <tt>{name}</tt>: name of the entry.
 * <tt>{path}</tt> or <tt>{fullpath}</tt>: full path of the entry.
 * <tt>{fid}</tt>: filesystem identifier of the entry.
+* <tt>{parent_fid]</tt>: one of the parent fid of the entry (since robinhood 3.2.0-3)
 * <tt>{ost_pool}</tt>: OST pool where the entry is stored (Lustre only).
 * <tt>{fsname}</tt>: filesystem name (from /etc/mtab).
 * <tt>{fsroot}</tt> or <tt>{fspath}</tt>: path of the filesystem managed by robinhood ('general::fs_path' config parameter).
